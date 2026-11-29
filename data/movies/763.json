@@ -3,13 +3,13 @@
   "runtime_minutes": 103,
   "scares": [
     {
-      "description": "Lionel\u2019s mother appears behind the nurse.",
+      "description": "Lionel’s mother appears behind the nurse.",
       "id": "scare_01",
       "resolved_time_ms": 1851000,
       "type": "minor"
     },
     {
-      "description": "Lionel\u2019s mother comes up behind Lionel as he turns on the lights.",
+      "description": "Lionel’s mother comes up behind Lionel as he turns on the lights.",
       "id": "scare_02",
       "resolved_time_ms": 2177000,
       "type": "minor"
@@ -25,5 +25,6 @@
   "source_lastmod": "2025-08-30T11:54:28.990Z",
   "sync_type": "audio_hash",
   "title": "Braindead",
-  "tmdb_id": 763
+  "tmdb_id": 763,
+  "tmdb_updated_at": "2026-11-29T04:59:58Z"
 }

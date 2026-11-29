@@ -3,7 +3,7 @@
   "runtime_minutes": 91,
   "scares": [
     {
-      "description": "Accompanied by a loud sound effect, the camera quickly pans to show Peeping Tom\u2019s feet stepping in front of Feldman.",
+      "description": "Accompanied by a loud sound effect, the camera quickly pans to show Peeping Tom’s feet stepping in front of Feldman.",
       "id": "scare_01",
       "resolved_time_ms": 3521000,
       "type": "minor"
@@ -19,5 +19,6 @@
   "source_lastmod": "2025-08-30T11:54:05.528Z",
   "sync_type": "audio_hash",
   "title": "Butterfly Kisses",
-  "tmdb_id": 480733
+  "tmdb_id": 480733,
+  "tmdb_updated_at": "2026-11-29T04:59:59Z"
 }

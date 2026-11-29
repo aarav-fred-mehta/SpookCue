@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "A man knocks on Emily\u2019s car window while she\u2019s focused on something else.",
+      "description": "A man knocks on Emily’s car window while she’s focused on something else.",
       "id": "scare_02",
       "resolved_time_ms": 1850000,
       "type": "minor"
@@ -27,37 +27,37 @@
       "type": "minor"
     },
     {
-      "description": "Margaret\u2019s dishevelled face appears at her cell window.",
+      "description": "Margaret’s dishevelled face appears at her cell window.",
       "id": "scare_05",
       "resolved_time_ms": 3643000,
       "type": "minor"
     },
     {
-      "description": "Emily sees Lily\u2019s feet as she searches for a screw.",
+      "description": "Emily sees Lily’s feet as she searches for a screw.",
       "id": "scare_06",
       "resolved_time_ms": 4324000,
       "type": "minor"
     },
     {
-      "description": "There is a loud bang on Emily\u2019s bedroom door.",
+      "description": "There is a loud bang on Emily’s bedroom door.",
       "id": "scare_07",
       "resolved_time_ms": 4625000,
       "type": "minor"
     },
     {
-      "description": "A disfigured Margaret appears from between the clothes in Emily\u2019s closet. [Video]",
+      "description": "A disfigured Margaret appears from between the clothes in Emily’s closet. [Video]",
       "id": "scare_08",
       "resolved_time_ms": 4692000,
       "type": "major"
     },
     {
-      "description": "Lily grabs Emily\u2019s hand.",
+      "description": "Lily grabs Emily’s hand.",
       "id": "scare_09",
       "resolved_time_ms": 6110000,
       "type": "minor"
     },
     {
-      "description": "Lily\u2019s hand punches through the tail light to grab Emily.",
+      "description": "Lily’s hand punches through the tail light to grab Emily.",
       "id": "scare_10",
       "resolved_time_ms": 6174000,
       "type": "minor"
@@ -67,5 +67,6 @@
   "source_lastmod": "2025-08-30T11:54:12.918Z",
   "sync_type": "audio_hash",
   "title": "Case 39",
-  "tmdb_id": 28355
+  "tmdb_id": 28355,
+  "tmdb_updated_at": "2026-11-29T05:00:00Z"
 }

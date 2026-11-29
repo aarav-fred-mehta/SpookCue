@@ -9,13 +9,13 @@
       "type": "minor"
     },
     {
-      "description": "The monster\u2019s tail slams into the bridge.",
+      "description": "The monster’s tail slams into the bridge.",
       "id": "scare_02",
       "resolved_time_ms": 1700000,
       "type": "minor"
     },
     {
-      "description": "The monster\u2019s foot comes down in front of Rob.",
+      "description": "The monster’s foot comes down in front of Rob.",
       "id": "scare_03",
       "resolved_time_ms": 2103000,
       "type": "minor"
@@ -49,5 +49,6 @@
   "source_lastmod": "2025-08-30T11:54:17.560Z",
   "sync_type": "audio_hash",
   "title": "Cloverfield",
-  "tmdb_id": 7191
+  "tmdb_id": 7191,
+  "tmdb_updated_at": "2026-11-29T05:00:03Z"
 }

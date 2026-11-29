@@ -3,7 +3,7 @@
   "runtime_minutes": 105,
   "scares": [
     {
-      "description": "Kay\u2019s head turns towards Andy to reveal her face is covered in congealed blood.",
+      "description": "Kay’s head turns towards Andy to reveal her face is covered in congealed blood.",
       "id": "scare_01",
       "resolved_time_ms": 1598000,
       "type": "minor"
@@ -19,5 +19,6 @@
   "source_lastmod": "2025-08-30T11:54:09.840Z",
   "sync_type": "audio_hash",
   "title": "Cargo",
-  "tmdb_id": 425972
+  "tmdb_id": 425972,
+  "tmdb_updated_at": "2026-11-29T05:00:00Z"
 }

@@ -3,7 +3,7 @@
   "runtime_minutes": 90,
   "scares": [
     {
-      "description": "Courtney\u2019s phone makes a high pitched screaming noise.",
+      "description": "Courtney’s phone makes a high pitched screaming noise.",
       "id": "scare_01",
       "resolved_time_ms": 338000,
       "type": "minor"
@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "Courtney\u2019s head suddenly turns and a sound effect plays.",
+      "description": "Courtney’s head suddenly turns and a sound effect plays.",
       "id": "scare_05",
       "resolved_time_ms": 1215000,
       "type": "minor"
@@ -63,7 +63,7 @@
       "type": "minor"
     },
     {
-      "description": "A man puts his hand on Matt\u2019s shoulder.",
+      "description": "A man puts his hand on Matt’s shoulder.",
       "id": "scare_11",
       "resolved_time_ms": 2527000,
       "type": "minor"
@@ -81,13 +81,13 @@
       "type": "minor"
     },
     {
-      "description": "Jordan looks around and the demon screams \u201cWhere is she?\u201d.",
+      "description": "Jordan looks around and the demon screams “Where is she?”.",
       "id": "scare_14",
       "resolved_time_ms": 3561000,
       "type": "major"
     },
     {
-      "description": "As Matt says \u201cWe did it, they let me go\u201d he is suddenly hit by a car.",
+      "description": "As Matt says “We did it, they let me go” he is suddenly hit by a car.",
       "id": "scare_15",
       "resolved_time_ms": 3957000,
       "type": "major"
@@ -109,5 +109,6 @@
   "source_lastmod": "2025-08-30T11:54:21.267Z",
   "sync_type": "audio_hash",
   "title": "Countdown",
-  "tmdb_id": 599975
+  "tmdb_id": 599975,
+  "tmdb_updated_at": "2026-11-29T05:00:04Z"
 }

@@ -3,7 +3,7 @@
   "runtime_minutes": 91,
   "scares": [
     {
-      "description": "Candyman slits Jerrica\u2019s throat.",
+      "description": "Candyman slits Jerrica’s throat.",
       "id": "scare_01",
       "resolved_time_ms": 1981000,
       "type": "minor"
@@ -25,5 +25,6 @@
   "source_lastmod": "2025-08-30T11:54:09.768Z",
   "sync_type": "audio_hash",
   "title": "Candyman",
-  "tmdb_id": 565028
+  "tmdb_id": 565028,
+  "tmdb_updated_at": "2026-11-29T05:00:00Z"
 }

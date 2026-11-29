@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "The boy grabs Paul\u2019s hand and bites it.",
+      "description": "The boy grabs Paul’s hand and bites it.",
       "id": "scare_02",
       "resolved_time_ms": 277000,
       "type": "minor"
@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "A man appears in Bert\u2019s line of fire.",
+      "description": "A man appears in Bert’s line of fire.",
       "id": "scare_05",
       "resolved_time_ms": 1111000,
       "type": "minor"
@@ -91,5 +91,6 @@
   "source_lastmod": "2025-08-30T11:54:09.636Z",
   "sync_type": "audio_hash",
   "title": "Cabin Fever",
-  "tmdb_id": 298584
+  "tmdb_id": 298584,
+  "tmdb_updated_at": "2026-11-29T05:00:00Z"
 }

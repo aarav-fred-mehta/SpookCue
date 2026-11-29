@@ -3,7 +3,7 @@
   "runtime_minutes": 88,
   "scares": [
     {
-      "description": "Patriot grabs Shelly\u2019s pigtail and it comes right off to reveal a bloody patch on her scalp. A few seconds later Shelly turns around and lunges at Patriot.",
+      "description": "Patriot grabs Shelly’s pigtail and it comes right off to reveal a bloody patch on her scalp. A few seconds later Shelly turns around and lunges at Patriot.",
       "id": "scare_01",
       "resolved_time_ms": 1116000,
       "type": "minor"
@@ -97,5 +97,6 @@
   "source_lastmod": "2025-08-30T11:54:21.169Z",
   "sync_type": "audio_hash",
   "title": "Cooties",
-  "tmdb_id": 241843
+  "tmdb_id": 241843,
+  "tmdb_updated_at": "2026-11-29T05:00:04Z"
 }

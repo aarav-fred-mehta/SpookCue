@@ -27,7 +27,7 @@
       "type": "major"
     },
     {
-      "description": "Accompanied by a sound cue, Olga suddenly grabs Isaac\u2019s hand as he reaches in through the hole.",
+      "description": "Accompanied by a sound cue, Olga suddenly grabs Isaac’s hand as he reaches in through the hole.",
       "id": "scare_05",
       "resolved_time_ms": 2806000,
       "type": "minor"
@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "As Isaac is looking around the room with the flashlight, he shines it on Olga\u2019s dad with blood all over his face.",
+      "description": "As Isaac is looking around the room with the flashlight, he shines it on Olga’s dad with blood all over his face.",
       "id": "scare_07",
       "resolved_time_ms": 3851000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2025-08-30T11:54:12.858Z",
   "sync_type": "audio_hash",
   "title": "Caveat",
-  "tmdb_id": 744746
+  "tmdb_id": 744746,
+  "tmdb_updated_at": "2026-11-29T05:00:01Z"
 }

@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "Elizabeth\u2019s hand slams on the window.",
+      "description": "Elizabeth’s hand slams on the window.",
       "id": "scare_02",
       "resolved_time_ms": 1043000,
       "type": "minor"
@@ -21,7 +21,7 @@
       "type": "minor"
     },
     {
-      "description": "There is a loud bang and the lights go out on the train, a few seconds later Erica\u2019s face suddenly becomes grotesque and she screams at Peter.",
+      "description": "There is a loud bang and the lights go out on the train, a few seconds later Erica’s face suddenly becomes grotesque and she screams at Peter.",
       "id": "scare_04",
       "resolved_time_ms": 1514000,
       "type": "major"
@@ -91,5 +91,6 @@
   "source_lastmod": "2025-08-30T11:53:54.370Z",
   "sync_type": "audio_hash",
   "title": "Backtrack",
-  "tmdb_id": 332704
+  "tmdb_id": 332704,
+  "tmdb_updated_at": "2026-11-29T01:53:21Z"
 }

@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "After Scarlett puts down the phone, a man\u2019s voice starts talking from behind the group.",
+      "description": "After Scarlett puts down the phone, a man’s voice starts talking from behind the group.",
       "id": "scare_02",
       "resolved_time_ms": 2504000,
       "type": "minor"
@@ -45,7 +45,7 @@
       "type": "minor"
     },
     {
-      "description": "Scarlett lifts the sack on a hanging person\u2019s head when that person jumps at her. [Video].",
+      "description": "Scarlett lifts the sack on a hanging person’s head when that person jumps at her. [Video].",
       "id": "scare_08",
       "resolved_time_ms": 4774000,
       "type": "major"
@@ -54,6 +54,7 @@
   "source": "whenjumpscare",
   "source_lastmod": "2025-11-30T14:34:00.555Z",
   "sync_type": "audio_hash",
-  "title": "As Above So Below",
-  "tmdb_id": 256274
+  "title": "As Above, So Below",
+  "tmdb_id": 256274,
+  "tmdb_updated_at": "2026-11-29T01:53:20Z"
 }

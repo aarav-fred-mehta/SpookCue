@@ -21,7 +21,7 @@
       "type": "minor"
     },
     {
-      "description": "Bernie\u2019s truck is suddenly hit by the boar.",
+      "description": "Bernie’s truck is suddenly hit by the boar.",
       "id": "scare_04",
       "resolved_time_ms": 3586000,
       "type": "minor"
@@ -43,5 +43,6 @@
   "source_lastmod": "2025-08-30T11:54:01.678Z",
   "sync_type": "audio_hash",
   "title": "Boar",
-  "tmdb_id": 416724
+  "tmdb_id": 416724,
+  "tmdb_updated_at": "2026-11-29T01:53:23Z"
 }

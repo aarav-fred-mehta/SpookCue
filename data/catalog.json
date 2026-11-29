@@ -381,9 +381,7 @@
     "runtime_minutes": 97,
     "scare_count": 18,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "A Quiet Place Part II",
     "tmdb_id": 520763
   },
@@ -700,7 +698,7 @@
     "has_acoustic_sync": false,
     "poster_path": "/jVyqqMzDVRjUMeIoaJKSUpRnB9Y.jpg",
     "release_year": 2018,
-    "runtime_minutes": 97,
+    "runtime_minutes": 98,
     "scare_count": 6,
     "sync_type": "audio_hash",
     "tags": [],
@@ -709,7 +707,7 @@
   },
   {
     "has_acoustic_sync": true,
-    "poster_path": "/yLsuU2P2SpDYFwtZQ7dtfVAf6TE.jpg",
+    "poster_path": "/uXygZAPNsnCkzpZAa0UpRjgK5Mg.jpg",
     "release_year": 2014,
     "runtime_minutes": 99,
     "scare_count": 11,
@@ -720,7 +718,7 @@
   },
   {
     "has_acoustic_sync": true,
-    "poster_path": "/qWsHMrbg9DsBY3bCMk9jyYCRVRs.jpg",
+    "poster_path": "/qFjtLOeVl4jpzPUhp4cl4ieANHY.jpg",
     "release_year": 2019,
     "runtime_minutes": 106,
     "scare_count": 20,
@@ -751,7 +749,9 @@
     "runtime_minutes": 115,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Annihilation",
     "tmdb_id": 300668
   },
@@ -910,7 +910,7 @@
     "scare_count": 8,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "As Above So Below",
+    "title": "As Above, So Below",
     "tmdb_id": 256274
   },
   {
@@ -1128,7 +1128,7 @@
     "tags": [
       "NEW"
     ],
-    "title": "Beware Boiuna",
+    "title": "Beware Boiúna",
     "tmdb_id": 1244523
   },
   {
@@ -3173,7 +3173,9 @@
     "runtime_minutes": 96,
     "scare_count": 19,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Evil Dead Rise",
     "tmdb_id": 713704
   },
@@ -3378,7 +3380,9 @@
     "runtime_minutes": 90,
     "scare_count": 3,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Final Destination 2",
     "tmdb_id": 9358
   },
@@ -5515,7 +5519,9 @@
     "runtime_minutes": 101,
     "scare_count": 5,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "It Follows",
     "tmdb_id": 270303
   },
@@ -6268,9 +6274,7 @@
     "runtime_minutes": 102,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "M3GAN",
     "tmdb_id": 536554
   },
@@ -6625,7 +6629,9 @@
     "runtime_minutes": 91,
     "scare_count": 5,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Monster House",
     "tmdb_id": 9297
   },
@@ -7014,7 +7020,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "",
+    "poster_path": "/eAs7G3yFaULpfwfVdGvPo5HmFJS.jpg",
     "release_year": 2026,
     "runtime_minutes": 92,
     "scare_count": 5,
@@ -7774,9 +7780,7 @@
     "runtime_minutes": 96,
     "scare_count": 10,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Ready or Not",
     "tmdb_id": 567609
   },
@@ -8496,9 +8500,7 @@
     "runtime_minutes": 99,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Shaun of the Dead",
     "tmdb_id": 747
   },
@@ -9708,9 +9710,7 @@
     "runtime_minutes": 95,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Cabin in the Woods",
     "tmdb_id": 22970
   },
@@ -12326,7 +12326,9 @@
     "runtime_minutes": 156,
     "scare_count": 5,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Wailing",
     "tmdb_id": 293670
   },
@@ -12403,9 +12405,7 @@
     "runtime_minutes": 92,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Witch",
     "tmdb_id": 310131
   },

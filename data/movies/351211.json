@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "Lisa suddenly bursts into James\u2019 tent.",
+      "description": "Lisa suddenly bursts into James’ tent.",
       "id": "scare_03",
       "resolved_time_ms": 1577000,
       "type": "major"
@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "Ashley suddenly pulls Lisa\u2019s hand away from the camera.",
+      "description": "Ashley suddenly pulls Lisa’s hand away from the camera.",
       "id": "scare_07",
       "resolved_time_ms": 2862000,
       "type": "major"
@@ -51,7 +51,7 @@
       "type": "minor"
     },
     {
-      "description": "The camera gradually approaches the back of Talia\u2019s head and she suddenly screams.",
+      "description": "The camera gradually approaches the back of Talia’s head and she suddenly screams.",
       "id": "scare_09",
       "resolved_time_ms": 3106000,
       "type": "minor"
@@ -115,5 +115,6 @@
   "source_lastmod": "2025-08-30T11:54:01.617Z",
   "sync_type": "audio_hash",
   "title": "Blair Witch",
-  "tmdb_id": 351211
+  "tmdb_id": 351211,
+  "tmdb_updated_at": "2026-11-29T01:53:22Z"
 }

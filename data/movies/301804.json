@@ -15,13 +15,13 @@
       "type": "major"
     },
     {
-      "description": "The demonic child appears under the bed and grabs Cody\u2019s leg.",
+      "description": "The demonic child appears under the bed and grabs Cody’s leg.",
       "id": "scare_03",
       "resolved_time_ms": 3041000,
       "type": "minor"
     },
     {
-      "description": "Mud suddenly spurts out of Sean\u2019s mouth.",
+      "description": "Mud suddenly spurts out of Sean’s mouth.",
       "id": "scare_04",
       "resolved_time_ms": 3530000,
       "type": "minor"
@@ -39,7 +39,7 @@
       "type": "major"
     },
     {
-      "description": "Cody\u2019s mother suddenly walks past Jessie.",
+      "description": "Cody’s mother suddenly walks past Jessie.",
       "id": "scare_07",
       "resolved_time_ms": 4716000,
       "type": "minor"
@@ -51,7 +51,7 @@
       "type": "minor"
     },
     {
-      "description": "The Cankerman grabs Jessie\u2019s shoulder and throws her backwards.",
+      "description": "The Cankerman grabs Jessie’s shoulder and throws her backwards.",
       "id": "scare_09",
       "resolved_time_ms": 4858000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2025-08-30T11:53:54.322Z",
   "sync_type": "audio_hash",
   "title": "Before I Wake",
-  "tmdb_id": 301804
+  "tmdb_id": 301804,
+  "tmdb_updated_at": "2026-11-29T01:53:22Z"
 }

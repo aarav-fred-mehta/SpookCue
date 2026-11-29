@@ -9,7 +9,7 @@
       "type": "major"
     },
     {
-      "description": "Accompanied by a sound effect, the scene cuts to Clare\u2019s corpse on a rocking chair.",
+      "description": "Accompanied by a sound effect, the scene cuts to Clare’s corpse on a rocking chair.",
       "id": "scare_02",
       "resolved_time_ms": 1003000,
       "type": "minor"
@@ -21,7 +21,7 @@
       "type": "minor"
     },
     {
-      "description": "Billy reaches out with his hand and grabs Jess\u2019s hair.",
+      "description": "Billy reaches out with his hand and grabs Jess’s hair.",
       "id": "scare_04",
       "resolved_time_ms": 5110000,
       "type": "minor"
@@ -31,5 +31,6 @@
   "source_lastmod": "2025-08-30T11:53:58.163Z",
   "sync_type": "audio_hash",
   "title": "Black Christmas",
-  "tmdb_id": 16938
+  "tmdb_id": 16938,
+  "tmdb_updated_at": "2026-11-29T01:53:22Z"
 }

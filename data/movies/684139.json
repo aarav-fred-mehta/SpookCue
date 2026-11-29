@@ -3,7 +3,7 @@
   "runtime_minutes": 86,
   "scares": [
     {
-      "description": "A girl is pulled away by an evil entity. This is used a few times in the movie so it won\u2019t be terrifying or startling.",
+      "description": "A girl is pulled away by an evil entity. This is used a few times in the movie so it won’t be terrifying or startling.",
       "id": "scare_01",
       "resolved_time_ms": 193000,
       "type": "minor"
@@ -55,5 +55,6 @@
   "source_lastmod": "2025-08-30T11:53:58.094Z",
   "sync_type": "audio_hash",
   "title": "Behind You",
-  "tmdb_id": 684139
+  "tmdb_id": 684139,
+  "tmdb_updated_at": "2026-11-29T01:53:22Z"
 }

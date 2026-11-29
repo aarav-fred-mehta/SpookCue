@@ -3,7 +3,7 @@
   "runtime_minutes": 114,
   "scares": [
     {
-      "description": "Jake sees the Indian man following Gloria at the mall through Bellini\u2019s store window.",
+      "description": "Jake sees the Indian man following Gloria at the mall through Bellini’s store window.",
       "id": "scare_01",
       "resolved_time_ms": 2289000,
       "type": "minor"
@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "Jake\u2019s claustrophobia forces him against the tunnel wall in a state of panic.",
+      "description": "Jake’s claustrophobia forces him against the tunnel wall in a state of panic.",
       "id": "scare_03",
       "resolved_time_ms": 2899000,
       "type": "minor"
@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "The intruder presses the moving drill bit into Gloria\u2019s back.",
+      "description": "The intruder presses the moving drill bit into Gloria’s back.",
       "id": "scare_05",
       "resolved_time_ms": 3744000,
       "type": "minor"
@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "Two hands grab Jake\u2019s neck as he peers into the grave where Holly has been buried.",
+      "description": "Two hands grab Jake’s neck as he peers into the grave where Holly has been buried.",
       "id": "scare_07",
       "resolved_time_ms": 6148000,
       "type": "major"
@@ -49,5 +49,6 @@
   "source_lastmod": "2025-08-30T11:54:01.618Z",
   "sync_type": "audio_hash",
   "title": "Body Double",
-  "tmdb_id": 11507
+  "tmdb_id": 11507,
+  "tmdb_updated_at": "2026-11-29T01:53:23Z"
 }

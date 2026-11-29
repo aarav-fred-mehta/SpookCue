@@ -1,0 +1,41 @@
+{
+  "release_year": 2026,
+  "runtime_minutes": 92,
+  "scares": [
+    {
+      "description": "Celeste opens the car's door",
+      "id": "scare_01",
+      "resolved_time_ms": 2348000,
+      "type": "minor"
+    },
+    {
+      "description": "The chainsaw suddenly cuts through the door",
+      "id": "scare_02",
+      "resolved_time_ms": 3582000,
+      "type": "minor"
+    },
+    {
+      "description": "The lights goes out",
+      "id": "scare_03",
+      "resolved_time_ms": 4085000,
+      "type": "minor"
+    },
+    {
+      "description": "Something is thrown through the window",
+      "id": "scare_04",
+      "resolved_time_ms": 4145000,
+      "type": "minor"
+    },
+    {
+      "description": "The man appears",
+      "id": "scare_05",
+      "resolved_time_ms": 4721000,
+      "type": "minor"
+    }
+  ],
+  "source": "whenjumpscare",
+  "source_lastmod": "2026-11-28T22:42:47.680Z",
+  "sync_type": "audio_hash",
+  "title": "Onslaught",
+  "tmdb_id": 1284046
+}

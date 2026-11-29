@@ -5,7 +5,7 @@
     {
       "description": "The archeologist is pulled away.",
       "id": "scare_01",
-      "resolved_time_ms": 150000,
+      "resolved_time_ms": 125000,
       "type": "minor"
     },
     {
@@ -23,12 +23,12 @@
     {
       "description": "The vines suddenly wrap around her wrist.",
       "id": "scare_04",
-      "resolved_time_ms": 3187000,
+      "resolved_time_ms": 3019000,
       "type": "minor"
     }
   ],
   "source": "whenjumpscare",
-  "source_lastmod": "2026-04-24T01:43:11.460Z",
+  "source_lastmod": "2026-11-28T22:42:43.389Z",
   "sync_type": "audio_hash",
   "title": "The Ruins",
   "tmdb_id": 11152

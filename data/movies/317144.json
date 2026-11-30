@@ -3,7 +3,7 @@
   "runtime_minutes": 62,
   "scares": [
     {
-      "description": "A scary face flashes up on Casey\u2019s laptop. [Video].",
+      "description": "A scary face flashes up on Casey’s laptop. [Video].",
       "id": "scare_01",
       "resolved_time_ms": 928000,
       "type": "major"
@@ -13,5 +13,6 @@
   "source_lastmod": "2025-08-30T11:54:25.628Z",
   "sync_type": "audio_hash",
   "title": "Cyberbully",
-  "tmdb_id": 317144
+  "tmdb_id": 317144,
+  "tmdb_updated_at": "2026-11-30T05:40:00Z"
 }

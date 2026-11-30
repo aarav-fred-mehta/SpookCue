@@ -3,13 +3,13 @@
   "runtime_minutes": 105,
   "scares": [
     {
-      "description": "Kale\u2019s mother surprises him while he is looking at the neighbors through his binoculars.",
+      "description": "Kale’s mother surprises him while he is looking at the neighbors through his binoculars.",
       "id": "scare_01",
       "resolved_time_ms": 1881000,
       "type": "minor"
     },
     {
-      "description": "Kale looks around Mr Turner\u2019s house with the binoculars and sees Mr Turner staring at him through a window.",
+      "description": "Kale looks around Mr Turner’s house with the binoculars and sees Mr Turner staring at him through a window.",
       "id": "scare_02",
       "resolved_time_ms": 2962000,
       "type": "minor"
@@ -21,13 +21,13 @@
       "type": "minor"
     },
     {
-      "description": "There is a loud noise from Mr Turner\u2019s house and blood splatters on the window.",
+      "description": "There is a loud noise from Mr Turner’s house and blood splatters on the window.",
       "id": "scare_04",
       "resolved_time_ms": 3654000,
       "type": "minor"
     },
     {
-      "description": "There is an abrupt cut back to Mr Turner\u2019s house, accompanied by a sound effect.",
+      "description": "There is an abrupt cut back to Mr Turner’s house, accompanied by a sound effect.",
       "id": "scare_05",
       "resolved_time_ms": 3669000,
       "type": "minor"
@@ -51,7 +51,7 @@
       "type": "minor"
     },
     {
-      "description": "Mr Turner breaks into Kale\u2019s room with a baseball bat. [Video].",
+      "description": "Mr Turner breaks into Kale’s room with a baseball bat. [Video].",
       "id": "scare_09",
       "resolved_time_ms": 5246000,
       "type": "major"
@@ -63,7 +63,7 @@
       "type": "minor"
     },
     {
-      "description": "Mr Turner\u2019s face can be seen watching Kale through the window.",
+      "description": "Mr Turner’s face can be seen watching Kale through the window.",
       "id": "scare_11",
       "resolved_time_ms": 5453000,
       "type": "minor"
@@ -75,7 +75,7 @@
       "type": "minor"
     },
     {
-      "description": "Mr Turner appears behind Kale\u2019s mother after he frees her.",
+      "description": "Mr Turner appears behind Kale’s mother after he frees her.",
       "id": "scare_13",
       "resolved_time_ms": 5725000,
       "type": "minor"
@@ -85,5 +85,6 @@
   "source_lastmod": "2025-08-30T11:54:37.347Z",
   "sync_type": "audio_hash",
   "title": "Disturbia",
-  "tmdb_id": 8271
+  "tmdb_id": 8271,
+  "tmdb_updated_at": "2026-11-30T05:40:03Z"
 }

@@ -3,13 +3,13 @@
   "runtime_minutes": 79,
   "scares": [
     {
-      "description": "A worm-like mouth flies at Layla\u2019s eye while she is peeping through the hole.",
+      "description": "A worm-like mouth flies at Layla’s eye while she is peeping through the hole.",
       "id": "scare_01",
       "resolved_time_ms": 2550000,
       "type": "major"
     },
     {
-      "description": "Hermann is hit on the head after the hole says \u201cRemember, that was your dream.\u201d",
+      "description": "Hermann is hit on the head after the hole says “Remember, that was your dream.”",
       "id": "scare_02",
       "resolved_time_ms": 4231000,
       "type": "minor"
@@ -19,5 +19,6 @@
   "source_lastmod": "2025-08-30T11:54:33.296Z",
   "sync_type": "audio_hash",
   "title": "Deep Dark",
-  "tmdb_id": 341051
+  "tmdb_id": 341051,
+  "tmdb_updated_at": "2026-11-30T05:40:02Z"
 }

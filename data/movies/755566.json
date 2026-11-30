@@ -3,7 +3,7 @@
   "runtime_minutes": 114,
   "scares": [
     {
-      "description": "A vampire put her hand on the protagonist\u2019s shoulder.",
+      "description": "A vampire put her hand on the protagonist’s shoulder.",
       "id": "scare_01",
       "resolved_time_ms": 241000,
       "type": "minor"
@@ -25,5 +25,6 @@
   "source_lastmod": "2025-11-05T23:26:02.610Z",
   "sync_type": "audio_hash",
   "title": "Day Shift",
-  "tmdb_id": 755566
+  "tmdb_id": 755566,
+  "tmdb_updated_at": "2026-11-30T05:40:01Z"
 }

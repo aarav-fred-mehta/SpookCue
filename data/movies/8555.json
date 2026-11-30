@@ -15,13 +15,13 @@
       "type": "major"
     },
     {
-      "description": "Guy\u2019s bloody hand grabs the side of the metro door.",
+      "description": "Guy’s bloody hand grabs the side of the metro door.",
       "id": "scare_03",
       "resolved_time_ms": 1285000,
       "type": "minor"
     },
     {
-      "description": "Kate looks around the corner and there is a cut to a dog that\u2019s barking at her.",
+      "description": "Kate looks around the corner and there is a cut to a dog that’s barking at her.",
       "id": "scare_04",
       "resolved_time_ms": 1481000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2025-08-30T11:54:21.486Z",
   "sync_type": "audio_hash",
   "title": "Creep",
-  "tmdb_id": 8555
+  "tmdb_id": 8555,
+  "tmdb_updated_at": "2026-11-30T05:39:59Z"
 }

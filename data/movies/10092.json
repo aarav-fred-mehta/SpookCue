@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "Tom suddenly calls out to Owen while he\u2019s texting, startling him.",
+      "description": "Tom suddenly calls out to Owen while he’s texting, startling him.",
       "id": "scare_02",
       "resolved_time_ms": 1633000,
       "type": "minor"
@@ -63,7 +63,7 @@
       "type": "minor"
     },
     {
-      "description": "The killer suddenly grabs Lewis while he\u2019s looking down at Owen from the railings.",
+      "description": "The killer suddenly grabs Lewis while he’s looking down at Owen from the railings.",
       "id": "scare_11",
       "resolved_time_ms": 4091000,
       "type": "minor"
@@ -72,6 +72,7 @@
   "source": "whenjumpscare",
   "source_lastmod": "2025-09-06T20:21:35.426Z",
   "sync_type": "audio_hash",
-  "title": "Cry Wolf",
-  "tmdb_id": 10092
+  "title": "Cry_Wolf",
+  "tmdb_id": 10092,
+  "tmdb_updated_at": "2026-11-30T05:39:59Z"
 }

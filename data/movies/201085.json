@@ -3,13 +3,13 @@
   "runtime_minutes": 119,
   "scares": [
     {
-      "description": "The ghost of Edith\u2019s mother reaches out and touches Edith on the bed.",
+      "description": "The ghost of Edith’s mother reaches out and touches Edith on the bed.",
       "id": "scare_01",
       "resolved_time_ms": 178000,
       "type": "minor"
     },
     {
-      "description": "The ghost of Edith\u2019s mother turns around and screams at Edith.",
+      "description": "The ghost of Edith’s mother turns around and screams at Edith.",
       "id": "scare_02",
       "resolved_time_ms": 867000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2025-08-30T11:54:25.727Z",
   "sync_type": "audio_hash",
   "title": "Crimson Peak",
-  "tmdb_id": 201085
+  "tmdb_id": 201085,
+  "tmdb_updated_at": "2026-11-30T05:39:59Z"
 }

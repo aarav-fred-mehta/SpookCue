@@ -2231,7 +2231,7 @@
     "scare_count": 11,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "Cry Wolf",
+    "title": "Cry_Wolf",
     "tmdb_id": 10092
   },
   {
@@ -2326,7 +2326,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/zFYYFEhKS6JZvNW7gXeKeqnbcS7.jpg",
+    "poster_path": "/jVZWHmB8mhjbwbFGUf7Guackwsm.jpg",
     "release_year": 2019,
     "runtime_minutes": 100,
     "scare_count": 6,
@@ -2370,7 +2370,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/euLgEo2kvuLjYxbfOekWF3l82t6.jpg",
+    "poster_path": "/wVhLQ3yqWMCZIO3zzyAoVva5VxE.jpg",
     "release_year": 2013,
     "runtime_minutes": 97,
     "scare_count": 11,
@@ -2724,7 +2724,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/stM9N7eJmHKLmFR59JG4tLdN7Wk.jpg",
+    "poster_path": "/8V2jpc1K8icNr0EScpqARyitXlc.jpg",
     "release_year": 2026,
     "runtime_minutes": 91,
     "scare_count": 5,
@@ -3173,9 +3173,7 @@
     "runtime_minutes": 96,
     "scare_count": 19,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Evil Dead Rise",
     "tmdb_id": 713704
   },
@@ -3369,7 +3367,9 @@
     "runtime_minutes": 98,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Final Destination",
     "tmdb_id": 9532
   },
@@ -7780,7 +7780,9 @@
     "runtime_minutes": 96,
     "scare_count": 10,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Ready or Not",
     "tmdb_id": 567609
   },
@@ -9254,8 +9256,7 @@
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Teenage Sex and Death at Camp Miasma",
     "tmdb_id": 1240889
@@ -9335,9 +9336,7 @@
     "runtime_minutes": 106,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Thanksgiving",
     "tmdb_id": 1071215
   },
@@ -9440,7 +9439,9 @@
     "runtime_minutes": 86,
     "scare_count": 12,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Autopsy of Jane Doe",
     "tmdb_id": 397243
   },
@@ -9710,7 +9711,9 @@
     "runtime_minutes": 95,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Cabin in the Woods",
     "tmdb_id": 22970
   },
@@ -10875,7 +10878,9 @@
     "runtime_minutes": 90,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Hunt",
     "tmdb_id": 514847
   },
@@ -12069,7 +12074,9 @@
     "runtime_minutes": 83,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Texas Chain Saw Massacre",
     "tmdb_id": 30497
   },
@@ -12326,9 +12333,7 @@
     "runtime_minutes": 156,
     "scare_count": 5,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Wailing",
     "tmdb_id": 293670
   },
@@ -12405,7 +12410,9 @@
     "runtime_minutes": 92,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Witch",
     "tmdb_id": 310131
   },

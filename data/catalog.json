@@ -381,7 +381,9 @@
     "runtime_minutes": 97,
     "scare_count": 18,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "A Quiet Place Part II",
     "tmdb_id": 520763
   },
@@ -830,9 +832,7 @@
     "runtime_minutes": 119,
     "scare_count": 18,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Apocalypse Z: The Beginning of the End",
     "tmdb_id": 1118031
   },
@@ -1458,7 +1458,9 @@
     "runtime_minutes": 128,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Bram Stoker's Dracula",
     "tmdb_id": 6114
   },
@@ -2917,7 +2919,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/m5h3NtZ2ZfryIHl1MvatmANvIqQ.jpg",
+    "poster_path": "/bR5WxAytrI8fgoxNhaxey6bxicZ.jpg",
     "release_year": 2014,
     "runtime_minutes": 92,
     "scare_count": 4,
@@ -3250,7 +3252,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/vPVY3S57lEooBLJCg6KGdMHkUxm.jpg",
+    "poster_path": "/jdbFKRF9pWUY7aFUk19ys4zHoBV.jpg",
     "release_year": 2026,
     "runtime_minutes": 97,
     "scare_count": 5,
@@ -3318,24 +3320,13 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/9J9Wy39ZjrVmfk7yMkulpcI5sy0.jpg",
-    "release_year": 2021,
-    "runtime_minutes": 108,
-    "scare_count": 12,
-    "sync_type": "audio_hash",
-    "tags": [],
-    "title": "Fear Street Part One: 1994",
-    "tmdb_id": 591273
-  },
-  {
-    "has_acoustic_sync": false,
     "poster_path": "/rmEPtz3Ufzol2VWUAZYzOFaBio3.jpg",
     "release_year": 2021,
     "runtime_minutes": 115,
     "scare_count": 5,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "Fear Street Part Three: 1666",
+    "title": "Fear Street: 1666",
     "tmdb_id": 591275
   },
   {
@@ -3346,8 +3337,19 @@
     "scare_count": 15,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "Fear Street Part Two: 1978",
+    "title": "Fear Street: 1978",
     "tmdb_id": 591274
+  },
+  {
+    "has_acoustic_sync": false,
+    "poster_path": "/9J9Wy39ZjrVmfk7yMkulpcI5sy0.jpg",
+    "release_year": 2021,
+    "runtime_minutes": 108,
+    "scare_count": 12,
+    "sync_type": "audio_hash",
+    "tags": [],
+    "title": "Fear Street: 1994",
+    "tmdb_id": 591273
   },
   {
     "has_acoustic_sync": false,
@@ -3357,7 +3359,7 @@
     "scare_count": 5,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "Feardotcom",
+    "title": "FearDotCom",
     "tmdb_id": 9544
   },
   {
@@ -3367,15 +3369,13 @@
     "runtime_minutes": 98,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Final Destination",
     "tmdb_id": 9532
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/vnFgxRlLTA9fDNcGXLiHmgwmIEo.jpg",
+    "poster_path": "/dg6Tf98InieJSClSKQJTQevYWmB.jpg",
     "release_year": 2003,
     "runtime_minutes": 90,
     "scare_count": 3,
@@ -3399,7 +3399,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/Akx1Po4ZLetOWfYJhQf75tbhTtK.jpg",
+    "poster_path": "/5zH9Qe6zaWW4LgtEA8aiTJVUSt4.jpg",
     "release_year": 2011,
     "runtime_minutes": 91,
     "scare_count": 5,
@@ -8502,7 +8502,9 @@
     "runtime_minutes": 99,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Shaun of the Dead",
     "tmdb_id": 747
   },
@@ -13672,7 +13674,9 @@
     "runtime_minutes": 88,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Zombieland",
     "tmdb_id": 19908
   },

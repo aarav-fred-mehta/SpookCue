@@ -3,7 +3,7 @@
   "runtime_minutes": 93,
   "scares": [
     {
-      "description": "Lucy\u2019s daughter appears in a dream and doesn\u2019t appear to be human.",
+      "description": "Lucy’s daughter appears in a dream and doesn’t appear to be human.",
       "id": "scare_01",
       "resolved_time_ms": 1805000,
       "type": "minor"
@@ -19,5 +19,6 @@
   "source_lastmod": "2025-08-30T11:54:55.324Z",
   "sync_type": "audio_hash",
   "title": "False Positive",
-  "tmdb_id": 591634
+  "tmdb_id": 591634,
+  "tmdb_updated_at": "2026-12-01T13:38:22Z"
 }

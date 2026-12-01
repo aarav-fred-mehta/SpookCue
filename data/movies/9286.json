@@ -3,25 +3,25 @@
   "runtime_minutes": 92,
   "scares": [
     {
-      "description": "Wendy\u2019s lamp light sparks and goes out.",
+      "description": "Wendy’s lamp light sparks and goes out.",
       "id": "scare_01",
       "resolved_time_ms": 2236000,
       "type": "minor"
     },
     {
-      "description": "The engine fan stuck in Frankie\u2019s head suddenly spins causing his head to jerk forward.",
+      "description": "The engine fan stuck in Frankie’s head suddenly spins causing his head to jerk forward.",
       "id": "scare_02",
       "resolved_time_ms": 2905000,
       "type": "minor"
     },
     {
-      "description": "The weights come down on Lewis\u2019s head, causing it to explode.",
+      "description": "The weights come down on Lewis’s head, causing it to explode.",
       "id": "scare_03",
       "resolved_time_ms": 3339000,
       "type": "minor"
     },
     {
-      "description": "Wendy and Kevin bang on the gate to get Erin\u2019s attention.",
+      "description": "Wendy and Kevin bang on the gate to get Erin’s attention.",
       "id": "scare_04",
       "resolved_time_ms": 3505000,
       "type": "minor"
@@ -37,5 +37,6 @@
   "source_lastmod": "2025-08-30T11:54:59.423Z",
   "sync_type": "audio_hash",
   "title": "Final Destination 3",
-  "tmdb_id": 9286
+  "tmdb_id": 9286,
+  "tmdb_updated_at": "2026-12-01T13:38:23Z"
 }

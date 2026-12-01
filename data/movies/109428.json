@@ -15,7 +15,7 @@
       "type": "major"
     },
     {
-      "description": "A girl\u2019s possessed face flashes briefly on the screen.",
+      "description": "A girl’s possessed face flashes briefly on the screen.",
       "id": "scare_03",
       "resolved_time_ms": 1267000,
       "type": "minor"
@@ -57,7 +57,7 @@
       "type": "minor"
     },
     {
-      "description": "Mia grabs Olivia\u2019s arm as she tries to get the gun.",
+      "description": "Mia grabs Olivia’s arm as she tries to get the gun.",
       "id": "scare_10",
       "resolved_time_ms": 2266000,
       "type": "minor"
@@ -127,5 +127,6 @@
   "source_lastmod": "2026-08-31T18:41:02.461Z",
   "sync_type": "audio_hash",
   "title": "Evil Dead",
-  "tmdb_id": 109428
+  "tmdb_id": 109428,
+  "tmdb_updated_at": "2026-12-01T13:38:21Z"
 }

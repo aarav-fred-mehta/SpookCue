@@ -69,7 +69,7 @@
       "type": "minor"
     },
     {
-      "description": "A creature\u2019s hand reaches down and grabs Portman around the face. [Video]",
+      "description": "A creature’s hand reaches down and grabs Portman around the face. [Video]",
       "id": "scare_12",
       "resolved_time_ms": 4046000,
       "type": "major"
@@ -81,7 +81,7 @@
       "type": "minor"
     },
     {
-      "description": "For a 5 minute period, the camera switches to John\u2019s first person POV and various creatures leap out suddenly and attack John.",
+      "description": "For a 5 minute period, the camera switches to John’s first person POV and various creatures leap out suddenly and attack John.",
       "id": "scare_14",
       "resolved_time_ms": 5400000,
       "type": "minor"
@@ -97,5 +97,6 @@
   "source_lastmod": "2025-08-30T11:54:41.550Z",
   "sync_type": "audio_hash",
   "title": "Doom",
-  "tmdb_id": 8814
+  "tmdb_id": 8814,
+  "tmdb_updated_at": "2026-12-01T13:38:20Z"
 }

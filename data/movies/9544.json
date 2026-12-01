@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "As the camera pans up from a woman\u2019s feet, it cuts to a different screaming woman just before it gets to her face.",
+      "description": "As the camera pans up from a woman’s feet, it cuts to a different screaming woman just before it gets to her face.",
       "id": "scare_02",
       "resolved_time_ms": 3253000,
       "type": "minor"
@@ -21,13 +21,13 @@
       "type": "minor"
     },
     {
-      "description": "The corpse\u2019s head suddenly turns towards Terry.",
+      "description": "The corpse’s head suddenly turns towards Terry.",
       "id": "scare_04",
       "resolved_time_ms": 4017000,
       "type": "minor"
     },
     {
-      "description": "While walking through the darkness, the tortured girl suddenly comes into Terry\u2019s view.",
+      "description": "While walking through the darkness, the tortured girl suddenly comes into Terry’s view.",
       "id": "scare_05",
       "resolved_time_ms": 4313000,
       "type": "minor"
@@ -36,6 +36,7 @@
   "source": "whenjumpscare",
   "source_lastmod": "2025-08-30T11:54:59.431Z",
   "sync_type": "audio_hash",
-  "title": "Feardotcom",
-  "tmdb_id": 9544
+  "title": "FearDotCom",
+  "tmdb_id": 9544,
+  "tmdb_updated_at": "2026-12-01T13:38:23Z"
 }

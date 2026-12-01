@@ -3,7 +3,7 @@
   "runtime_minutes": 91,
   "scares": [
     {
-      "description": "Isaac\u2019s head jolts up suddenly as he regains consciousness.",
+      "description": "Isaac’s head jolts up suddenly as he regains consciousness.",
       "id": "scare_01",
       "resolved_time_ms": 3010000,
       "type": "minor"
@@ -37,5 +37,6 @@
   "source_lastmod": "2025-08-30T11:54:59.494Z",
   "sync_type": "audio_hash",
   "title": "Final Destination 5",
-  "tmdb_id": 55779
+  "tmdb_id": 55779,
+  "tmdb_updated_at": "2026-12-01T13:38:23Z"
 }

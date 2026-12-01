@@ -21,13 +21,13 @@
       "type": "minor"
     },
     {
-      "description": "As Ben says \u201cI have the antidote\u201d he is suddenly tackled by Jason.",
+      "description": "As Ben says “I have the antidote” he is suddenly tackled by Jason.",
       "id": "scare_04",
       "resolved_time_ms": 4787000,
       "type": "minor"
     },
     {
-      "description": "As Zoe says \u201cBen, get up\u201d, she is suddenly attacked by the Game-master.",
+      "description": "As Zoe says “Ben, get up”, she is suddenly attacked by the Game-master.",
       "id": "scare_05",
       "resolved_time_ms": 5223000,
       "type": "minor"
@@ -37,5 +37,6 @@
   "source_lastmod": "2026-02-04T15:37:50.257Z",
   "sync_type": "audio_hash",
   "title": "Escape Room",
-  "tmdb_id": 522681
+  "tmdb_id": 522681,
+  "tmdb_updated_at": "2026-12-01T13:38:21Z"
 }

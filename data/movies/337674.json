@@ -3,13 +3,13 @@
   "runtime_minutes": 131,
   "scares": [
     {
-      "description": "A gloved hand suddenly appears as Mich\u00e8le attempts to close the glass doors.",
+      "description": "A gloved hand suddenly appears as Michèle attempts to close the glass doors.",
       "id": "scare_01",
       "resolved_time_ms": 960000,
       "type": "major"
     },
     {
-      "description": "There is an abrupt flashback to the masked man attacking Mich\u00e8le.",
+      "description": "There is an abrupt flashback to the masked man attacking Michèle.",
       "id": "scare_02",
       "resolved_time_ms": 1847000,
       "type": "minor"
@@ -21,25 +21,25 @@
       "type": "minor"
     },
     {
-      "description": "Mich\u00e8le\u2019s cat jumps on her during a tense scene.",
+      "description": "Michèle’s cat jumps on her during a tense scene.",
       "id": "scare_04",
       "resolved_time_ms": 4303000,
       "type": "minor"
     },
     {
-      "description": "The masked man appears behind Mich\u00e8le.",
+      "description": "The masked man appears behind Michèle.",
       "id": "scare_05",
       "resolved_time_ms": 4977000,
       "type": "minor"
     },
     {
-      "description": "A deer jumps in front of Mich\u00e8le\u2019s car.",
+      "description": "A deer jumps in front of Michèle’s car.",
       "id": "scare_06",
       "resolved_time_ms": 5374000,
       "type": "minor"
     },
     {
-      "description": "Mich\u00e8le turns around and the masked man is standing in front of her.",
+      "description": "Michèle turns around and the masked man is standing in front of her.",
       "id": "scare_07",
       "resolved_time_ms": 6962000,
       "type": "minor"
@@ -49,5 +49,6 @@
   "source_lastmod": "2025-09-06T20:21:35.351Z",
   "sync_type": "audio_hash",
   "title": "Elle",
-  "tmdb_id": 337674
+  "tmdb_id": 337674,
+  "tmdb_updated_at": "2026-12-01T13:38:21Z"
 }

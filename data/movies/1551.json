@@ -3,7 +3,7 @@
   "runtime_minutes": 115,
   "scares": [
     {
-      "description": "The camera suddenly cuts from an extreme close up of Nelson\u2019s face to a top down shot of a field (accompanied by a sound effect).",
+      "description": "The camera suddenly cuts from an extreme close up of Nelson’s face to a top down shot of a field (accompanied by a sound effect).",
       "id": "scare_01",
       "resolved_time_ms": 1242000,
       "type": "minor"
@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "There is a sudden cut to Billy\u2019s coffin accompanied by a sound effect.",
+      "description": "There is a sudden cut to Billy’s coffin accompanied by a sound effect.",
       "id": "scare_07",
       "resolved_time_ms": 6132000,
       "type": "minor"
@@ -49,5 +49,6 @@
   "source_lastmod": "2025-08-30T11:54:59.569Z",
   "sync_type": "audio_hash",
   "title": "Flatliners",
-  "tmdb_id": 1551
+  "tmdb_id": 1551,
+  "tmdb_updated_at": "2026-12-01T13:38:24Z"
 }

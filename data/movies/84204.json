@@ -3,7 +3,7 @@
   "runtime_minutes": 94,
   "scares": [
     {
-      "description": "The small grabber jumps up after Lisa asks \u201cis it dead?\u201d and then attacks the group.",
+      "description": "The small grabber jumps up after Lisa asks “is it dead?” and then attacks the group.",
       "id": "scare_01",
       "resolved_time_ms": 2560000,
       "type": "minor"
@@ -13,5 +13,6 @@
   "source_lastmod": "2025-08-30T11:55:16.923Z",
   "sync_type": "audio_hash",
   "title": "Grabbers",
-  "tmdb_id": 84204
+  "tmdb_id": 84204,
+  "tmdb_updated_at": "2026-12-02T19:39:29Z"
 }

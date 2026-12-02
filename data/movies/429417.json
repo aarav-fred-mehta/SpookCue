@@ -21,7 +21,7 @@
       "type": "minor"
     },
     {
-      "description": "After Tony shines the torch around and says \u201chello\u201d, several birds suddenly fly away.",
+      "description": "After Tony shines the torch around and says “hello”, several birds suddenly fly away.",
       "id": "scare_04",
       "resolved_time_ms": 1613000,
       "type": "minor"
@@ -75,13 +75,13 @@
       "type": "minor"
     },
     {
-      "description": "There is a loud bang on Simon\u2019s car.",
+      "description": "There is a loud bang on Simon’s car.",
       "id": "scare_13",
       "resolved_time_ms": 3242000,
       "type": "minor"
     },
     {
-      "description": "Simon leans back to reveal a figure at the driver\u2019s side window.",
+      "description": "Simon leans back to reveal a figure at the driver’s side window.",
       "id": "scare_14",
       "resolved_time_ms": 3263000,
       "type": "major"
@@ -133,5 +133,6 @@
   "source_lastmod": "2025-08-30T11:55:11.839Z",
   "sync_type": "audio_hash",
   "title": "Ghost Stories",
-  "tmdb_id": 429417
+  "tmdb_id": 429417,
+  "tmdb_updated_at": "2026-12-02T19:39:28Z"
 }

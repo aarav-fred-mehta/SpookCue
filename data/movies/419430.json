@@ -3,7 +3,7 @@
   "runtime_minutes": 104,
   "scares": [
     {
-      "description": "Roses\u2019s car runs into a deer.",
+      "description": "Roses’s car runs into a deer.",
       "id": "scare_01",
       "resolved_time_ms": 620000,
       "type": "minor"
@@ -67,5 +67,6 @@
   "source_lastmod": "2025-08-30T11:55:11.771Z",
   "sync_type": "audio_hash",
   "title": "Get Out",
-  "tmdb_id": 419430
+  "tmdb_id": 419430,
+  "tmdb_updated_at": "2026-12-02T19:39:28Z"
 }

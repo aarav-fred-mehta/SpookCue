@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "Ray opens the door startling Karen. Immediately after this Laurie yells \u201cgotcha\u201d on the stairs startling both Ray and Karen.",
+      "description": "Ray opens the door startling Karen. Immediately after this Laurie yells “gotcha” on the stairs startling both Ray and Karen.",
       "id": "scare_05",
       "resolved_time_ms": 2556000,
       "type": "minor"
@@ -39,13 +39,13 @@
       "type": "minor"
     },
     {
-      "description": "Vicky jumps out of Julian\u2019s bedroom screaming (as a joke) after pretending to be abducted.",
+      "description": "Vicky jumps out of Julian’s bedroom screaming (as a joke) after pretending to be abducted.",
       "id": "scare_07",
       "resolved_time_ms": 3398000,
       "type": "minor"
     },
     {
-      "description": "Vicky tries to close the closet door but it won\u2019t close. Suddenly Michael walks out and attacks Vicky.",
+      "description": "Vicky tries to close the closet door but it won’t close. Suddenly Michael walks out and attacks Vicky.",
       "id": "scare_08",
       "resolved_time_ms": 3505000,
       "type": "minor"
@@ -75,7 +75,7 @@
       "type": "major"
     },
     {
-      "description": "After seeing a trail of blood, Laurie opens a closet door and finds Ray\u2019s dead body.",
+      "description": "After seeing a trail of blood, Laurie opens a closet door and finds Ray’s dead body.",
       "id": "scare_13",
       "resolved_time_ms": 5538000,
       "type": "minor"
@@ -91,5 +91,6 @@
   "source_lastmod": "2026-05-30T14:56:17.529Z",
   "sync_type": "audio_hash",
   "title": "Halloween",
-  "tmdb_id": 424139
+  "tmdb_id": 424139,
+  "tmdb_updated_at": "2026-12-02T19:39:31Z"
 }

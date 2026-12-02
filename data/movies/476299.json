@@ -9,7 +9,7 @@
       "type": "major"
     },
     {
-      "description": "Accompanied by a sound effect, we see the candy truck\u2019s lights in the distance.",
+      "description": "Accompanied by a sound effect, we see the candy truck’s lights in the distance.",
       "id": "scare_02",
       "resolved_time_ms": 646000,
       "type": "minor"
@@ -75,7 +75,7 @@
       "type": "minor"
     },
     {
-      "description": "Beth says \u201cMom?\u201d before she is attacked from behind.",
+      "description": "Beth says “Mom?” before she is attacked from behind.",
       "id": "scare_13",
       "resolved_time_ms": 2761000,
       "type": "major"
@@ -133,5 +133,6 @@
   "source_lastmod": "2025-09-06T20:21:35.278Z",
   "sync_type": "audio_hash",
   "title": "Ghostland",
-  "tmdb_id": 476299
+  "tmdb_id": 476299,
+  "tmdb_updated_at": "2026-12-02T19:39:28Z"
 }

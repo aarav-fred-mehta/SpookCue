@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "In the distance someone shouts \u2018Hawkins\u2019, accompanied by a sound cue.",
+      "description": "In the distance someone shouts ‘Hawkins’, accompanied by a sound cue.",
       "id": "scare_02",
       "resolved_time_ms": 245000,
       "type": "minor"
@@ -93,7 +93,7 @@
       "type": "minor"
     },
     {
-      "description": "While being shot at by Vanessa, Michael pushes open the car door which hits Vanessa\u2019s gun, causing her to shoot herself.",
+      "description": "While being shot at by Vanessa, Michael pushes open the car door which hits Vanessa’s gun, causing her to shoot herself.",
       "id": "scare_16",
       "resolved_time_ms": 3060000,
       "type": "minor"
@@ -139,5 +139,6 @@
   "source_lastmod": "2025-08-30T11:55:25.703Z",
   "sync_type": "audio_hash",
   "title": "Halloween Kills",
-  "tmdb_id": 610253
+  "tmdb_id": 610253,
+  "tmdb_updated_at": "2026-12-03T23:14:08Z"
 }

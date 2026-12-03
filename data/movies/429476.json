@@ -33,13 +33,13 @@
       "type": "minor"
     },
     {
-      "description": "One of the park actors scares Natalie with a chainsaw while she\u2019s talking to Gavin.",
+      "description": "One of the park actors scares Natalie with a chainsaw while she’s talking to Gavin.",
       "id": "scare_06",
       "resolved_time_ms": 712000,
       "type": "minor"
     },
     {
-      "description": "An actor dressed as a clown jumps in front of Natalie and Gavin while they\u2019re walking.",
+      "description": "An actor dressed as a clown jumps in front of Natalie and Gavin while they’re walking.",
       "id": "scare_07",
       "resolved_time_ms": 977000,
       "type": "minor"
@@ -141,13 +141,13 @@
       "type": "major"
     },
     {
-      "description": "The killer\u2019s hand slowly reaches for Natalie\u2019s hair and then suddenly pulls down accompanied by a loud thud sound.",
+      "description": "The killer’s hand slowly reaches for Natalie’s hair and then suddenly pulls down accompanied by a loud thud sound.",
       "id": "scare_24",
       "resolved_time_ms": 3527000,
       "type": "minor"
     },
     {
-      "description": "A mechanical prop springs out of the box after Brooke says \u201cHe\u2019s not in here.\u201d",
+      "description": "A mechanical prop springs out of the box after Brooke says “He’s not in here.”",
       "id": "scare_25",
       "resolved_time_ms": 4481000,
       "type": "minor"
@@ -165,7 +165,7 @@
       "type": "minor"
     },
     {
-      "description": "The killer\u2019s axe suddenly slashes through the wall.",
+      "description": "The killer’s axe suddenly slashes through the wall.",
       "id": "scare_28",
       "resolved_time_ms": 4756000,
       "type": "minor"
@@ -175,5 +175,6 @@
   "source_lastmod": "2025-08-30T11:55:35.814Z",
   "sync_type": "audio_hash",
   "title": "Hell Fest",
-  "tmdb_id": 429476
+  "tmdb_id": 429476,
+  "tmdb_updated_at": "2026-12-03T23:14:08Z"
 }

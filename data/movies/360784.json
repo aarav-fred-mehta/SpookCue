@@ -33,7 +33,7 @@
       "type": "minor"
     },
     {
-      "description": "A rock hits the family\u2019s parked car.",
+      "description": "A rock hits the family’s parked car.",
       "id": "scare_06",
       "resolved_time_ms": 3195000,
       "type": "minor"
@@ -43,5 +43,6 @@
   "source_lastmod": "2025-08-30T11:55:41.028Z",
   "sync_type": "audio_hash",
   "title": "Hidden",
-  "tmdb_id": 360784
+  "tmdb_id": 360784,
+  "tmdb_updated_at": "2026-12-03T23:14:09Z"
 }

@@ -3,7 +3,7 @@
   "runtime_minutes": 57,
   "scares": [
     {
-      "description": "A knock is heard at Seylan\u2019s door, which is revealed to just be a late delivery.",
+      "description": "A knock is heard at Seylan’s door, which is revealed to just be a late delivery.",
       "id": "scare_01",
       "resolved_time_ms": 1078000,
       "type": "minor"
@@ -27,13 +27,13 @@
       "type": "minor"
     },
     {
-      "description": "Emma\u2019s drinking glass suddenly shatters.",
+      "description": "Emma’s drinking glass suddenly shatters.",
       "id": "scare_05",
       "resolved_time_ms": 1897000,
       "type": "major"
     },
     {
-      "description": "A warbling sound is heard as the lights in everyone\u2019s rooms begin to flicker.",
+      "description": "A warbling sound is heard as the lights in everyone’s rooms begin to flicker.",
       "id": "scare_06",
       "resolved_time_ms": 2078000,
       "type": "minor"
@@ -45,19 +45,19 @@
       "type": "major"
     },
     {
-      "description": "Emma\u2019s camera pans down and a floating face filter is seen.",
+      "description": "Emma’s camera pans down and a floating face filter is seen.",
       "id": "scare_08",
       "resolved_time_ms": 2341000,
       "type": "minor"
     },
     {
-      "description": "Emma\u2019s cabinet doors burst open.",
+      "description": "Emma’s cabinet doors burst open.",
       "id": "scare_09",
       "resolved_time_ms": 2408000,
       "type": "minor"
     },
     {
-      "description": "Alan\u2019s body falls to the floor behind Radina.",
+      "description": "Alan’s body falls to the floor behind Radina.",
       "id": "scare_10",
       "resolved_time_ms": 2511000,
       "type": "major"
@@ -75,19 +75,19 @@
       "type": "minor"
     },
     {
-      "description": "Haley\u2019s chair gets pulled away.",
+      "description": "Haley’s chair gets pulled away.",
       "id": "scare_13",
       "resolved_time_ms": 2620000,
       "type": "minor"
     },
     {
-      "description": "A mysterious face appears in Teddy\u2019s view.",
+      "description": "A mysterious face appears in Teddy’s view.",
       "id": "scare_14",
       "resolved_time_ms": 2744000,
       "type": "major"
     },
     {
-      "description": "Another mysterious face appears in Teddy\u2019s view as loud screaming is heard.",
+      "description": "Another mysterious face appears in Teddy’s view as loud screaming is heard.",
       "id": "scare_15",
       "resolved_time_ms": 2762000,
       "type": "major"
@@ -99,7 +99,7 @@
       "type": "minor"
     },
     {
-      "description": "Teddy\u2019s flashlight explodes.",
+      "description": "Teddy’s flashlight explodes.",
       "id": "scare_17",
       "resolved_time_ms": 2851000,
       "type": "minor"
@@ -117,19 +117,19 @@
       "type": "minor"
     },
     {
-      "description": "A window shatters off-screen as Jemma breaks into Haley\u2019s house.",
+      "description": "A window shatters off-screen as Jemma breaks into Haley’s house.",
       "id": "scare_20",
       "resolved_time_ms": 3041000,
       "type": "minor"
     },
     {
-      "description": "Jemma\u2019s hand reaches for the camera.",
+      "description": "Jemma’s hand reaches for the camera.",
       "id": "scare_21",
       "resolved_time_ms": 3100000,
       "type": "minor"
     },
     {
-      "description": "Haley\u2019s cabinets and drawers burst open.",
+      "description": "Haley’s cabinets and drawers burst open.",
       "id": "scare_22",
       "resolved_time_ms": 3119000,
       "type": "major"
@@ -151,5 +151,6 @@
   "source_lastmod": "2026-01-20T17:20:39.651Z",
   "sync_type": "audio_hash",
   "title": "Host",
-  "tmdb_id": 723072
+  "tmdb_id": 723072,
+  "tmdb_updated_at": "2026-12-03T23:14:09Z"
 }

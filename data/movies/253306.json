@@ -3,19 +3,19 @@
   "runtime_minutes": 111,
   "scares": [
     {
-      "description": "A car suddenly crashes into the back of Kylie\u2019s car.",
+      "description": "A car suddenly crashes into the back of Kylie’s car.",
       "id": "scare_01",
       "resolved_time_ms": 260000,
       "type": "minor"
     },
     {
-      "description": "The driver of the white car walks up to Kylie\u2019s window, accompanied with a loud musical sting.",
+      "description": "The driver of the white car walks up to Kylie’s window, accompanied with a loud musical sting.",
       "id": "scare_02",
       "resolved_time_ms": 271000,
       "type": "minor"
     },
     {
-      "description": "The computer that Kylie\u2019s using, short-circuits.",
+      "description": "The computer that Kylie’s using, short-circuits.",
       "id": "scare_03",
       "resolved_time_ms": 783000,
       "type": "minor"
@@ -33,19 +33,19 @@
       "type": "minor"
     },
     {
-      "description": "After Kylie\u2019s ankle bracelet beeps, grabbing her attention, a diseased-looking hand comes out from under a piece of furniture and grabs her leg.",
+      "description": "After Kylie’s ankle bracelet beeps, grabbing her attention, a diseased-looking hand comes out from under a piece of furniture and grabs her leg.",
       "id": "scare_06",
       "resolved_time_ms": 1356000,
       "type": "major"
     },
     {
-      "description": "While she\u2019s in the shower, Kylie crouches and is then attacked by the possessed teddy bear, accompanied by a loud musical sting.",
+      "description": "While she’s in the shower, Kylie crouches and is then attacked by the possessed teddy bear, accompanied by a loud musical sting.",
       "id": "scare_07",
       "resolved_time_ms": 1967000,
       "type": "minor"
     },
     {
-      "description": "Graham startles Kylie while she\u2019s dancing.",
+      "description": "Graham startles Kylie while she’s dancing.",
       "id": "scare_08",
       "resolved_time_ms": 2276000,
       "type": "minor"
@@ -57,19 +57,19 @@
       "type": "minor"
     },
     {
-      "description": "While Amos is trying to look through the presumed killer\u2019s window, Kylie suddenly opens it from inside, startling Amos in the process, accompanied by a musical stinger.",
+      "description": "While Amos is trying to look through the presumed killer’s window, Kylie suddenly opens it from inside, startling Amos in the process, accompanied by a musical stinger.",
       "id": "scare_10",
       "resolved_time_ms": 3391000,
       "type": "minor"
     },
     {
-      "description": "The flash from Amos\u2019s camera reveals the presumed killer\u2019s silhouette standing behind a window, staring at Amos. This is accompanied by a loud musical stinger.",
+      "description": "The flash from Amos’s camera reveals the presumed killer’s silhouette standing behind a window, staring at Amos. This is accompanied by a loud musical stinger.",
       "id": "scare_11",
       "resolved_time_ms": 3899000,
       "type": "minor"
     },
     {
-      "description": "The burned teddy bear in the back of Amos\u2019s car suddenly starts to speak and startles him, accompanied by a musical stinger.",
+      "description": "The burned teddy bear in the back of Amos’s car suddenly starts to speak and startles him, accompanied by a musical stinger.",
       "id": "scare_12",
       "resolved_time_ms": 4212000,
       "type": "minor"
@@ -99,7 +99,7 @@
       "type": "minor"
     },
     {
-      "description": "Miriam opens a cupboard in the bathroom and Eugene stumbles out of it, prompting both of them to scream. Close-up on Miriam\u2019s face as she\u2019s screaming. Accompanied by a musical stinger.",
+      "description": "Miriam opens a cupboard in the bathroom and Eugene stumbles out of it, prompting both of them to scream. Close-up on Miriam’s face as she’s screaming. Accompanied by a musical stinger.",
       "id": "scare_17",
       "resolved_time_ms": 5412000,
       "type": "major"
@@ -121,5 +121,6 @@
   "source_lastmod": "2025-08-30T11:55:48.349Z",
   "sync_type": "audio_hash",
   "title": "Housebound",
-  "tmdb_id": 253306
+  "tmdb_id": 253306,
+  "tmdb_updated_at": "2026-12-03T23:14:12Z"
 }

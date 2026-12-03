@@ -3,7 +3,7 @@
   "runtime_minutes": 101,
   "scares": [
     {
-      "description": "A deer runs in front of Robert\u2019s car.",
+      "description": "A deer runs in front of Robert’s car.",
       "id": "scare_01",
       "resolved_time_ms": 246000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2025-08-30T11:55:52.575Z",
   "sync_type": "audio_hash",
   "title": "I Am Legend",
-  "tmdb_id": 6479
+  "tmdb_id": 6479,
+  "tmdb_updated_at": "2026-12-03T23:14:13Z"
 }

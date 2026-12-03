@@ -3,7 +3,7 @@
   "runtime_minutes": 128,
   "scares": [
     {
-      "description": "A bird flies into the window of Charlie\u2019s classroom however we see the bird flying towards the window beforehand which substantially reduces the impact.",
+      "description": "A bird flies into the window of Charlie’s classroom however we see the bird flying towards the window beforehand which substantially reduces the impact.",
       "id": "scare_01",
       "resolved_time_ms": 869000,
       "type": "minor"
@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "Shortly after Annie says \u201cCharlie, what\u2019s wrong?\u201d the candle on the table flares up.",
+      "description": "Shortly after Annie says “Charlie, what’s wrong?” the candle on the table flares up.",
       "id": "scare_05",
       "resolved_time_ms": 4709000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2026-04-28T00:17:18.325Z",
   "sync_type": "audio_hash",
   "title": "Hereditary",
-  "tmdb_id": 493922
+  "tmdb_id": 493922,
+  "tmdb_updated_at": "2026-12-03T23:14:09Z"
 }

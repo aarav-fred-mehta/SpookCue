@@ -3,25 +3,25 @@
   "runtime_minutes": 92,
   "scares": [
     {
-      "description": "Anton\u2019s mother looks up in bed and sees writing on the ceiling causing her to scream.",
+      "description": "Anton’s mother looks up in bed and sees writing on the ceiling causing her to scream.",
       "id": "scare_01",
       "resolved_time_ms": 193000,
       "type": "minor"
     },
     {
-      "description": "The cat jumps onto the bed and yowls, startling Anton\u2019s mother.",
+      "description": "The cat jumps onto the bed and yowls, startling Anton’s mother.",
       "id": "scare_02",
       "resolved_time_ms": 307000,
       "type": "minor"
     },
     {
-      "description": "Accompanied by a loud sound effect, the camera cuts to a close up of two bodies with Jack-o\u2019-lantern heads.",
+      "description": "Accompanied by a loud sound effect, the camera cuts to a close up of two bodies with Jack-o’-lantern heads.",
       "id": "scare_03",
       "resolved_time_ms": 377000,
       "type": "minor"
     },
     {
-      "description": "A hand grabs Anton\u2019s mother and pulls her under the bed.",
+      "description": "A hand grabs Anton’s mother and pulls her under the bed.",
       "id": "scare_04",
       "resolved_time_ms": 428000,
       "type": "minor"
@@ -51,7 +51,7 @@
       "type": "minor"
     },
     {
-      "description": "The hand suddenly grabs the head of the band\u2019s singer.",
+      "description": "The hand suddenly grabs the head of the band’s singer.",
       "id": "scare_09",
       "resolved_time_ms": 4556000,
       "type": "minor"
@@ -67,5 +67,6 @@
   "source_lastmod": "2025-08-30T11:55:52.644Z",
   "sync_type": "audio_hash",
   "title": "Idle Hands",
-  "tmdb_id": 6552
+  "tmdb_id": 6552,
+  "tmdb_updated_at": "2026-12-04T12:26:59Z"
 }

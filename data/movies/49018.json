@@ -9,13 +9,13 @@
       "type": "minor"
     },
     {
-      "description": "A voice in the baby monitor yells \u201cNOW\u201d.",
+      "description": "A voice in the baby monitor yells “NOW”.",
       "id": "scare_02",
       "resolved_time_ms": 1352000,
       "type": "minor"
     },
     {
-      "description": "Renai sees a man standing behind her daughter\u2019s crib.",
+      "description": "Renai sees a man standing behind her daughter’s crib.",
       "id": "scare_03",
       "resolved_time_ms": 1672000,
       "type": "minor"
@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "A strange man walks through Renai\u2019s bedroom before lunging at her.",
+      "description": "A strange man walks through Renai’s bedroom before lunging at her.",
       "id": "scare_07",
       "resolved_time_ms": 2216000,
       "type": "major"
@@ -151,5 +151,6 @@
   "source_lastmod": "2025-08-30T11:55:56.188Z",
   "sync_type": "audio_hash",
   "title": "Insidious",
-  "tmdb_id": 49018
+  "tmdb_id": 49018,
+  "tmdb_updated_at": "2026-12-04T12:27:00Z"
 }

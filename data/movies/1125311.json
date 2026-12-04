@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "Jessica\u2019s father suddenly grabs her",
+      "description": "Jessica’s father suddenly grabs her",
       "id": "scare_02",
       "resolved_time_ms": 131000,
       "type": "minor"
@@ -21,7 +21,7 @@
       "type": "major"
     },
     {
-      "description": "Alice\u2019s mom jumps out of the doorway at Jessica",
+      "description": "Alice’s mom jumps out of the doorway at Jessica",
       "id": "scare_04",
       "resolved_time_ms": 1546000,
       "type": "major"
@@ -57,7 +57,7 @@
       "type": "minor"
     },
     {
-      "description": "A door opens in Jessica\u2019s vision",
+      "description": "A door opens in Jessica’s vision",
       "id": "scare_10",
       "resolved_time_ms": 4722000,
       "type": "minor"
@@ -75,7 +75,7 @@
       "type": "major"
     },
     {
-      "description": "A demon version of Alice\u2019s mom appears",
+      "description": "A demon version of Alice’s mom appears",
       "id": "scare_13",
       "resolved_time_ms": 5379000,
       "type": "minor"
@@ -97,5 +97,6 @@
   "source_lastmod": "2026-08-31T18:37:59.330Z",
   "sync_type": "audio_hash",
   "title": "Imaginary",
-  "tmdb_id": 1125311
+  "tmdb_id": 1125311,
+  "tmdb_updated_at": "2026-12-04T12:27:00Z"
 }

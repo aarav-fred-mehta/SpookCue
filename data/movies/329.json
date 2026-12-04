@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "The remains of the goat drop on the roof of the truck after Lex asks: \u201cWhere\u2019s the goat?\u201d.",
+      "description": "The remains of the goat drop on the roof of the truck after Lex asks: “Where’s the goat?”.",
       "id": "scare_02",
       "resolved_time_ms": 3778000,
       "type": "minor"
@@ -21,19 +21,19 @@
       "type": "minor"
     },
     {
-      "description": "The Dilophosaur\u2019s frill opens and it screeches at Dennis.",
+      "description": "The Dilophosaur’s frill opens and it screeches at Dennis.",
       "id": "scare_04",
       "resolved_time_ms": 4416000,
       "type": "minor"
     },
     {
-      "description": "After Ellie says \u201cMr. Hammond I think we\u2019re back in business\u201d, a Velociraptor bursts through the wall behind her.",
+      "description": "After Ellie says “Mr. Hammond I think we’re back in business”, a Velociraptor bursts through the wall behind her.",
       "id": "scare_05",
       "resolved_time_ms": 6231000,
       "type": "major"
     },
     {
-      "description": "The Velociraptor sudden lunges at Ellie from behind the fence after she finds Mr. Arnold\u2019s arm.",
+      "description": "The Velociraptor sudden lunges at Ellie from behind the fence after she finds Mr. Arnold’s arm.",
       "id": "scare_06",
       "resolved_time_ms": 6256000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2025-08-30T11:56:09.915Z",
   "sync_type": "audio_hash",
   "title": "Jurassic Park",
-  "tmdb_id": 329
+  "tmdb_id": 329,
+  "tmdb_updated_at": "2026-12-04T12:27:04Z"
 }

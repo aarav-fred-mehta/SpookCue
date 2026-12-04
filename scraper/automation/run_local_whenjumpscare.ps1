@@ -79,6 +79,7 @@ function Capture-NativeOutput {
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
+using System.Text;
 
 public static class SpookCuePower {
     [StructLayout(LayoutKind.Sequential)]
@@ -92,6 +93,15 @@ public static class SpookCuePower {
 
     [DllImport("user32.dll")]
     public static extern bool GetLastInputInfo(ref LASTINPUTINFO plii);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern IntPtr OpenInputDesktop(uint dwFlags, bool fInherit, uint dwDesiredAccess);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern bool CloseDesktop(IntPtr hDesktop);
+
+    [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    public static extern bool GetUserObjectInformationW(IntPtr hObj, int nIndex, StringBuilder pvInfo, int nLength, out int lpnLengthNeeded);
 
     public static uint GetLastInputTick() {
         LASTINPUTINFO lii = new LASTINPUTINFO();
@@ -112,8 +122,44 @@ public static class SpookCuePower {
         }
         return 0;
     }
+
+    public static bool IsDesktopLocked() {
+        IntPtr hDesk = OpenInputDesktop(0, false, 0x0001);
+        if (hDesk == IntPtr.Zero) {
+            return true;
+        }
+        try {
+            StringBuilder sb = new StringBuilder(256);
+            int needed;
+            if (GetUserObjectInformationW(hDesk, 2, sb, sb.Capacity * 2, out needed)) {
+                return !string.Equals(sb.ToString(), "Default", StringComparison.OrdinalIgnoreCase);
+            }
+            return true;
+        } finally {
+            CloseDesktop(hDesk);
+        }
+    }
 }
 "@ -ErrorAction SilentlyContinue
+
+function Test-IsWorkstationLocked {
+    $hasLogonUi = (Get-Process -Name "LogonUI" -ErrorAction SilentlyContinue | Measure-Object).Count -gt 0
+    return $hasLogonUi -or [SpookCuePower]::IsDesktopLocked()
+}
+
+function Test-WokeRecently {
+    param([datetime]$ReferenceTime, [int]$WindowMinutes = 5)
+    try {
+        $ev = Get-WinEvent -FilterHashtable @{
+            LogName      = "System"
+            ProviderName = "Microsoft-Windows-Power-Troubleshooter"
+            StartTime    = $ReferenceTime.AddMinutes(-$WindowMinutes)
+        } -MaxEvents 1 -ErrorAction SilentlyContinue
+        return $null -ne $ev
+    } catch {
+        return $false
+    }
+}
 
 function Invoke-GitWithRetry {
     param(
@@ -243,9 +289,11 @@ function Enable-WifiAndConnect {
 
 $ES_CONTINUOUS = [uint32]::Parse("80000000", [System.Globalization.NumberStyles]::HexNumber)
 $ES_SYSTEM_REQUIRED = [uint32]1
+$scriptStartTime = Get-Date
 $initialLastInputTick = [SpookCuePower]::GetLastInputTick()
+$wasLockedAtStart = Test-IsWorkstationLocked
 
-Write-Log "=== SpookCue local wake-and-scrape started (PID=$PID) ==="
+Write-Log "=== SpookCue local wake-and-scrape started (PID=$PID, Locked=$wasLockedAtStart) ==="
 [void][SpookCuePower]::SetThreadExecutionState($ES_CONTINUOUS -bor $ES_SYSTEM_REQUIRED)
 
 try {
@@ -312,18 +360,23 @@ try {
 } finally {
     [void][SpookCuePower]::SetThreadExecutionState($ES_CONTINUOUS)
     $finalLastInputTick = [SpookCuePower]::GetLastInputTick()
-    $idleMs = [SpookCuePower]::GetIdleMs()
-    $currentHour = (Get-Date).Hour
+    $isLockedNow = Test-IsWorkstationLocked
+    $wokeRecently = Test-WokeRecently -ReferenceTime $scriptStartTime -WindowMinutes 5
+    $inWakeWindow = ($scriptStartTime.Hour -eq 3) -or ($scriptStartTime.Hour -eq 2 -and $scriptStartTime.Minute -ge 55)
     Copy-Item -Path $LogFile -Destination $LatestLog -Force -ErrorAction SilentlyContinue
 
     if ($SkipHibernate) {
         Write-Log "SkipHibernate specified; leaving PC awake."
+    } elseif (-not ($wasLockedAtStart -and $isLockedNow)) {
+        Write-Log "Workstation unlocked (wasLocked=$wasLockedAtStart, isLockedNow=$isLockedNow); leaving PC awake."
+    } elseif (-not $wokeRecently) {
+        Write-Log "Laptop was already awake prior to scheduled run (no recent resume event); leaving PC awake."
+    } elseif (-not $inWakeWindow) {
+        Write-Log "Run occurred outside 03:00 AM wake window (catch-up run); leaving PC awake."
     } elseif ($finalLastInputTick -ne $initialLastInputTick) {
         Write-Log "User input detected during run; leaving PC awake."
-    } elseif ($currentHour -ne 3 -and $idleMs -lt 180000) {
-        Write-Log "Outside 03:00 AM window and user recently active (idle $([math]::Round($idleMs / 1000))s); leaving PC awake."
     } else {
-        Write-Log "Unattended run finished; returning PC to hibernate in 5 seconds..."
+        Write-Log "Unattended 03:00 AM wake run finished cleanly (locked & idle); returning PC to hibernate in 5 seconds..."
         Copy-Item -Path $LogFile -Destination $LatestLog -Force -ErrorAction SilentlyContinue
         Start-Sleep -Seconds 5
         Start-Process -FilePath "shutdown.exe" -ArgumentList "/h" -WindowStyle Hidden

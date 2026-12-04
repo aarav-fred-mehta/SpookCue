@@ -38,6 +38,8 @@ class CdnClientImpl @Inject constructor(
         private const val JSDELIVR_BASE = "https://cdn.jsdelivr.net/gh/aarav-fred-mehta/SpookCue@main/data"
         private const val RAW_GITHUB_BASE = "https://raw.githubusercontent.com/aarav-fred-mehta/SpookCue/main/data"
         private const val GITHUB_PAGES_BASE = "https://aarav-fred-mehta.github.io/SpookCue/data"
+        private const val RELEASES_BASE = "https://github.com/aarav-fred-mehta/SpookCue/releases/download"
+        private const val SYNC_RELEASE_SHARDS = 10
     }
 
     override suspend fun fetchVersion(): Result<VersionInfo> = withContext(Dispatchers.IO) {
@@ -59,21 +61,31 @@ class CdnClientImpl @Inject constructor(
     }
 
     override suspend fun fetchMovieSyncData(tmdbId: Int): Result<MovieSyncData> = withContext(Dispatchers.IO) {
-        fetchWithFallback("sync/$tmdbId.json") { body ->
+        val bucket = Math.floorMod(tmdbId, SYNC_RELEASE_SHARDS)
+        val releaseUrl = "$RELEASES_BASE/sync-$bucket/$tmdbId.json"
+        fetchUrlsWithFallback(listOf(releaseUrl) + buildCdnUrls("sync/$tmdbId.json")) { body ->
             json.decodeFromString<MovieSyncData>(body)
         }
+    }
+
+    private fun buildCdnUrls(path: String): List<String> {
+        val cacheBuster = System.currentTimeMillis() / 60000
+        return listOf(
+            "$RAW_GITHUB_BASE/$path?_cb=$cacheBuster",
+            "$JSDELIVR_BASE/$path?_cb=$cacheBuster",
+            "$GITHUB_PAGES_BASE/$path?_cb=$cacheBuster"
+        )
     }
 
     private fun <T> fetchWithFallback(
         path: String,
         parser: (String) -> T
+    ): Result<T> = fetchUrlsWithFallback(buildCdnUrls(path), parser)
+
+    private fun <T> fetchUrlsWithFallback(
+        urls: List<String>,
+        parser: (String) -> T
     ): Result<T> {
-        val cacheBuster = System.currentTimeMillis() / 60000
-        val urls = listOf(
-            "$RAW_GITHUB_BASE/$path?_cb=$cacheBuster",
-            "$JSDELIVR_BASE/$path?_cb=$cacheBuster",
-            "$GITHUB_PAGES_BASE/$path?_cb=$cacheBuster"
-        )
         var lastException: Throwable = IOException("No CDN endpoints attempted")
 
         for (url in urls) {

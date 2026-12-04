@@ -63,4 +63,9 @@ Subtitle test/
 models/*.onnx
 models/tokens.txt
 test_reports/
+test_reports_new/
+
+# Acoustic landmark hash JSONs (hosted via GitHub Releases, kept locally only)
+data/sync/*.json
+app/src/main/assets/sync/*.json
 

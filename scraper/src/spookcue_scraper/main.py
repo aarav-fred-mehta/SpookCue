@@ -194,6 +194,26 @@ def load_existing_version(version_path: Path) -> Dict[str, Any]:
         return {"v": 0, "updated": "", "movie_count": 0, "scare_count": 0}
 
 
+def load_sync_manifest(manifest_path: Path) -> set[int]:
+    """Load set of TMDB IDs whose acoustic hashes are published (e.g. via GitHub Releases)."""
+    if not manifest_path.exists():
+        return set()
+    try:
+        data = load_json_bytes(manifest_path.read_bytes())
+        if isinstance(data, list):
+            return {int(tid) for tid in data}
+    except Exception as exc:
+        logger.warning("Could not read sync manifest %s: %s", manifest_path, exc)
+    return set()
+
+
+def _has_acoustic_sync(tmdb_id: int, sync_dir: Path, sync_manifest_ids: Optional[set[int]] = None) -> bool:
+    """Return True if acoustic hash data exists locally in sync_dir or in sync_manifest.json."""
+    if sync_manifest_ids and tmdb_id in sync_manifest_ids:
+        return True
+    return (sync_dir / f"{tmdb_id}.json").exists()
+
+
 async def process_movie(
     item: Dict[str, Any],
     scraper: WhenJumpScareScraper,
@@ -201,6 +221,7 @@ async def process_movie(
     known_tmdb_ids: Dict[str, int],
     sync_dir: Path,
     use_tmdb: bool = True,
+    sync_manifest_ids: Optional[set[int]] = None,
 ) -> Optional[Dict[str, Any]]:
     """Scrape jump scares, optionally fetch TMDB metadata, and produce movie metadata document."""
     raw_title = item.get("title", "").strip()
@@ -271,7 +292,7 @@ async def process_movie(
     if tmdb_details:
         movie_doc["tmdb_updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    has_acoustic_sync = (sync_dir / f"{tmdb_id}.json").exists()
+    has_acoustic_sync = _has_acoustic_sync(tmdb_id, sync_dir, sync_manifest_ids)
 
     catalog_entry = {
         "tmdb_id": tmdb_id,
@@ -311,6 +332,7 @@ async def run_pipeline(
 
     catalog_path = data_dir / "catalog.json"
     version_path = data_dir / "version.json"
+    sync_manifest_ids = load_sync_manifest(data_dir / "sync_manifest.json")
 
     existing_catalog = load_existing_catalog(catalog_path)
     existing_version = load_existing_version(version_path)
@@ -336,7 +358,7 @@ async def run_pipeline(
                         "runtime_minutes": doc.get("runtime_minutes", 0),
                         "scare_count": len(doc.get("scares", [])),
                         "poster_path": doc.get("poster_path", ""),
-                        "has_acoustic_sync": (sync_dir / f"{tid}.json").exists(),
+                        "has_acoustic_sync": _has_acoustic_sync(tid, sync_dir, sync_manifest_ids),
                         "sync_type": "audio_hash",
                     }
                 if tid and doc.get("title"):
@@ -523,7 +545,7 @@ async def run_pipeline(
                             doc_changed = True
 
                             cat_entry["scare_count"] = len(clean_fresh_scares)
-                            cat_entry["has_acoustic_sync"] = (sync_dir / f"{existing_tmdb_id}.json").exists()
+                            cat_entry["has_acoustic_sync"] = _has_acoustic_sync(existing_tmdb_id, sync_dir, sync_manifest_ids)
                             cat_entry["sync_type"] = "audio_hash"
                             if fresh_runtime:
                                 cat_entry["runtime_minutes"] = fresh_runtime
@@ -610,6 +632,7 @@ async def run_pipeline(
                 known_tmdb_ids=known_tmdb_ids,
                 sync_dir=sync_dir,
                 use_tmdb=run_tmdb,
+                sync_manifest_ids=sync_manifest_ids,
             )
 
             if not result:
@@ -674,7 +697,7 @@ async def run_pipeline(
 
                     entry["tags"] = entry_tags
 
-                entry["has_acoustic_sync"] = (sync_dir / f"{tid}.json").exists()
+                entry["has_acoustic_sync"] = _has_acoustic_sync(tid, sync_dir, sync_manifest_ids)
                 entry["sync_type"] = "audio_hash"
         except Exception as exc:
             logger.debug("Dynamic tagging fallback: %s", exc)

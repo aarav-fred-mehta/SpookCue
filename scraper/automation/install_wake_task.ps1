@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Installs the SpookCue local wake-from-hibernate Scheduled Task (03:00 AM daily,
     runs on both AC and battery) and enables Windows wake timers (RTCWAKE).
@@ -47,15 +47,25 @@ Register-ScheduledTask `
 
 Write-Output "Registered Scheduled Task '$TaskName' ($TriggerTime daily, WakeToRun=True, OnBatteries=True)."
 
-# Enable Windows Wake Timers on both AC and DC (requires Administrator privileges on Windows)
+# Enable Windows Wake Timers across all power schemes for both AC and DC (requires Administrator)
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if ($isAdmin) {
-    powercfg /SETACVALUEINDEX SCHEME_CURRENT SUB_SLEEP RTCWAKE 1
-    powercfg /SETDCVALUEINDEX SCHEME_CURRENT SUB_SLEEP RTCWAKE 1
-    powercfg /SETACTIVE SCHEME_CURRENT
-    Write-Output "Enabled Windows Wake Timers (RTCWAKE=1) for both AC and Battery."
+    $schemeLines = & powercfg /list
+    $guids = @()
+    foreach ($line in $schemeLines) {
+        if ($line -match "([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})") {
+            $guids += $matches[1]
+        }
+    }
+    foreach ($guid in ($guids | Select-Object -Unique)) {
+        & powercfg /SETACVALUEINDEX $guid SUB_SLEEP RTCWAKE 1
+        & powercfg /SETDCVALUEINDEX $guid SUB_SLEEP RTCWAKE 1
+    }
+    & powercfg /SETACTIVE SCHEME_CURRENT
+    Write-Output "Enabled Windows Wake Timers (RTCWAKE=1) for AC and Battery across all power schemes."
+    & powercfg /waketimers
 } else {
-    Write-Warning "Wake timers (RTCWAKE) require Administrator privileges to modify via powercfg."
+    Write-Warning "Wake timers (RTCWAKE) are NOT yet enabled — Administrator privileges are required to modify powercfg."
     Write-Output "Run the following command once in an Administrator PowerShell window:"
-    Write-Output "  powercfg /SETACVALUEINDEX SCHEME_CURRENT SUB_SLEEP RTCWAKE 1; powercfg /SETDCVALUEINDEX SCHEME_CURRENT SUB_SLEEP RTCWAKE 1; powercfg /SETACTIVE SCHEME_CURRENT"
+    Write-Output "  powershell -NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`""
 }

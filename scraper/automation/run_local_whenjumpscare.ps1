@@ -32,7 +32,7 @@ function Write-Log {
     param([string]$Message)
     $line = "{0} {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $Message
     Add-Content -Path $LogFile -Value $line -Encoding UTF8
-    Write-Output $line
+    [Console]::WriteLine($line)
 }
 
 function Invoke-LoggedCommand {
@@ -45,12 +45,14 @@ function Invoke-LoggedCommand {
     try {
         $output = & $FilePath @ArgumentList 2>&1
         foreach ($item in $output) {
-            $text = $item.ToString().TrimEnd()
-            if ($text) {
-                Write-Log $text
+            if ($null -ne $item) {
+                $text = $item.ToString().TrimEnd()
+                if ($text) {
+                    Write-Log $text
+                }
             }
         }
-        return $LASTEXITCODE
+        return [int]$LASTEXITCODE
     } finally {
         $ErrorActionPreference = $prevPref
     }
@@ -64,9 +66,9 @@ function Capture-NativeOutput {
     $prevPref = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
-        $output = (& $FilePath @ArgumentList 2>&1 | ForEach-Object { $_.ToString() }) -join "`n"
+        $output = (& $FilePath @ArgumentList 2>&1 | ForEach-Object { if ($null -ne $_) { $_.ToString() } }) -join "`n"
         return [pscustomobject]@{
-            ExitCode = $LASTEXITCODE
+            ExitCode = [int]$LASTEXITCODE
             Output   = $output
         }
     } finally {
@@ -99,8 +101,55 @@ public static class SpookCuePower {
         }
         return 0;
     }
+
+    public static uint GetIdleMs() {
+        LASTINPUTINFO lii = new LASTINPUTINFO();
+        lii.cbSize = (uint)Marshal.SizeOf(typeof(LASTINPUTINFO));
+        if (GetLastInputInfo(ref lii)) {
+            unchecked {
+                return (uint)Environment.TickCount - lii.dwTime;
+            }
+        }
+        return 0;
+    }
 }
 "@ -ErrorAction SilentlyContinue
+
+function Invoke-GitWithRetry {
+    param(
+        [string[]]$ArgumentList,
+        [int]$Attempts = 3,
+        [int]$DelaySeconds = 5
+    )
+    for ($i = 1; $i -le $Attempts; $i++) {
+        $rc = Invoke-LoggedCommand -FilePath "git.exe" -ArgumentList $ArgumentList
+        if ($rc -eq 0) {
+            return 0
+        }
+        if ($i -lt $Attempts) {
+            Write-Log "git command failed (exit $rc); retrying in ${DelaySeconds}s ($i/$Attempts)..."
+            Start-Sleep -Seconds $DelaySeconds
+        }
+    }
+    return 1
+}
+
+function Test-TcpHost {
+    param([string]$HostName, [int]$Port = 443, [int]$TimeoutMs = 4000)
+    $client = New-Object System.Net.Sockets.TcpClient
+    try {
+        $ar = $client.BeginConnect($HostName, $Port, $null, $null)
+        if ($ar.AsyncWaitHandle.WaitOne($TimeoutMs, $false)) {
+            $client.EndConnect($ar)
+            return $true
+        }
+        return $false
+    } catch {
+        return $false
+    } finally {
+        $client.Close()
+    }
+}
 
 function Enable-WifiAndConnect {
     param(
@@ -122,7 +171,7 @@ function Enable-WifiAndConnect {
 
     # Turn on Windows Software Wi-Fi Radio if toggled Off
     try {
-        Add-Type -AssemblyName System.Runtime.WindowsRuntime
+        Add-Type -AssemblyName System.Runtime.WindowsRuntime | Out-Null
         $asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() |
             Where-Object {
                 $_.Name -eq 'AsTask' -and
@@ -172,28 +221,24 @@ function Enable-WifiAndConnect {
         }
 
         if ($isConnectedTarget) {
-            try {
-                [System.Net.Dns]::GetHostAddresses("www.whenjumpscare.com") | Out-Null
-                [System.Net.Dns]::GetHostAddresses("github.com") | Out-Null
-                Write-Log "Wi-Fi connected to '$Ssid' and DNS resolution succeeded."
+            if ((Test-TcpHost -HostName "github.com") -and (Test-TcpHost -HostName "www.whenjumpscare.com")) {
+                Start-Sleep -Seconds 2
+                Write-Log "Wi-Fi connected to '$Ssid' and HTTPS hosts are reachable."
                 return $true
-            } catch {
-                Write-Log "Wi-Fi connected; waiting for DNS..."
+            } else {
+                Write-Log "Wi-Fi connected to '$Ssid'; waiting for DNS/gateway..."
             }
         }
         Start-Sleep -Seconds 2
     }
 
     # Fallback check in case Ethernet already provides connectivity while Wi-Fi failed
-    try {
-        [System.Net.Dns]::GetHostAddresses("www.whenjumpscare.com") | Out-Null
-        [System.Net.Dns]::GetHostAddresses("github.com") | Out-Null
+    if ((Test-TcpHost -HostName "github.com") -and (Test-TcpHost -HostName "www.whenjumpscare.com")) {
         Write-Log "Network reachable via active connection despite Wi-Fi check timeout."
         return $true
-    } catch {
-        Write-Log "ERROR: Network unreachable after 45s wait."
-        return $false
     }
+    Write-Log "ERROR: Network unreachable after 45s wait."
+    return $false
 }
 
 $ES_CONTINUOUS = [uint32]::Parse("80000000", [System.Globalization.NumberStyles]::HexNumber)
@@ -212,14 +257,14 @@ try {
     if (-not (Test-Path (Join-Path $RepoDir ".git"))) {
         Write-Log "Cloning repository into isolated runner directory: $RepoDir"
         New-Item -ItemType Directory -Path (Split-Path $RepoDir -Parent) -Force | Out-Null
-        $rc = Invoke-LoggedCommand -FilePath "git.exe" -ArgumentList @("clone", "--branch", "main", $RepoUrl, $RepoDir)
+        $rc = Invoke-GitWithRetry -ArgumentList @("clone", "--branch", "main", $RepoUrl, $RepoDir)
         if ($rc -ne 0) {
-            throw "git clone failed with exit code $rc"
+            throw "git clone failed after retries"
         }
     } else {
         Write-Log "Syncing isolated clone at $RepoDir with origin/main..."
-        $rc = Invoke-LoggedCommand -FilePath "git.exe" -ArgumentList @("-C", $RepoDir, "fetch", "origin", "main")
-        if ($rc -ne 0) { throw "git fetch failed ($rc)" }
+        $rc = Invoke-GitWithRetry -ArgumentList @("-C", $RepoDir, "fetch", "origin", "main")
+        if ($rc -ne 0) { throw "git fetch failed after retries" }
         $rc = Invoke-LoggedCommand -FilePath "git.exe" -ArgumentList @("-C", $RepoDir, "checkout", "main")
         if ($rc -ne 0) { throw "git checkout failed ($rc)" }
         $rc = Invoke-LoggedCommand -FilePath "git.exe" -ArgumentList @("-C", $RepoDir, "reset", "--hard", "origin/main")
@@ -241,8 +286,8 @@ try {
         throw "spookcue_scraper exited with code $rc"
     }
 
-    $statusRes = Capture-NativeOutput -FilePath "git.exe" -ArgumentList @("-C", $RepoDir, "status", "--porcelain", "--", "data/", "scraper/src/spookcue_scraper/data/whenjumpscare_sitemap.xml")
-    if ($statusRes.Output.Trim()) {
+    $dataChanged = (Capture-NativeOutput -FilePath "git.exe" -ArgumentList @("-C", $RepoDir, "status", "--porcelain", "--", "data/")).Output.Trim()
+    if ($dataChanged) {
         $userName = (Capture-NativeOutput -FilePath "git.exe" -ArgumentList @("config", "--get", "user.name")).Output.Trim()
         $userEmail = (Capture-NativeOutput -FilePath "git.exe" -ArgumentList @("config", "--get", "user.email")).Output.Trim()
         if ($userName) { $null = Invoke-LoggedCommand -FilePath "git.exe" -ArgumentList @("-C", $RepoDir, "config", "user.name", $userName) }
@@ -253,26 +298,30 @@ try {
         $rc = Invoke-LoggedCommand -FilePath "git.exe" -ArgumentList @("-C", $RepoDir, "commit", "-m", "chore(data): whenjumpscare local sync")
         if ($rc -ne 0) { throw "git commit failed ($rc)" }
 
-        $rc = Invoke-LoggedCommand -FilePath "git.exe" -ArgumentList @("-C", $RepoDir, "pull", "--rebase", "origin", "main")
-        if ($rc -ne 0) { throw "git pull --rebase failed ($rc)" }
-        $rc = Invoke-LoggedCommand -FilePath "git.exe" -ArgumentList @("-C", $RepoDir, "push", "origin", "main")
-        if ($rc -ne 0) { throw "git push failed ($rc)" }
+        $rc = Invoke-GitWithRetry -ArgumentList @("-C", $RepoDir, "pull", "--rebase", "origin", "main")
+        if ($rc -ne 0) { throw "git pull --rebase failed after retries" }
+        $rc = Invoke-GitWithRetry -ArgumentList @("-C", $RepoDir, "push", "origin", "main")
+        if ($rc -ne 0) { throw "git push failed after retries" }
 
         Write-Log "Pushed whenjumpscare updates to GitHub (will trigger TMDB sync)."
     } else {
-        Write-Log "No whenjumpscare updates found; skipping git commit/push."
+        Write-Log "No movie data changes found; skipping git commit/push."
     }
 } catch {
     Write-Log "ERROR: $($_.Exception.Message)"
 } finally {
     [void][SpookCuePower]::SetThreadExecutionState($ES_CONTINUOUS)
     $finalLastInputTick = [SpookCuePower]::GetLastInputTick()
+    $idleMs = [SpookCuePower]::GetIdleMs()
+    $currentHour = (Get-Date).Hour
     Copy-Item -Path $LogFile -Destination $LatestLog -Force -ErrorAction SilentlyContinue
 
     if ($SkipHibernate) {
         Write-Log "SkipHibernate specified; leaving PC awake."
     } elseif ($finalLastInputTick -ne $initialLastInputTick) {
         Write-Log "User input detected during run; leaving PC awake."
+    } elseif ($currentHour -ne 3 -and $idleMs -lt 180000) {
+        Write-Log "Outside 03:00 AM window and user recently active (idle $([math]::Round($idleMs / 1000))s); leaving PC awake."
     } else {
         Write-Log "Unattended run finished; returning PC to hibernate in 5 seconds..."
         Copy-Item -Path $LogFile -Destination $LatestLog -Force -ErrorAction SilentlyContinue

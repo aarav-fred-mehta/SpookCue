@@ -3,7 +3,7 @@
   "runtime_minutes": 87,
   "scares": [
     {
-      "description": "The homeless man suddenly yells \u201cShut up!\u201d startling Jessica.",
+      "description": "The homeless man suddenly yells “Shut up!” startling Jessica.",
       "id": "scare_01",
       "resolved_time_ms": 744000,
       "type": "minor"
@@ -93,7 +93,7 @@
       "type": "major"
     },
     {
-      "description": "We see a close up of the bag-headed cultist\u2019s face.",
+      "description": "We see a close up of the bag-headed cultist’s face.",
       "id": "scare_16",
       "resolved_time_ms": 4548000,
       "type": "minor"
@@ -109,5 +109,6 @@
   "source_lastmod": "2025-08-30T11:56:17.442Z",
   "sync_type": "audio_hash",
   "title": "Last Shift",
-  "tmdb_id": 296065
+  "tmdb_id": 296065,
+  "tmdb_updated_at": "2026-12-05T05:37:49Z"
 }

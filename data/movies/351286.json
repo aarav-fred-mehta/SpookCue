@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "The Indoraptor suddenly clamps on to Wheatley\u2019s arm.",
+      "description": "The Indoraptor suddenly clamps on to Wheatley’s arm.",
       "id": "scare_03",
       "resolved_time_ms": 5504000,
       "type": "minor"
@@ -48,6 +48,7 @@
   "source": "whenjumpscare",
   "source_lastmod": "2025-08-30T11:56:14.087Z",
   "sync_type": "audio_hash",
-  "title": "Jurassic World Fallen Kingdom",
-  "tmdb_id": 351286
+  "title": "Jurassic World: Fallen Kingdom",
+  "tmdb_id": 351286,
+  "tmdb_updated_at": "2026-12-05T05:37:48Z"
 }

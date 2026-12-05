@@ -39,13 +39,13 @@
       "type": "minor"
     },
     {
-      "description": "Ana\u00efs attacks a woman.",
+      "description": "Anaïs attacks a woman.",
       "id": "scare_07",
       "resolved_time_ms": 3693000,
       "type": "minor"
     },
     {
-      "description": "Ana\u00efs breaks through the glass.",
+      "description": "Anaïs breaks through the glass.",
       "id": "scare_08",
       "resolved_time_ms": 4332000,
       "type": "major"
@@ -78,6 +78,7 @@
   "source": "whenjumpscare",
   "source_lastmod": "2026-04-27T00:08:19.560Z",
   "sync_type": "audio_hash",
-  "title": "Mads",
-  "tmdb_id": 1262983
+  "title": "MadS",
+  "tmdb_id": 1262983,
+  "tmdb_updated_at": "2026-12-05T05:37:50Z"
 }

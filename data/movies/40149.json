@@ -3,7 +3,7 @@
   "runtime_minutes": 100,
   "scares": [
     {
-      "description": "The young woman suddenly growls and bites down at the samurai\u2019s neck.",
+      "description": "The young woman suddenly growls and bites down at the samurai’s neck.",
       "id": "scare_01",
       "resolved_time_ms": 1377000,
       "type": "minor"
@@ -13,5 +13,6 @@
   "source_lastmod": "2025-08-30T11:56:17.384Z",
   "sync_type": "audio_hash",
   "title": "Kuroneko",
-  "tmdb_id": 40149
+  "tmdb_id": 40149,
+  "tmdb_updated_at": "2026-12-05T05:37:48Z"
 }

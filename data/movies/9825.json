@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "Kelly and Hank\u2019s boat flips over.",
+      "description": "Kelly and Hank’s boat flips over.",
       "id": "scare_03",
       "resolved_time_ms": 1414000,
       "type": "minor"
@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "The crocodile jumps out of the water and bites off a man\u2019s head.",
+      "description": "The crocodile jumps out of the water and bites off a man’s head.",
       "id": "scare_05",
       "resolved_time_ms": 2362000,
       "type": "minor"
@@ -79,5 +79,6 @@
   "source_lastmod": "2025-08-30T11:56:17.442Z",
   "sync_type": "audio_hash",
   "title": "Lake Placid",
-  "tmdb_id": 9825
+  "tmdb_id": 9825,
+  "tmdb_updated_at": "2026-12-05T05:37:48Z"
 }

@@ -27,13 +27,13 @@
       "type": "minor"
     },
     {
-      "description": "After Jackson says \u201cBeth\u201d one of the young girls appears in front of Jackson and Angela.",
+      "description": "After Jackson says “Beth” one of the young girls appears in front of Jackson and Angela.",
       "id": "scare_05",
       "resolved_time_ms": 3544000,
       "type": "minor"
     },
     {
-      "description": "Beth\u2019s bloodied body appears by the window.",
+      "description": "Beth’s bloodied body appears by the window.",
       "id": "scare_06",
       "resolved_time_ms": 3770000,
       "type": "minor"
@@ -45,7 +45,7 @@
       "type": "minor"
     },
     {
-      "description": "A hand is placed on Angela\u2019s shoulder.",
+      "description": "A hand is placed on Angela’s shoulder.",
       "id": "scare_08",
       "resolved_time_ms": 4381000,
       "type": "minor"
@@ -55,5 +55,6 @@
   "source_lastmod": "2025-08-30T11:56:25.396Z",
   "sync_type": "audio_hash",
   "title": "Malevolent",
-  "tmdb_id": 481375
+  "tmdb_id": 481375,
+  "tmdb_updated_at": "2026-12-05T05:37:50Z"
 }

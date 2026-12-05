@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "Karl startles Gary by putting his hand on Gary\u2019s back.",
+      "description": "Karl startles Gary by putting his hand on Gary’s back.",
       "id": "scare_02",
       "resolved_time_ms": 1619000,
       "type": "minor"
@@ -33,7 +33,7 @@
       "type": "minor"
     },
     {
-      "description": "One of the toys in Lucas\u2019s room begins talking.",
+      "description": "One of the toys in Lucas’s room begins talking.",
       "id": "scare_06",
       "resolved_time_ms": 3368000,
       "type": "minor"
@@ -49,5 +49,6 @@
   "source_lastmod": "2025-08-30T11:56:21.511Z",
   "sync_type": "audio_hash",
   "title": "Little Evil",
-  "tmdb_id": 346671
+  "tmdb_id": 346671,
+  "tmdb_updated_at": "2026-12-05T05:37:49Z"
 }

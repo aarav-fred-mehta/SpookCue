@@ -33,25 +33,25 @@
       "type": "minor"
     },
     {
-      "description": "The leprechaun jumps up after they ask if he\u2019s dead.",
+      "description": "The leprechaun jumps up after they ask if he’s dead.",
       "id": "scare_06",
       "resolved_time_ms": 4137000,
       "type": "minor"
     },
     {
-      "description": "The leprechaun appears at the car window and says \u201cHello, Love.\u201d",
+      "description": "The leprechaun appears at the car window and says “Hello, Love.”",
       "id": "scare_07",
       "resolved_time_ms": 4391000,
       "type": "minor"
     },
     {
-      "description": "Dan O\u2019Grady falls from the ceiling of the elevator.",
+      "description": "Dan O’Grady falls from the ceiling of the elevator.",
       "id": "scare_08",
       "resolved_time_ms": 4696000,
       "type": "minor"
     },
     {
-      "description": "The leprechaun grabs Alex\u2019s arm.",
+      "description": "The leprechaun grabs Alex’s arm.",
       "id": "scare_09",
       "resolved_time_ms": 5062000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2025-08-30T11:56:17.520Z",
   "sync_type": "audio_hash",
   "title": "Leprechaun",
-  "tmdb_id": 11811
+  "tmdb_id": 11811,
+  "tmdb_updated_at": "2026-12-05T05:37:49Z"
 }

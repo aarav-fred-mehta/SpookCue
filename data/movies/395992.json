@@ -3,13 +3,13 @@
   "runtime_minutes": 104,
   "scares": [
     {
-      "description": "Calvin suddenly attaches itself to Hugh\u2019s hand.",
+      "description": "Calvin suddenly attaches itself to Hugh’s hand.",
       "id": "scare_01",
       "resolved_time_ms": 1787000,
       "type": "minor"
     },
     {
-      "description": "Calvin grips Hugh\u2019s hand tighter.",
+      "description": "Calvin grips Hugh’s hand tighter.",
       "id": "scare_02",
       "resolved_time_ms": 1890000,
       "type": "minor"
@@ -55,5 +55,6 @@
   "source_lastmod": "2025-08-30T11:56:21.301Z",
   "sync_type": "audio_hash",
   "title": "Life",
-  "tmdb_id": 395992
+  "tmdb_id": 395992,
+  "tmdb_updated_at": "2026-12-05T05:37:49Z"
 }

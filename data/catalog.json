@@ -213,7 +213,7 @@
     "scare_count": 16,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "[REC]\u00b2",
+    "title": "[REC]²",
     "tmdb_id": 10664
   },
   {
@@ -224,7 +224,7 @@
     "scare_count": 14,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "[REC]\u00b3 Genesis",
+    "title": "[REC]³ Genesis",
     "tmdb_id": 80280
   },
   {
@@ -235,7 +235,7 @@
     "scare_count": 7,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "[REC]\u2074 Apocalypse",
+    "title": "[REC]⁴ Apocalypse",
     "tmdb_id": 185341
   },
   {
@@ -381,7 +381,9 @@
     "runtime_minutes": 97,
     "scare_count": 18,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "A Quiet Place Part II",
     "tmdb_id": 520763
   },
@@ -557,7 +559,7 @@
     "scare_count": 14,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "Alien\u00b3",
+    "title": "Alien³",
     "tmdb_id": 8077
   },
   {
@@ -1126,7 +1128,7 @@
     "tags": [
       "NEW"
     ],
-    "title": "Beware Boi\u00fana",
+    "title": "Beware Boiúna",
     "tmdb_id": 1244523
   },
   {
@@ -5644,7 +5646,9 @@
     "runtime_minutes": 107,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Jennifer's Body",
     "tmdb_id": 19994
   },
@@ -5751,7 +5755,7 @@
   },
   {
     "has_acoustic_sync": true,
-    "poster_path": "/rhr4y79GpxQF9IsfJItRXVaoGs4.jpg",
+    "poster_path": "/bkXjL03yWPmiuFqxWEp4zSYVZBY.jpg",
     "release_year": 2015,
     "runtime_minutes": 124,
     "scare_count": 5,
@@ -5768,7 +5772,7 @@
     "scare_count": 7,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "Jurassic World Fallen Kingdom",
+    "title": "Jurassic World: Fallen Kingdom",
     "tmdb_id": 351286
   },
   {
@@ -5975,7 +5979,7 @@
   },
   {
     "has_acoustic_sync": true,
-    "poster_path": "/1q308iixueCU4pFtSYugNOevtNx.jpg",
+    "poster_path": "/lTQoEczVEnkuxHFEGgWYfJB98tL.jpg",
     "release_year": 2026,
     "runtime_minutes": 133,
     "scare_count": 12,
@@ -6044,7 +6048,7 @@
   },
   {
     "has_acoustic_sync": true,
-    "poster_path": "/7IG4WjaAOVDlLvLUkh513HSwhW8.jpg",
+    "poster_path": "/1WnuPsOam27hTy8xsV748NqmoAA.jpg",
     "release_year": 2008,
     "runtime_minutes": 115,
     "scare_count": 2,
@@ -6066,7 +6070,7 @@
   },
   {
     "has_acoustic_sync": true,
-    "poster_path": "/xWpgXEecLBCe1rSkXoEdUVuAvA.jpg",
+    "poster_path": "/gnAsZvBygplNpp8PtjoTEYv3VPB.jpg",
     "release_year": 2026,
     "runtime_minutes": 88,
     "scare_count": 6,
@@ -6309,7 +6313,7 @@
     "scare_count": 12,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "Mads",
+    "title": "MadS",
     "tmdb_id": 1262983
   },
   {
@@ -6441,7 +6445,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/sT5ITTlTcnPOeFzHEu5j0hTZUvD.jpg",
+    "poster_path": "/6CHGHLfhmNBdwSRHhL0vWr6yA0d.jpg",
     "release_year": 2008,
     "runtime_minutes": 99,
     "scare_count": 15,
@@ -6628,9 +6632,7 @@
     "runtime_minutes": 91,
     "scare_count": 5,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Monster House",
     "tmdb_id": 9297
   },
@@ -9255,7 +9257,8 @@
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Teenage Sex and Death at Camp Miasma",
     "tmdb_id": 1240889
@@ -10384,9 +10387,7 @@
     "runtime_minutes": 96,
     "scare_count": 3,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Fly",
     "tmdb_id": 9426
   },
@@ -11522,9 +11523,7 @@
     "runtime_minutes": 101,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Others",
     "tmdb_id": 1933
   },
@@ -13673,9 +13672,7 @@
     "runtime_minutes": 88,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Zombieland",
     "tmdb_id": 19908
   },

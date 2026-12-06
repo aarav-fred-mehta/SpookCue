@@ -3,7 +3,7 @@
   "runtime_minutes": 98,
   "scares": [
     {
-      "description": "The opening scene involves the camera slowly zooming in on the trunk of a parked car while Christmas music plays. Suddenly, the trunk lock pops out and we see a woman\u2019s eye and this is accompanied by a very loud sound effect. [Video].",
+      "description": "The opening scene involves the camera slowly zooming in on the trunk of a parked car while Christmas music plays. Suddenly, the trunk lock pops out and we see a woman’s eye and this is accompanied by a very loud sound effect. [Video].",
       "id": "scare_01",
       "resolved_time_ms": 134000,
       "type": "major"
@@ -81,7 +81,7 @@
       "type": "minor"
     },
     {
-      "description": "A car smashes into Angela\u2019s car.",
+      "description": "A car smashes into Angela’s car.",
       "id": "scare_14",
       "resolved_time_ms": 5189000,
       "type": "minor"
@@ -103,5 +103,6 @@
   "source_lastmod": "2025-08-30T11:56:43.494Z",
   "sync_type": "audio_hash",
   "title": "P2",
-  "tmdb_id": 13474
+  "tmdb_id": 13474,
+  "tmdb_updated_at": "2026-12-06T05:18:08Z"
 }

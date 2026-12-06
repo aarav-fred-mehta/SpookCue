@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "Anna\u2019s smiling father suddenly becomes angry and lunges at the camera.",
+      "description": "Anna’s smiling father suddenly becomes angry and lunges at the camera.",
       "id": "scare_02",
       "resolved_time_ms": 2500000,
       "type": "major"
@@ -27,13 +27,13 @@
       "type": "minor"
     },
     {
-      "description": "Anna\u2019s father suddenly rises out of the shadows in front of the camera.",
+      "description": "Anna’s father suddenly rises out of the shadows in front of the camera.",
       "id": "scare_05",
       "resolved_time_ms": 3658000,
       "type": "minor"
     },
     {
-      "description": "Anna\u2019s father quickly pulls the door open and runs into the room.",
+      "description": "Anna’s father quickly pulls the door open and runs into the room.",
       "id": "scare_06",
       "resolved_time_ms": 3914000,
       "type": "major"
@@ -43,5 +43,6 @@
   "source_lastmod": "2025-08-30T11:56:43.496Z",
   "sync_type": "audio_hash",
   "title": "Paperhouse",
-  "tmdb_id": 41965
+  "tmdb_id": 41965,
+  "tmdb_updated_at": "2026-12-06T05:18:09Z"
 }

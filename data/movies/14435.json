@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "\u2018Frank The Trucker\u2019 opens his cab door, only to see Harry Ward in the cab, immediately followed by Harry Stabbing Frank through the top of his skull.",
+      "description": "‘Frank The Trucker’ opens his cab door, only to see Harry Ward in the cab, immediately followed by Harry Stabbing Frank through the top of his skull.",
       "id": "scare_05",
       "resolved_time_ms": 1532000,
       "type": "major"
@@ -63,7 +63,7 @@
       "type": "minor"
     },
     {
-      "description": "The pick-axe goes through the door missing Sarah\u2019s face by a hair.",
+      "description": "The pick-axe goes through the door missing Sarah’s face by a hair.",
       "id": "scare_11",
       "resolved_time_ms": 3829000,
       "type": "minor"
@@ -93,13 +93,13 @@
       "type": "major"
     },
     {
-      "description": "Harry\u2019s shadow appears on the wall.",
+      "description": "Harry’s shadow appears on the wall.",
       "id": "scare_16",
       "resolved_time_ms": 4952000,
       "type": "minor"
     },
     {
-      "description": "A miner\u2019s uniform suddenly falls.",
+      "description": "A miner’s uniform suddenly falls.",
       "id": "scare_17",
       "resolved_time_ms": 4980000,
       "type": "minor"
@@ -121,5 +121,6 @@
   "source_lastmod": "2025-08-30T11:56:32.735Z",
   "sync_type": "audio_hash",
   "title": "My Bloody Valentine",
-  "tmdb_id": 14435
+  "tmdb_id": 14435,
+  "tmdb_updated_at": "2026-12-06T05:18:05Z"
 }

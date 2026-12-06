@@ -3,7 +3,7 @@
   "runtime_minutes": 111,
   "scares": [
     {
-      "description": "The security guard\u2019s reflection stabs itself in the throat.",
+      "description": "The security guard’s reflection stabs itself in the throat.",
       "id": "scare_01",
       "resolved_time_ms": 213000,
       "type": "minor"
@@ -51,7 +51,7 @@
       "type": "minor"
     },
     {
-      "description": "In the morgue, the reflection of Gary\u2019s corpse abruptly turns sideways and speaks to Ben. [Video].",
+      "description": "In the morgue, the reflection of Gary’s corpse abruptly turns sideways and speaks to Ben. [Video].",
       "id": "scare_09",
       "resolved_time_ms": 2484000,
       "type": "major"
@@ -63,13 +63,13 @@
       "type": "minor"
     },
     {
-      "description": "Ben\u2019s reflection pulls out a gun and shoots at Ben.",
+      "description": "Ben’s reflection pulls out a gun and shoots at Ben.",
       "id": "scare_11",
       "resolved_time_ms": 3945000,
       "type": "minor"
     },
     {
-      "description": "Amy bends down to look at Michael\u2019s reflection in the water. She suddenly gets cut on the face by the reflection.",
+      "description": "Amy bends down to look at Michael’s reflection in the water. She suddenly gets cut on the face by the reflection.",
       "id": "scare_12",
       "resolved_time_ms": 5524000,
       "type": "minor"
@@ -97,5 +97,6 @@
   "source_lastmod": "2025-08-30T11:56:32.600Z",
   "sync_type": "audio_hash",
   "title": "Mirrors",
-  "tmdb_id": 13515
+  "tmdb_id": 13515,
+  "tmdb_updated_at": "2026-12-06T05:18:04Z"
 }

@@ -3,7 +3,7 @@
   "runtime_minutes": 107,
   "scares": [
     {
-      "description": "Someone breaks the car\u2019s window.",
+      "description": "Someone breaks the car’s window.",
       "id": "scare_01",
       "resolved_time_ms": 227000,
       "type": "minor"
@@ -21,7 +21,7 @@
       "type": "minor"
     },
     {
-      "description": "Benny\u2019s grandmother appears from behind a corner with a yell and swings a bat at him.",
+      "description": "Benny’s grandmother appears from behind a corner with a yell and swings a bat at him.",
       "id": "scare_04",
       "resolved_time_ms": 3815000,
       "type": "minor"
@@ -43,5 +43,6 @@
   "source_lastmod": "2025-08-30T11:56:36.394Z",
   "sync_type": "audio_hash",
   "title": "Night Teeth",
-  "tmdb_id": 669671
+  "tmdb_id": 669671,
+  "tmdb_updated_at": "2026-12-06T05:18:05Z"
 }

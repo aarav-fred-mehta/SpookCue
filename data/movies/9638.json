@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "Mike\u2019s having a nightmare. His bed is suddenly in a graveyard where the Tall Man is buried. Suddenly zombies burst out of the ground and grab his arms.",
+      "description": "Mike’s having a nightmare. His bed is suddenly in a graveyard where the Tall Man is buried. Suddenly zombies burst out of the ground and grab his arms.",
       "id": "scare_03",
       "resolved_time_ms": 1527000,
       "type": "minor"
@@ -81,7 +81,7 @@
       "type": "minor"
     },
     {
-      "description": "After the Tall Man says \u201cBoy\u201d Mike is pulled into the mirror.",
+      "description": "After the Tall Man says “Boy” Mike is pulled into the mirror.",
       "id": "scare_14",
       "resolved_time_ms": 5184000,
       "type": "minor"
@@ -91,5 +91,6 @@
   "source_lastmod": "2025-08-30T11:56:54.487Z",
   "sync_type": "audio_hash",
   "title": "Phantasm",
-  "tmdb_id": 9638
+  "tmdb_id": 9638,
+  "tmdb_updated_at": "2026-12-07T05:42:16Z"
 }

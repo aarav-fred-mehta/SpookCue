@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "Blood splatters on Blaine\u2019s shoulder.",
+      "description": "Blood splatters on Blaine’s shoulder.",
       "id": "scare_03",
       "resolved_time_ms": 2824000,
       "type": "minor"
@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "Mac puts his hand over Dillon\u2019s mouth.",
+      "description": "Mac puts his hand over Dillon’s mouth.",
       "id": "scare_05",
       "resolved_time_ms": 4179000,
       "type": "minor"
@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "The Predator traps Dutch\u2019s head between two spikes that come out of its arm.",
+      "description": "The Predator traps Dutch’s head between two spikes that come out of its arm.",
       "id": "scare_07",
       "resolved_time_ms": 5642000,
       "type": "minor"
@@ -49,5 +49,6 @@
   "source_lastmod": "2025-08-30T11:56:59.429Z",
   "sync_type": "audio_hash",
   "title": "Predator",
-  "tmdb_id": 106
+  "tmdb_id": 106,
+  "tmdb_updated_at": "2026-12-07T05:42:17Z"
 }

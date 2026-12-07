@@ -3175,9 +3175,7 @@
     "runtime_minutes": 96,
     "scare_count": 19,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Evil Dead Rise",
     "tmdb_id": 713704
   },
@@ -5403,7 +5401,9 @@
     "runtime_minutes": 123,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Interview with the Vampire",
     "tmdb_id": 628
   },
@@ -5876,7 +5876,9 @@
     "runtime_minutes": 98,
     "scare_count": 10,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Krampus",
     "tmdb_id": 287903
   },
@@ -7302,7 +7304,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/cO5debLXk54GhgXd92GVD0Hpinv.jpg",
+    "poster_path": "/8QRf4icNvjadXAEJItCckTHLbtE.jpg",
     "release_year": 2016,
     "runtime_minutes": 94,
     "scare_count": 2,
@@ -7346,7 +7348,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/FM8MOTW8BbyoTLa2V8PnI6UPib.jpg",
+    "poster_path": "/sGec5dJZw1fvgBbk2pX63Cq5wIx.jpg",
     "release_year": 1998,
     "runtime_minutes": 96,
     "scare_count": 1,
@@ -7387,7 +7389,7 @@
     "tags": [
       "NEW"
     ],
-    "title": "Pinocchio Unstrung",
+    "title": "Pinocchio: Unstrung",
     "tmdb_id": 1232569
   },
   {
@@ -7620,7 +7622,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/qsYQflQhOuhDpQ0W2aOcwqgDAeI.jpg",
+    "poster_path": "/twTmUKjBBOs9y9ifsKpWbcGOQIz.jpg",
     "release_year": 2012,
     "runtime_minutes": 124,
     "scare_count": 7,
@@ -7807,7 +7809,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/ou9ZKA2cms02b7CdCdVqGkKu0O0.jpg",
+    "poster_path": "/S8ozwficrsdBF1V8glQyCMzGg5.jpg",
     "release_year": 2002,
     "runtime_minutes": 124,
     "scare_count": 6,
@@ -9258,7 +9260,8 @@
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Teenage Sex and Death at Camp Miasma",
     "tmdb_id": 1240889
@@ -9439,9 +9442,7 @@
     "runtime_minutes": 86,
     "scare_count": 12,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Autopsy of Jane Doe",
     "tmdb_id": 397243
   },
@@ -11683,9 +11684,7 @@
     "runtime_minutes": 103,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Purge: Anarchy",
     "tmdb_id": 238636
   },
@@ -12733,9 +12732,7 @@
     "runtime_minutes": 99,
     "scare_count": 5,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Triangle",
     "tmdb_id": 26466
   },
@@ -12928,9 +12925,7 @@
     "runtime_minutes": 116,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Us",
     "tmdb_id": 458723
   },
@@ -13674,7 +13669,9 @@
     "runtime_minutes": 88,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Zombieland",
     "tmdb_id": 19908
   },

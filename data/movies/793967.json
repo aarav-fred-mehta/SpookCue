@@ -3,19 +3,19 @@
   "runtime_minutes": 86,
   "scares": [
     {
-      "description": "A shadowy figure suddenly appears on Sami\u2019s car\u2019s back seat.",
+      "description": "A shadowy figure suddenly appears on Sami’s car’s back seat.",
       "id": "scare_01",
       "resolved_time_ms": 1711000,
       "type": "minor"
     },
     {
-      "description": "Sami\u2019s car radio comes on.",
+      "description": "Sami’s car radio comes on.",
       "id": "scare_02",
       "resolved_time_ms": 1714000,
       "type": "minor"
     },
     {
-      "description": "Sami\u2019s car radio comes on, again.",
+      "description": "Sami’s car radio comes on, again.",
       "id": "scare_03",
       "resolved_time_ms": 1742000,
       "type": "minor"
@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "As Sami turns around, a man with a bloodied face suddenly appears in her car\u2019s back seat.",
+      "description": "As Sami turns around, a man with a bloodied face suddenly appears in her car’s back seat.",
       "id": "scare_05",
       "resolved_time_ms": 1920000,
       "type": "minor"
@@ -49,5 +49,6 @@
   "source_lastmod": "2025-08-30T11:56:54.552Z",
   "sync_type": "audio_hash",
   "title": "Phobias",
-  "tmdb_id": 793967
+  "tmdb_id": 793967,
+  "tmdb_updated_at": "2026-12-07T05:42:16Z"
 }

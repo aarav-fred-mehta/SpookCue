@@ -21,7 +21,7 @@
       "type": "minor"
     },
     {
-      "description": "Alex\u2019s mum enters the house, scaring Alex.",
+      "description": "Alex’s mum enters the house, scaring Alex.",
       "id": "scare_04",
       "resolved_time_ms": 1456000,
       "type": "minor"
@@ -45,7 +45,7 @@
       "type": "minor"
     },
     {
-      "description": "Wyatt\u2019s toy train turns on.",
+      "description": "Wyatt’s toy train turns on.",
       "id": "scare_08",
       "resolved_time_ms": 2318000,
       "type": "minor"
@@ -81,7 +81,7 @@
       "type": "minor"
     },
     {
-      "description": "The sheets are pulled off Alex\u2019s bed suddenly.",
+      "description": "The sheets are pulled off Alex’s bed suddenly.",
       "id": "scare_14",
       "resolved_time_ms": 4419000,
       "type": "minor"
@@ -105,7 +105,7 @@
       "type": "minor"
     },
     {
-      "description": "Ben sits down at Alex\u2019s laptop and Katie is suddenly standing behind him.",
+      "description": "Ben sits down at Alex’s laptop and Katie is suddenly standing behind him.",
       "id": "scare_18",
       "resolved_time_ms": 4699000,
       "type": "minor"
@@ -139,5 +139,6 @@
   "source_lastmod": "2026-05-05T02:25:14.064Z",
   "sync_type": "audio_hash",
   "title": "Paranormal Activity 4",
-  "tmdb_id": 82990
+  "tmdb_id": 82990,
+  "tmdb_updated_at": "2026-12-07T05:42:15Z"
 }

@@ -3,19 +3,19 @@
   "runtime_minutes": 114,
   "scares": [
     {
-      "description": "A ghostly hand reaches out of the TV to meet Carol\u2019s hand.",
+      "description": "A ghostly hand reaches out of the TV to meet Carol’s hand.",
       "id": "scare_01",
       "resolved_time_ms": 1431000,
       "type": "minor"
     },
     {
-      "description": "Carol\u2019s hand comes up from the bottom of the screen to pull at her mother.",
+      "description": "Carol’s hand comes up from the bottom of the screen to pull at her mother.",
       "id": "scare_02",
       "resolved_time_ms": 1758000,
       "type": "minor"
     },
     {
-      "description": "A giant tree smashes through the window of the children\u2019s bedroom.",
+      "description": "A giant tree smashes through the window of the children’s bedroom.",
       "id": "scare_03",
       "resolved_time_ms": 2215000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2025-08-30T11:56:54.554Z",
   "sync_type": "audio_hash",
   "title": "Poltergeist",
-  "tmdb_id": 609
+  "tmdb_id": 609,
+  "tmdb_updated_at": "2026-12-07T05:42:17Z"
 }

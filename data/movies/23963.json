@@ -3,7 +3,7 @@
   "runtime_minutes": 96,
   "scares": [
     {
-      "description": "A lady puts her hand on the window of Grant\u2019s car.",
+      "description": "A lady puts her hand on the window of Grant’s car.",
       "id": "scare_01",
       "resolved_time_ms": 211000,
       "type": "minor"
@@ -13,5 +13,6 @@
   "source_lastmod": "2025-08-30T11:56:59.356Z",
   "sync_type": "audio_hash",
   "title": "Pontypool",
-  "tmdb_id": 23963
+  "tmdb_id": 23963,
+  "tmdb_updated_at": "2026-12-07T05:42:17Z"
 }

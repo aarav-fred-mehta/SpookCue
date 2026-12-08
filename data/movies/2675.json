@@ -9,13 +9,13 @@
       "type": "minor"
     },
     {
-      "description": "Graham\u2019s dog leaps at him.",
+      "description": "Graham’s dog leaps at him.",
       "id": "scare_02",
       "resolved_time_ms": 2100000,
       "type": "minor"
     },
     {
-      "description": "Merrill watches video footage of a children\u2019s birthday party where an alien comes into view. [Video].",
+      "description": "Merrill watches video footage of a children’s birthday party where an alien comes into view. [Video].",
       "id": "scare_03",
       "resolved_time_ms": 3499000,
       "type": "major"
@@ -55,5 +55,6 @@
   "source_lastmod": "2025-09-06T20:21:35.281Z",
   "sync_type": "audio_hash",
   "title": "Signs",
-  "tmdb_id": 2675
+  "tmdb_id": 2675,
+  "tmdb_updated_at": "2026-12-08T09:22:57Z"
 }

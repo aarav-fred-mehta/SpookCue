@@ -3,7 +3,7 @@
   "runtime_minutes": 96,
   "scares": [
     {
-      "description": "The baby suddenly opens its eyes and Sadako\u2019s hair flies out of her mouth.",
+      "description": "The baby suddenly opens its eyes and Sadako’s hair flies out of her mouth.",
       "id": "scare_01",
       "resolved_time_ms": 145000,
       "type": "major"
@@ -63,13 +63,13 @@
       "type": "minor"
     },
     {
-      "description": "Fuko\u2019s mon drops down under the bed and growls at her.",
+      "description": "Fuko’s mon drops down under the bed and growls at her.",
       "id": "scare_11",
       "resolved_time_ms": 3656000,
       "type": "minor"
     },
     {
-      "description": "Takanori\u2019s face suddenly begins to distort and he runs at Fuko.",
+      "description": "Takanori’s face suddenly begins to distort and he runs at Fuko.",
       "id": "scare_12",
       "resolved_time_ms": 3778000,
       "type": "minor"
@@ -97,5 +97,6 @@
   "source_lastmod": "2025-08-30T11:57:13.794Z",
   "sync_type": "audio_hash",
   "title": "Sadako 3D 2",
-  "tmdb_id": 257527
+  "tmdb_id": 257527,
+  "tmdb_updated_at": "2026-12-08T09:22:54Z"
 }

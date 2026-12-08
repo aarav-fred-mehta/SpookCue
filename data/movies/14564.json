@@ -3,7 +3,7 @@
   "runtime_minutes": 102,
   "scares": [
     {
-      "description": "Two of Holt\u2019s friends sneak up on him and scare him as he talks on his webcam to Julia.",
+      "description": "Two of Holt’s friends sneak up on him and scare him as he talks on his webcam to Julia.",
       "id": "scare_01",
       "resolved_time_ms": 753000,
       "type": "minor"
@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "The camera suddenly zooms in on Samara\u2019s face before cutting to Skye\u2019s transformed face.",
+      "description": "The camera suddenly zooms in on Samara’s face before cutting to Skye’s transformed face.",
       "id": "scare_03",
       "resolved_time_ms": 1839000,
       "type": "minor"
@@ -27,7 +27,7 @@
       "type": "major"
     },
     {
-      "description": "Skye\u2019s head suddenly rolls back in the chair, revealing her grotesque face to Julia.",
+      "description": "Skye’s head suddenly rolls back in the chair, revealing her grotesque face to Julia.",
       "id": "scare_05",
       "resolved_time_ms": 1946000,
       "type": "minor"
@@ -99,7 +99,7 @@
       "type": "minor"
     },
     {
-      "description": "Julia turns the torch on to reveal a young woman running at her while screaming \u201cthe child\u201d.",
+      "description": "Julia turns the torch on to reveal a young woman running at her while screaming “the child”.",
       "id": "scare_17",
       "resolved_time_ms": 4578000,
       "type": "major"
@@ -111,7 +111,7 @@
       "type": "minor"
     },
     {
-      "description": "A closeup of Burke\u2019s grotesque face may be startling to some viewers.",
+      "description": "A closeup of Burke’s grotesque face may be startling to some viewers.",
       "id": "scare_19",
       "resolved_time_ms": 5469000,
       "type": "minor"
@@ -121,5 +121,6 @@
   "source_lastmod": "2025-08-30T11:57:10.000Z",
   "sync_type": "audio_hash",
   "title": "Rings",
-  "tmdb_id": 14564
+  "tmdb_id": 14564,
+  "tmdb_updated_at": "2026-12-08T09:22:54Z"
 }

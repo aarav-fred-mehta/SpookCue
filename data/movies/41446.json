@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "A van speeds past, narrowly missing Kirby\u2019s car.",
+      "description": "A van speeds past, narrowly missing Kirby’s car.",
       "id": "scare_05",
       "resolved_time_ms": 868000,
       "type": "minor"
@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "Olivia\u2019s closet door bursts open.",
+      "description": "Olivia’s closet door bursts open.",
       "id": "scare_07",
       "resolved_time_ms": 2102000,
       "type": "minor"
@@ -57,13 +57,13 @@
       "type": "minor"
     },
     {
-      "description": "Rebecca\u2019s phone rings during a tense scene.",
+      "description": "Rebecca’s phone rings during a tense scene.",
       "id": "scare_10",
       "resolved_time_ms": 2713000,
       "type": "minor"
     },
     {
-      "description": "Ghostface jumps on the bonnet of Rebecca\u2019s car.",
+      "description": "Ghostface jumps on the bonnet of Rebecca’s car.",
       "id": "scare_11",
       "resolved_time_ms": 2738000,
       "type": "major"
@@ -121,5 +121,6 @@
   "source_lastmod": "2026-06-30T03:36:12.532Z",
   "sync_type": "audio_hash",
   "title": "Scream 4",
-  "tmdb_id": 41446
+  "tmdb_id": 41446,
+  "tmdb_updated_at": "2026-12-08T09:22:55Z"
 }

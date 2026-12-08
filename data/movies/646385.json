@@ -3,7 +3,7 @@
   "runtime_minutes": 114,
   "scares": [
     {
-      "description": "While Tara\u2019s typing, she\u2019s startled by the phone suddenly ringing.",
+      "description": "While Tara’s typing, she’s startled by the phone suddenly ringing.",
       "id": "scare_01",
       "resolved_time_ms": 288000,
       "type": "minor"
@@ -51,7 +51,7 @@
       "type": "minor"
     },
     {
-      "description": "A car passes by in front of Sam\u2019s car and honks loudly while she\u2019s driving.",
+      "description": "A car passes by in front of Sam’s car and honks loudly while she’s driving.",
       "id": "scare_09",
       "resolved_time_ms": 2654000,
       "type": "minor"
@@ -63,7 +63,7 @@
       "type": "minor"
     },
     {
-      "description": "Ghostface jumps out from behind a plant on Judy\u2019s front porch.",
+      "description": "Ghostface jumps out from behind a plant on Judy’s front porch.",
       "id": "scare_11",
       "resolved_time_ms": 2915000,
       "type": "minor"
@@ -75,19 +75,19 @@
       "type": "minor"
     },
     {
-      "description": "Tara\u2019s phone suddenly begins to ring.",
+      "description": "Tara’s phone suddenly begins to ring.",
       "id": "scare_13",
       "resolved_time_ms": 3562000,
       "type": "minor"
     },
     {
-      "description": "Ghostface appears behind Richie while he\u2019s standing in a doorway.",
+      "description": "Ghostface appears behind Richie while he’s standing in a doorway.",
       "id": "scare_14",
       "resolved_time_ms": 3684000,
       "type": "minor"
     },
     {
-      "description": "Ghostface jumps at Dewey from the side while he\u2019s running through the hallway.",
+      "description": "Ghostface jumps at Dewey from the side while he’s running through the hallway.",
       "id": "scare_15",
       "resolved_time_ms": 3819000,
       "type": "minor"
@@ -139,5 +139,6 @@
   "source_lastmod": "2026-07-03T02:32:33.740Z",
   "sync_type": "audio_hash",
   "title": "Scream",
-  "tmdb_id": 646385
+  "tmdb_id": 646385,
+  "tmdb_updated_at": "2026-12-08T09:22:55Z"
 }

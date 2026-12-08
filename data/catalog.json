@@ -394,9 +394,7 @@
     "runtime_minutes": 100,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "A Quiet Place: Day One",
     "tmdb_id": 762441
   },
@@ -1507,7 +1505,8 @@
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Bring Her Back",
     "tmdb_id": 1151031
@@ -3124,7 +3123,9 @@
     "runtime_minutes": 96,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Event Horizon",
     "tmdb_id": 8413
   },
@@ -5401,9 +5402,7 @@
     "runtime_minutes": 123,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Interview with the Vampire",
     "tmdb_id": 628
   },
@@ -5876,9 +5875,7 @@
     "runtime_minutes": 98,
     "scare_count": 10,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Krampus",
     "tmdb_id": 287903
   },
@@ -7875,7 +7872,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/1UKNef590A0ZaMnxsscIcWuK1Em.jpg",
+    "poster_path": "/lYz5UzMJX6pNtu8yAOBxQ32L9Nm.jpg",
     "release_year": 2002,
     "runtime_minutes": 100,
     "scare_count": 7,
@@ -7886,7 +7883,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/i7UyjfPio0VFHB9rBUZSFyhOoM8.jpg",
+    "poster_path": "/gAgWJhUSQWCgtKR8170nMkYlBda.jpg",
     "release_year": 2026,
     "runtime_minutes": 94,
     "scare_count": 13,
@@ -7911,7 +7908,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/r9j1FEYGGMkZAM47jFeVf4yTlVV.jpg",
+    "poster_path": "/qZkjglcHFEy58KZeFRMXtTLGeWd.jpg",
     "release_year": 2004,
     "runtime_minutes": 94,
     "scare_count": 3,
@@ -7922,7 +7919,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/6yaLr7Ymg5cvbtSVi5hHwBKx35I.jpg",
+    "poster_path": "/AjZl19aWAE9zb14uCmxfnFDcxgE.jpg",
     "release_year": 2007,
     "runtime_minutes": 94,
     "scare_count": 6,
@@ -7933,7 +7930,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/cHFLp5jg2Q3pCDIqUQrsM8nr1Wi.jpg",
+    "poster_path": "/kGUkaJIybr1tLJa1UYaREACWJS3.jpg",
     "release_year": 2012,
     "runtime_minutes": 95,
     "scare_count": 2,
@@ -7944,7 +7941,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/gytKL6fimeiTIjd9kl5bfjY2k4C.jpg",
+    "poster_path": "/xPGDyzKROsyPtrky9U6OwUP5k5n.jpg",
     "release_year": 2016,
     "runtime_minutes": 107,
     "scare_count": 29,
@@ -7979,7 +7976,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/mdw7bSnE11WpwWf3ViXtnavuqiT.jpg",
+    "poster_path": "/4xf7KoifUAjMbhSRcjuZv4Eu0FQ.jpg",
     "release_year": 2026,
     "runtime_minutes": 106,
     "scare_count": 15,
@@ -8434,7 +8431,7 @@
   },
   {
     "has_acoustic_sync": true,
-    "poster_path": "/roYaaPorqPvazR0sh1aTl64Fjsu.jpg",
+    "poster_path": "/7gnWZMWPBFBLraWj8L5WcG1eI1u.jpg",
     "release_year": 2021,
     "runtime_minutes": 93,
     "scare_count": 3,
@@ -8560,20 +8557,18 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/r0bEDWO2w4a43K2xTNSF284qOsc.jpg",
+    "poster_path": "/6cZmJOZ6jpLF4jflBZqGCa2f4IP.jpg",
     "release_year": 2006,
     "runtime_minutes": 125,
     "scare_count": 7,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Silent Hill",
     "tmdb_id": 588
   },
   {
     "has_acoustic_sync": true,
-    "poster_path": "/rkAh9cPkb5PoTzEGWfBkhdFNIsf.jpg",
+    "poster_path": "/ddInC45VFX4jQwMo8p6KjVmyv8o.jpg",
     "release_year": 2012,
     "runtime_minutes": 94,
     "scare_count": 22,
@@ -9306,7 +9301,9 @@
     "runtime_minutes": 125,
     "scare_count": 17,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Terrifier 3",
     "tmdb_id": 1034541
   },
@@ -9339,7 +9336,9 @@
     "runtime_minutes": 106,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Thanksgiving",
     "tmdb_id": 1071215
   },
@@ -10875,9 +10874,7 @@
     "runtime_minutes": 90,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Hunt",
     "tmdb_id": 514847
   },
@@ -12073,9 +12070,7 @@
     "runtime_minutes": 83,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Texas Chain Saw Massacre",
     "tmdb_id": 30497
   },
@@ -12880,7 +12875,8 @@
     "scare_count": 18,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Until Dawn",
     "tmdb_id": 1232546
@@ -12925,7 +12921,9 @@
     "runtime_minutes": 116,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Us",
     "tmdb_id": 458723
   },

@@ -3,7 +3,7 @@
   "runtime_minutes": 96,
   "scares": [
     {
-      "description": "Sadako\u2019s hand reaches out of the computer.",
+      "description": "Sadako’s hand reaches out of the computer.",
       "id": "scare_01",
       "resolved_time_ms": 227000,
       "type": "major"
@@ -15,13 +15,13 @@
       "type": "minor"
     },
     {
-      "description": "As the laptop flies towards the screen Sadako\u2019s hair suddenly bursts out of it towards the camera.",
+      "description": "As the laptop flies towards the screen Sadako’s hair suddenly bursts out of it towards the camera.",
       "id": "scare_03",
       "resolved_time_ms": 314000,
       "type": "minor"
     },
     {
-      "description": "As Morisaki picks up her phone Sadako\u2019s hand suddenly reaches out of it and grabs her by the arm.",
+      "description": "As Morisaki picks up her phone Sadako’s hand suddenly reaches out of it and grabs her by the arm.",
       "id": "scare_04",
       "resolved_time_ms": 901000,
       "type": "major"
@@ -87,7 +87,7 @@
       "type": "major"
     },
     {
-      "description": "Sadako\u2019s hand reaches out of the phone and grabs Akane.",
+      "description": "Sadako’s hand reaches out of the phone and grabs Akane.",
       "id": "scare_15",
       "resolved_time_ms": 5012000,
       "type": "minor"
@@ -97,5 +97,6 @@
   "source_lastmod": "2025-08-30T11:57:09.929Z",
   "sync_type": "audio_hash",
   "title": "Sadako 3D",
-  "tmdb_id": 140441
+  "tmdb_id": 140441,
+  "tmdb_updated_at": "2026-12-08T09:22:54Z"
 }

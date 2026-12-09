@@ -1,6 +1,6 @@
 {
   "release_year": 2017,
-  "runtime_minutes": 112,
+  "runtime_minutes": 111,
   "scares": [
     {
       "description": "A loud gunshot interrupts a quiet scene.",
@@ -15,7 +15,7 @@
       "type": "major"
     },
     {
-      "description": "Justin sees Carl\u2019s body hanging from the roof when another copy of Carl suddenly starts yelling from behind him.",
+      "description": "Justin sees Carl’s body hanging from the roof when another copy of Carl suddenly starts yelling from behind him.",
       "id": "scare_03",
       "resolved_time_ms": 3856000,
       "type": "major"
@@ -49,5 +49,6 @@
   "source_lastmod": "2025-08-30T11:58:09.967Z",
   "sync_type": "audio_hash",
   "title": "The Endless",
-  "tmdb_id": 430231
+  "tmdb_id": 430231,
+  "tmdb_updated_at": "2026-12-09T15:36:23Z"
 }

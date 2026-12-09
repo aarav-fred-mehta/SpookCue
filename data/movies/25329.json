@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "Bobby\u2019s apartment door suddenly shuts off on its own.",
+      "description": "Bobby’s apartment door suddenly shuts off on its own.",
       "id": "scare_02",
       "resolved_time_ms": 1935000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2025-08-30T11:58:09.790Z",
   "sync_type": "audio_hash",
   "title": "The Echo",
-  "tmdb_id": 25329
+  "tmdb_id": 25329,
+  "tmdb_updated_at": "2026-12-09T15:36:23Z"
 }

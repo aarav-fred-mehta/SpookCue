@@ -3,19 +3,19 @@
   "runtime_minutes": 82,
   "scares": [
     {
-      "description": "The hairdresser\u2019s chair that Samantha is sitting on suddenly drops down.",
+      "description": "The hairdresser’s chair that Samantha is sitting on suddenly drops down.",
       "id": "scare_01",
       "resolved_time_ms": 1678000,
       "type": "minor"
     },
     {
-      "description": "A large stone shoots off the lawnmower and goes through Samantha\u2019s eye.",
+      "description": "A large stone shoots off the lawnmower and goes through Samantha’s eye.",
       "id": "scare_02",
       "resolved_time_ms": 1738000,
       "type": "minor"
     },
     {
-      "description": "George puts his hand on Nick\u2019s shoulder.",
+      "description": "George puts his hand on Nick’s shoulder.",
       "id": "scare_03",
       "resolved_time_ms": 2065000,
       "type": "minor"
@@ -31,5 +31,6 @@
   "source_lastmod": "2025-08-30T11:58:14.013Z",
   "sync_type": "audio_hash",
   "title": "The Final Destination",
-  "tmdb_id": 19912
+  "tmdb_id": 19912,
+  "tmdb_updated_at": "2026-12-09T15:36:23Z"
 }

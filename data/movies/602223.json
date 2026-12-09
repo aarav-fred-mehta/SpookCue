@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "Darius suddenly hits a \u2018Rabbit Head\u2019 man who is attacking Adela.",
+      "description": "Darius suddenly hits a ‘Rabbit Head’ man who is attacking Adela.",
       "id": "scare_07",
       "resolved_time_ms": 2110000,
       "type": "minor"
@@ -85,5 +85,6 @@
   "source_lastmod": "2026-05-05T03:34:59.792Z",
   "sync_type": "audio_hash",
   "title": "The Forever Purge",
-  "tmdb_id": 602223
+  "tmdb_id": 602223,
+  "tmdb_updated_at": "2026-12-09T15:36:24Z"
 }

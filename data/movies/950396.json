@@ -3,7 +3,7 @@
   "runtime_minutes": 128,
   "scares": [
     {
-      "description": "A creatures hand grabs the concrete platform next to Dasa\u2019s boot.",
+      "description": "A creatures hand grabs the concrete platform next to Dasa’s boot.",
       "id": "scare_01",
       "resolved_time_ms": 2207000,
       "type": "minor"
@@ -19,5 +19,6 @@
   "source_lastmod": "2026-01-18T05:05:28.897Z",
   "sync_type": "audio_hash",
   "title": "The Gorge",
-  "tmdb_id": 950396
+  "tmdb_id": 950396,
+  "tmdb_updated_at": "2026-12-09T15:36:24Z"
 }

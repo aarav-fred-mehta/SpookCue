@@ -21,7 +21,7 @@
       "type": "minor"
     },
     {
-      "description": "A statue of Jesus appears in the drone\u2019s feed .",
+      "description": "A statue of Jesus appears in the drone’s feed .",
       "id": "scare_04",
       "resolved_time_ms": 2437000,
       "type": "minor"
@@ -33,7 +33,7 @@
       "type": "minor"
     },
     {
-      "description": "An undead woman appears over Ben\u2019s shoulder.",
+      "description": "An undead woman appears over Ben’s shoulder.",
       "id": "scare_06",
       "resolved_time_ms": 2908000,
       "type": "major"
@@ -79,5 +79,6 @@
   "source_lastmod": "2026-04-30T02:12:20.457Z",
   "sync_type": "audio_hash",
   "title": "The Deep House",
-  "tmdb_id": 672582
+  "tmdb_id": 672582,
+  "tmdb_updated_at": "2026-12-09T15:36:22Z"
 }

@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "Michael\u2019s grandmother turns and finds a snake on her counter",
+      "description": "Michael’s grandmother turns and finds a snake on her counter",
       "id": "scare_07",
       "resolved_time_ms": 1761000,
       "type": "major"
@@ -57,7 +57,7 @@
       "type": "major"
     },
     {
-      "description": "There\u2019s a sudden bang while Bronny takes a bath",
+      "description": "There’s a sudden bang while Bronny takes a bath",
       "id": "scare_10",
       "resolved_time_ms": 2154000,
       "type": "minor"
@@ -115,5 +115,6 @@
   "source_lastmod": "2026-10-05T08:59:23.480Z",
   "sync_type": "audio_hash",
   "title": "The Darkness",
-  "tmdb_id": 257345
+  "tmdb_id": 257345,
+  "tmdb_updated_at": "2026-12-09T15:36:22Z"
 }

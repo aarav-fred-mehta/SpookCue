@@ -15,19 +15,19 @@
       "type": "minor"
     },
     {
-      "description": "Magda\u2019s ghost springs upwards behind Frank.",
+      "description": "Magda’s ghost springs upwards behind Frank.",
       "id": "scare_03",
       "resolved_time_ms": 3571000,
       "type": "minor"
     },
     {
-      "description": "Ray\u2019s ghost suddenly runs into the room behind Lucy.",
+      "description": "Ray’s ghost suddenly runs into the room behind Lucy.",
       "id": "scare_04",
       "resolved_time_ms": 4526000,
       "type": "minor"
     },
     {
-      "description": "Ray\u2019s ghost drops onto Lucy\u2019s car from above.",
+      "description": "Ray’s ghost drops onto Lucy’s car from above.",
       "id": "scare_05",
       "resolved_time_ms": 4544000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2025-08-30T11:58:18.262Z",
   "sync_type": "audio_hash",
   "title": "The Frighteners",
-  "tmdb_id": 10779
+  "tmdb_id": 10779,
+  "tmdb_updated_at": "2026-12-09T15:36:24Z"
 }

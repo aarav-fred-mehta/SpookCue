@@ -3,7 +3,7 @@
   "runtime_minutes": 92,
   "scares": [
     {
-      "description": "Sarah enters a room and there is a cut to Karen\u2019s dead body accompanied by a sound cue.",
+      "description": "Sarah enters a room and there is a cut to Karen’s dead body accompanied by a sound cue.",
       "id": "scare_01",
       "resolved_time_ms": 4730000,
       "type": "minor"
@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "The detective suddenly puts his hand over Sarah\u2019s mouth.",
+      "description": "The detective suddenly puts his hand over Sarah’s mouth.",
       "id": "scare_03",
       "resolved_time_ms": 4936000,
       "type": "minor"
@@ -25,5 +25,6 @@
   "source_lastmod": "2025-08-30T11:58:05.194Z",
   "sync_type": "audio_hash",
   "title": "The Dentist",
-  "tmdb_id": 9568
+  "tmdb_id": 9568,
+  "tmdb_updated_at": "2026-12-09T15:36:22Z"
 }

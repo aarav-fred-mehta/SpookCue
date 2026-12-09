@@ -3,7 +3,7 @@
   "runtime_minutes": 81,
   "scares": [
     {
-      "description": "During the school play, a door beneath Charlie\u2019s feet opens and he falls through, hanging himself in the process.",
+      "description": "During the school play, a door beneath Charlie’s feet opens and he falls through, hanging himself in the process.",
       "id": "scare_01",
       "resolved_time_ms": 156000,
       "type": "minor"
@@ -93,13 +93,13 @@
       "type": "minor"
     },
     {
-      "description": "Ryan\u2019s cellphone drops to the floor as he is pulled up by his neck.",
+      "description": "Ryan’s cellphone drops to the floor as he is pulled up by his neck.",
       "id": "scare_16",
       "resolved_time_ms": 3273000,
       "type": "minor"
     },
     {
-      "description": "A noose appears around Cassidy\u2019s neck and she is pulled away suddenly. [Video].",
+      "description": "A noose appears around Cassidy’s neck and she is pulled away suddenly. [Video].",
       "id": "scare_17",
       "resolved_time_ms": 3642000,
       "type": "major"
@@ -117,7 +117,7 @@
       "type": "minor"
     },
     {
-      "description": "Ryan\u2019s hanging body suddenly appears in front of the camera.",
+      "description": "Ryan’s hanging body suddenly appears in front of the camera.",
       "id": "scare_20",
       "resolved_time_ms": 3985000,
       "type": "major"
@@ -135,7 +135,7 @@
       "type": "minor"
     },
     {
-      "description": "A policeman enters a bedroom, the camera moves to the bed where Alexis is combing Pfeifer\u2019s hair.",
+      "description": "A policeman enters a bedroom, the camera moves to the bed where Alexis is combing Pfeifer’s hair.",
       "id": "scare_23",
       "resolved_time_ms": 4498000,
       "type": "minor"
@@ -151,5 +151,6 @@
   "source_lastmod": "2026-01-20T17:20:31.103Z",
   "sync_type": "audio_hash",
   "title": "The Gallows",
-  "tmdb_id": 299245
+  "tmdb_id": 299245,
+  "tmdb_updated_at": "2026-12-09T15:36:24Z"
 }

@@ -21,13 +21,13 @@
       "type": "minor"
     },
     {
-      "description": "Duncan is suddenly impaled by the killer\u2019s machete.",
+      "description": "Duncan is suddenly impaled by the killer’s machete.",
       "id": "scare_04",
       "resolved_time_ms": 1896000,
       "type": "minor"
     },
     {
-      "description": "The killer\u2019s face appears in the window behind Gertie.",
+      "description": "The killer’s face appears in the window behind Gertie.",
       "id": "scare_05",
       "resolved_time_ms": 2389000,
       "type": "minor"
@@ -55,5 +55,6 @@
   "source_lastmod": "2025-08-30T11:58:14.075Z",
   "sync_type": "audio_hash",
   "title": "The Final Girls",
-  "tmdb_id": 293970
+  "tmdb_id": 293970,
+  "tmdb_updated_at": "2026-12-09T15:36:23Z"
 }

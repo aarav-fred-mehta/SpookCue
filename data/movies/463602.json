@@ -3,7 +3,7 @@
   "runtime_minutes": 84,
   "scares": [
     {
-      "description": "A boy runs past a girl in a hallway and says \u201cWhere are you?\u201d.",
+      "description": "A boy runs past a girl in a hallway and says “Where are you?”.",
       "id": "scare_01",
       "resolved_time_ms": 116000,
       "type": "minor"
@@ -15,13 +15,13 @@
       "type": "minor"
     },
     {
-      "description": "Mr Futterman places a hand on Malcolm\u2019s shoulder after he opens the shower door.",
+      "description": "Mr Futterman places a hand on Malcolm’s shoulder after he opens the shower door.",
       "id": "scare_03",
       "resolved_time_ms": 1725000,
       "type": "minor"
     },
     {
-      "description": "As Dr. Arnolds approaches Emily in the corner, she is suddenly attacked by Charlie who screams \u201cI won\u2019t let you!\u201d.",
+      "description": "As Dr. Arnolds approaches Emily in the corner, she is suddenly attacked by Charlie who screams “I won’t let you!”.",
       "id": "scare_04",
       "resolved_time_ms": 1957000,
       "type": "major"
@@ -79,5 +79,6 @@
   "source_lastmod": "2025-08-30T11:57:31.578Z",
   "sync_type": "audio_hash",
   "title": "Slumber",
-  "tmdb_id": 463602
+  "tmdb_id": 463602,
+  "tmdb_updated_at": "2026-12-09T08:59:53Z"
 }

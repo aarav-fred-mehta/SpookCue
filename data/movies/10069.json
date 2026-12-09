@@ -1,6 +1,6 @@
 {
   "release_year": 2006,
-  "runtime_minutes": 100,
+  "runtime_minutes": 86,
   "scares": [
     {
       "description": "A child appears in the broken window to the left accompanied by a scream.",
@@ -33,13 +33,13 @@
       "type": "minor"
     },
     {
-      "description": "A sudden cut to a train\u2019s \u201cbell\u201d may startle some viewers.",
+      "description": "A sudden cut to a train’s “bell” may startle some viewers.",
       "id": "scare_06",
       "resolved_time_ms": 724000,
       "type": "minor"
     },
     {
-      "description": "After Phineas says \u201clighter works\u201d fire erupts the screen with a scream.",
+      "description": "After Phineas says “lighter works” fire erupts the screen with a scream.",
       "id": "scare_07",
       "resolved_time_ms": 808000,
       "type": "minor"
@@ -127,5 +127,6 @@
   "source_lastmod": "2025-08-30T11:57:35.862Z",
   "sync_type": "audio_hash",
   "title": "Stay Alive",
-  "tmdb_id": 10069
+  "tmdb_id": 10069,
+  "tmdb_updated_at": "2026-12-09T08:59:55Z"
 }

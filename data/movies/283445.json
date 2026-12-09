@@ -9,7 +9,7 @@
       "type": "major"
     },
     {
-      "description": "Dylan calls out \u201cmom\u201d during a tense scene.",
+      "description": "Dylan calls out “mom” during a tense scene.",
       "id": "scare_02",
       "resolved_time_ms": 739000,
       "type": "minor"
@@ -51,7 +51,7 @@
       "type": "major"
     },
     {
-      "description": "The deputy\u2019s phone suddenly rings which startles him.",
+      "description": "The deputy’s phone suddenly rings which startles him.",
       "id": "scare_09",
       "resolved_time_ms": 2126000,
       "type": "minor"
@@ -81,7 +81,7 @@
       "type": "minor"
     },
     {
-      "description": "The ghost children\u2019s faces turn demonic.",
+      "description": "The ghost children’s faces turn demonic.",
       "id": "scare_14",
       "resolved_time_ms": 4025000,
       "type": "minor"
@@ -121,5 +121,6 @@
   "source_lastmod": "2025-08-30T11:57:26.646Z",
   "sync_type": "audio_hash",
   "title": "Sinister 2",
-  "tmdb_id": 283445
+  "tmdb_id": 283445,
+  "tmdb_updated_at": "2026-12-09T08:59:53Z"
 }

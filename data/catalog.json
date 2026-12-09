@@ -1505,8 +1505,7 @@
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Bring Her Back",
     "tmdb_id": 1151031
@@ -5340,9 +5339,7 @@
     "runtime_minutes": 97,
     "scare_count": 15,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Insidious: Chapter 3",
     "tmdb_id": 280092
   },
@@ -5402,7 +5399,9 @@
     "runtime_minutes": 123,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Interview with the Vampire",
     "tmdb_id": 628
   },
@@ -5647,9 +5646,7 @@
     "runtime_minutes": 107,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Jennifer's Body",
     "tmdb_id": 19994
   },
@@ -6517,7 +6514,9 @@
     "runtime_minutes": 116,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Meg 2: The Trench",
     "tmdb_id": 615656
   },
@@ -8694,7 +8693,7 @@
   },
   {
     "has_acoustic_sync": true,
-    "poster_path": "/zNlJvCY3Pz7SE09Lf4G7uPs5XFZ.jpg",
+    "poster_path": "/kW3YriFoOAQZ6AqZhBde770BI3n.jpg",
     "release_year": 2006,
     "runtime_minutes": 96,
     "scare_count": 10,
@@ -8988,7 +8987,7 @@
     "has_acoustic_sync": false,
     "poster_path": "/hsSJwroE7jugEROB8tmyxJP91Ho.jpg",
     "release_year": 2006,
-    "runtime_minutes": 100,
+    "runtime_minutes": 86,
     "scare_count": 20,
     "sync_type": "audio_hash",
     "tags": [
@@ -9236,7 +9235,7 @@
   },
   {
     "has_acoustic_sync": true,
-    "poster_path": "/gAEUXC37vl1SnM7PXsHTF23I2vq.jpg",
+    "poster_path": "/sS9ePS66VV2HMUPk4pyA5qAyhII.jpg",
     "release_year": 2024,
     "runtime_minutes": 92,
     "scare_count": 29,
@@ -9301,9 +9300,7 @@
     "runtime_minutes": 125,
     "scare_count": 17,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Terrifier 3",
     "tmdb_id": 1034541
   },
@@ -9885,7 +9882,9 @@
     "runtime_minutes": 111,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Conjuring: The Devil Made Me Do It",
     "tmdb_id": 423108
   },
@@ -12404,7 +12403,9 @@
     "runtime_minutes": 92,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Witch",
     "tmdb_id": 310131
   },

@@ -3,7 +3,7 @@
   "runtime_minutes": 101,
   "scares": [
     {
-      "description": "Nicholas grabs Deadra\u2019s shoulder.",
+      "description": "Nicholas grabs Deadra’s shoulder.",
       "id": "scare_01",
       "resolved_time_ms": 849000,
       "type": "minor"
@@ -115,5 +115,6 @@
   "source_lastmod": "2025-08-30T11:58:01.210Z",
   "sync_type": "audio_hash",
   "title": "The Crazies",
-  "tmdb_id": 29427
+  "tmdb_id": 29427,
+  "tmdb_updated_at": "2026-12-09T15:01:26Z"
 }

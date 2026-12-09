@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "The security footage cuts back to Judith\u2019s room and there is a loud electronic noise along with objects in the room moving around.",
+      "description": "The security footage cuts back to Judith’s room and there is a loud electronic noise along with objects in the room moving around.",
       "id": "scare_03",
       "resolved_time_ms": 1311000,
       "type": "minor"
@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "The lights flash back on and Judith\u2019s face is right by the camera.",
+      "description": "The lights flash back on and Judith’s face is right by the camera.",
       "id": "scare_07",
       "resolved_time_ms": 2088000,
       "type": "major"
@@ -63,7 +63,7 @@
       "type": "minor"
     },
     {
-      "description": "Robert\u2019s hand hits the glass booth.",
+      "description": "Robert’s hand hits the glass booth.",
       "id": "scare_11",
       "resolved_time_ms": 4456000,
       "type": "minor"
@@ -75,7 +75,7 @@
       "type": "major"
     },
     {
-      "description": "Judith\u2019s heart appears to explode from inside her body.",
+      "description": "Judith’s heart appears to explode from inside her body.",
       "id": "scare_13",
       "resolved_time_ms": 4726000,
       "type": "minor"
@@ -85,5 +85,6 @@
   "source_lastmod": "2025-08-30T11:57:48.523Z",
   "sync_type": "audio_hash",
   "title": "The Atticus Institute",
-  "tmdb_id": 299551
+  "tmdb_id": 299551,
+  "tmdb_updated_at": "2026-12-09T15:01:21Z"
 }

@@ -75,7 +75,7 @@
       "type": "minor"
     },
     {
-      "description": "Todd sees Glazer\u2019s dead body.",
+      "description": "Todd sees Glazer’s dead body.",
       "id": "scare_13",
       "resolved_time_ms": 4113000,
       "type": "minor"
@@ -93,7 +93,7 @@
       "type": "minor"
     },
     {
-      "description": "Cropsy\u2019s hand appears from around a corner to grab Alfred.",
+      "description": "Cropsy’s hand appears from around a corner to grab Alfred.",
       "id": "scare_16",
       "resolved_time_ms": 4667000,
       "type": "minor"
@@ -117,7 +117,7 @@
       "type": "major"
     },
     {
-      "description": "Cropsy\u2019s disfigured face suddenly appears on screen (once again accompanied by a loud sound effect. [Video].",
+      "description": "Cropsy’s disfigured face suddenly appears on screen (once again accompanied by a loud sound effect. [Video].",
       "id": "scare_20",
       "resolved_time_ms": 5095000,
       "type": "major"
@@ -139,5 +139,6 @@
   "source_lastmod": "2026-06-18T02:24:56.316Z",
   "sync_type": "audio_hash",
   "title": "The Burning",
-  "tmdb_id": 24124
+  "tmdb_id": 24124,
+  "tmdb_updated_at": "2026-12-09T15:01:23Z"
 }

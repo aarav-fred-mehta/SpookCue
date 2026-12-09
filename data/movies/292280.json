@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "After Elliot says \u201cThe Bye Bye Man\u201d there is a high pitched screaming noise and the candle blows out.",
+      "description": "After Elliot says “The Bye Bye Man” there is a high pitched screaming noise and the candle blows out.",
       "id": "scare_03",
       "resolved_time_ms": 1579000,
       "type": "minor"
@@ -33,7 +33,7 @@
       "type": "major"
     },
     {
-      "description": "The lecturer slams his book on John\u2019s desk.",
+      "description": "The lecturer slams his book on John’s desk.",
       "id": "scare_06",
       "resolved_time_ms": 2859000,
       "type": "minor"
@@ -51,13 +51,13 @@
       "type": "major"
     },
     {
-      "description": "Sasha looks at the detective\u2019s face and her eyes and mouth are covered in blood.",
+      "description": "Sasha looks at the detective’s face and her eyes and mouth are covered in blood.",
       "id": "scare_09",
       "resolved_time_ms": 3698000,
       "type": "minor"
     },
     {
-      "description": "Mrs Redmon yells out \u201cleave\u201d.",
+      "description": "Mrs Redmon yells out “leave”.",
       "id": "scare_10",
       "resolved_time_ms": 4301000,
       "type": "minor"
@@ -85,5 +85,6 @@
   "source_lastmod": "2025-08-30T11:57:56.962Z",
   "sync_type": "audio_hash",
   "title": "The Bye Bye Man",
-  "tmdb_id": 292280
+  "tmdb_id": 292280,
+  "tmdb_updated_at": "2026-12-09T15:01:24Z"
 }

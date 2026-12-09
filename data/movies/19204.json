@@ -69,7 +69,7 @@
       "type": "minor"
     },
     {
-      "description": "After entering room 36, Liza opens the bathroom door, and sees Schweick\u2019s corpse nailed on the wall.",
+      "description": "After entering room 36, Liza opens the bathroom door, and sees Schweick’s corpse nailed on the wall.",
       "id": "scare_12",
       "resolved_time_ms": 2553000,
       "type": "minor"
@@ -169,5 +169,6 @@
   "source_lastmod": "2025-08-30T11:57:52.930Z",
   "sync_type": "audio_hash",
   "title": "The Beyond",
-  "tmdb_id": 19204
+  "tmdb_id": 19204,
+  "tmdb_updated_at": "2026-12-09T15:01:22Z"
 }

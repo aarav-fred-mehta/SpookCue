@@ -57,13 +57,13 @@
       "type": "major"
     },
     {
-      "description": "A hand touches Max\u2019s shoulder.",
+      "description": "A hand touches Max’s shoulder.",
       "id": "scare_10",
       "resolved_time_ms": 3076000,
       "type": "minor"
     },
     {
-      "description": "A demon grabs  Chris\u2019s leg from under the toilet stall.",
+      "description": "A demon grabs  Chris’s leg from under the toilet stall.",
       "id": "scare_11",
       "resolved_time_ms": 3191000,
       "type": "major"
@@ -91,5 +91,6 @@
   "source_lastmod": "2025-08-30T11:57:57.063Z",
   "sync_type": "audio_hash",
   "title": "The Cleansing Hour",
-  "tmdb_id": 608994
+  "tmdb_id": 608994,
+  "tmdb_updated_at": "2026-12-09T15:01:24Z"
 }

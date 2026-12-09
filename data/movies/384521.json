@@ -27,19 +27,19 @@
       "type": "minor"
     },
     {
-      "description": "Accompanied by a sound effect, Volkov\u2019s eye moves while he is looking in the mirror.",
+      "description": "Accompanied by a sound effect, Volkov’s eye moves while he is looking in the mirror.",
       "id": "scare_05",
       "resolved_time_ms": 2091000,
       "type": "minor"
     },
     {
-      "description": "Worms suddenly burst out of Volkov\u2019s mouth.",
+      "description": "Worms suddenly burst out of Volkov’s mouth.",
       "id": "scare_06",
       "resolved_time_ms": 2289000,
       "type": "minor"
     },
     {
-      "description": "The wall panel suddenly traps Mundy\u2019s arm.",
+      "description": "The wall panel suddenly traps Mundy’s arm.",
       "id": "scare_07",
       "resolved_time_ms": 2773000,
       "type": "minor"
@@ -55,5 +55,6 @@
   "source_lastmod": "2025-08-30T11:58:01.280Z",
   "sync_type": "audio_hash",
   "title": "The Cloverfield Paradox",
-  "tmdb_id": 384521
+  "tmdb_id": 384521,
+  "tmdb_updated_at": "2026-12-09T15:01:24Z"
 }

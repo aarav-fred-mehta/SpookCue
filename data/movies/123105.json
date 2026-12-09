@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "An apparently dead man\u2019s eyeball suddenly moves.",
+      "description": "An apparently dead man’s eyeball suddenly moves.",
       "id": "scare_05",
       "resolved_time_ms": 3689000,
       "type": "minor"
@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "A car crashes into the mayor\u2019s vehicle.",
+      "description": "A car crashes into the mayor’s vehicle.",
       "id": "scare_07",
       "resolved_time_ms": 4393000,
       "type": "minor"
@@ -55,5 +55,6 @@
   "source_lastmod": "2025-08-30T11:57:48.916Z",
   "sync_type": "audio_hash",
   "title": "The Bay",
-  "tmdb_id": 123105
+  "tmdb_id": 123105,
+  "tmdb_updated_at": "2026-12-09T15:01:22Z"
 }

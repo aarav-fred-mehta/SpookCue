@@ -1,4 +1,5 @@
 {
+  "audio_offset_ms": -1400,
   "release_year": 2013,
   "runtime_minutes": 98,
   "scares": [
@@ -39,7 +40,7 @@
       "type": "minor"
     },
     {
-      "description": "Julie\u2019s dad pulls a gun on R.",
+      "description": "Julie’s dad pulls a gun on R.",
       "id": "scare_07",
       "resolved_time_ms": 4603000,
       "type": "minor"

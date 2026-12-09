@@ -1,4 +1,5 @@
 {
+  "audio_offset_ms": 4100,
   "release_year": 2017,
   "runtime_minutes": 105,
   "scares": [
@@ -27,7 +28,7 @@
       "type": "minor"
     },
     {
-      "description": "Accompanied by a sound effect, the demon walks into Lucia\u2019s room.",
+      "description": "Accompanied by a sound effect, the demon walks into Lucia’s room.",
       "id": "scare_05",
       "resolved_time_ms": 3208000,
       "type": "minor"
@@ -45,7 +46,7 @@
       "type": "major"
     },
     {
-      "description": "Anto\u00f1ito, who is standing by the kitchen door, is pulled away by the demon.",
+      "description": "Antoñito, who is standing by the kitchen door, is pulled away by the demon.",
       "id": "scare_08",
       "resolved_time_ms": 5266000,
       "type": "minor"

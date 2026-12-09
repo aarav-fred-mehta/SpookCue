@@ -1,4 +1,5 @@
 {
+  "audio_offset_ms": -11000,
   "release_year": 2017,
   "runtime_minutes": 89,
   "scares": [
@@ -9,13 +10,13 @@
       "type": "minor"
     },
     {
-      "description": "A woman\u2019s head suddenly explodes.",
+      "description": "A woman’s head suddenly explodes.",
       "id": "scare_02",
       "resolved_time_ms": 1212000,
       "type": "minor"
     },
     {
-      "description": "A man\u2019s head explodes.",
+      "description": "A man’s head explodes.",
       "id": "scare_03",
       "resolved_time_ms": 1231000,
       "type": "minor"
@@ -39,7 +40,7 @@
       "type": "minor"
     },
     {
-      "description": "A man\u2019s head explodes unexpectedly.",
+      "description": "A man’s head explodes unexpectedly.",
       "id": "scare_07",
       "resolved_time_ms": 3873000,
       "type": "major"

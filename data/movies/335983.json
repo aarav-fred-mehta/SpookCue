@@ -1,4 +1,5 @@
 {
+  "audio_offset_ms": -10400,
   "release_year": 2018,
   "runtime_minutes": 112,
   "scares": [
@@ -39,19 +40,19 @@
       "type": "minor"
     },
     {
-      "description": "Eddie is bothered by the neighbour again and when the neighbour said \u201cwhatever\u201d Eddie suddenly roars at him with a scary face.",
+      "description": "Eddie is bothered by the neighbour again and when the neighbour said “whatever” Eddie suddenly roars at him with a scary face.",
       "id": "scare_07",
       "resolved_time_ms": 2941000,
       "type": "minor"
     },
     {
-      "description": "When Dan says we don\u2019t got a lot of time, venom suddenly grabs him by the neck.",
+      "description": "When Dan says we don’t got a lot of time, venom suddenly grabs him by the neck.",
       "id": "scare_08",
       "resolved_time_ms": 4322000,
       "type": "minor"
     },
     {
-      "description": "When Carlton drake says \u201cThis is the last time I\u2019m asking you where is my symbiote,\u201d he suddenly transforms to Riot shout WHERE IS HE.",
+      "description": "When Carlton drake says “This is the last time I’m asking you where is my symbiote,” he suddenly transforms to Riot shout WHERE IS HE.",
       "id": "scare_09",
       "resolved_time_ms": 4568000,
       "type": "major"

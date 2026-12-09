@@ -1,4 +1,5 @@
 {
+  "audio_offset_ms": -11300,
   "release_year": 2017,
   "runtime_minutes": 95,
   "scares": [
@@ -9,7 +10,7 @@
       "type": "minor"
     },
     {
-      "description": "Luke stands outside the cabin for a few seconds after he hears noises from the woods. Hutch then appears behind him and calls out \u201cLuke\u201d which may startle some viewers.",
+      "description": "Luke stands outside the cabin for a few seconds after he hears noises from the woods. Hutch then appears behind him and calls out “Luke” which may startle some viewers.",
       "id": "scare_02",
       "resolved_time_ms": 1341000,
       "type": "minor"
@@ -21,7 +22,7 @@
       "type": "minor"
     },
     {
-      "description": "During Luke\u2019s dream there is a sharp high pitched noise.",
+      "description": "During Luke’s dream there is a sharp high pitched noise.",
       "id": "scare_04",
       "resolved_time_ms": 1791000,
       "type": "minor"

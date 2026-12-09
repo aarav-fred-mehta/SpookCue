@@ -1,4 +1,5 @@
 {
+  "audio_offset_ms": -3800,
   "release_year": 2019,
   "runtime_minutes": 112,
   "scares": [
@@ -15,7 +16,7 @@
       "type": "minor"
     },
     {
-      "description": "A monkey\u2019s hand comes out of the painting and grabs Bryson around the head.",
+      "description": "A monkey’s hand comes out of the painting and grabs Bryson around the head.",
       "id": "scare_03",
       "resolved_time_ms": 2678000,
       "type": "minor"
@@ -39,7 +40,7 @@
       "type": "major"
     },
     {
-      "description": "Gretchen\u2019s arm is suddenly pulled into the sphere.",
+      "description": "Gretchen’s arm is suddenly pulled into the sphere.",
       "id": "scare_07",
       "resolved_time_ms": 4508000,
       "type": "minor"

@@ -1,15 +1,16 @@
 {
+  "audio_offset_ms": 800,
   "release_year": 2007,
   "runtime_minutes": 91,
   "scares": [
     {
-      "description": "The girl attempts to make a phone call but is interupted by the guy who says \u201cWhat are you doing?\u201d from right behind her.",
+      "description": "The girl attempts to make a phone call but is interupted by the guy who says “What are you doing?” from right behind her.",
       "id": "scare_01",
       "resolved_time_ms": 1347000,
       "type": "minor"
     },
     {
-      "description": "The guy once again startles the girl, this time by saying \u201chey\u201d from behind her.",
+      "description": "The guy once again startles the girl, this time by saying “hey” from behind her.",
       "id": "scare_02",
       "resolved_time_ms": 1820000,
       "type": "minor"

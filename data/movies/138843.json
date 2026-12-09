@@ -1,4 +1,7 @@
 {
+  "audio_offset_ms": 500,
+  "audio_sync_sig": "93d8a5be7655",
+  "audio_time_scale": 0.999,
   "release_year": 2013,
   "runtime_minutes": 112,
   "scares": [
@@ -15,7 +18,7 @@
       "type": "minor"
     },
     {
-      "description": "The door to the girl\u2019s bedroom slams shut.",
+      "description": "The door to the girl’s bedroom slams shut.",
       "id": "scare_03",
       "resolved_time_ms": 1972000,
       "type": "minor"
@@ -39,7 +42,7 @@
       "type": "major"
     },
     {
-      "description": "A monster appears on the top of the girl\u2019s closet.",
+      "description": "A monster appears on the top of the girl’s closet.",
       "id": "scare_07",
       "resolved_time_ms": 2560000,
       "type": "major"
@@ -51,7 +54,7 @@
       "type": "minor"
     },
     {
-      "description": "As Roger leaves a room, a lady shouts \u201clook what you made me do!\u201d.",
+      "description": "As Roger leaves a room, a lady shouts “look what you made me do!”.",
       "id": "scare_09",
       "resolved_time_ms": 4360000,
       "type": "major"
@@ -69,7 +72,7 @@
       "type": "minor"
     },
     {
-      "description": "Nancy\u2019s hair gets pulled upwards.",
+      "description": "Nancy’s hair gets pulled upwards.",
       "id": "scare_12",
       "resolved_time_ms": 4830000,
       "type": "minor"

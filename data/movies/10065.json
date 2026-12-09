@@ -1,4 +1,5 @@
 {
+  "audio_offset_ms": -3400,
   "release_year": 2005,
   "runtime_minutes": 90,
   "scares": [
@@ -15,7 +16,7 @@
       "type": "major"
     },
     {
-      "description": "George walks into a room where a girl is held to the roof with someone else\u2019s hands.",
+      "description": "George walks into a room where a girl is held to the roof with someone else’s hands.",
       "id": "scare_03",
       "resolved_time_ms": 1588000,
       "type": "minor"

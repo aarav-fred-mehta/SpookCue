@@ -3,7 +3,7 @@
   "runtime_minutes": 113,
   "scares": [
     {
-      "description": "There is a loud bang after someone says \u201cJonas, there\u2019s something outside the ship\u201d.",
+      "description": "There is a loud bang after someone says “Jonas, there’s something outside the ship”.",
       "id": "scare_01",
       "resolved_time_ms": 141000,
       "type": "minor"
@@ -115,5 +115,6 @@
   "source_lastmod": "2025-08-30T11:58:40.601Z",
   "sync_type": "audio_hash",
   "title": "The Meg",
-  "tmdb_id": 345940
+  "tmdb_id": 345940,
+  "tmdb_updated_at": "2026-12-10T12:29:21Z"
 }

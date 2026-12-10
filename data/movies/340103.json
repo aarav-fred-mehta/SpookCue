@@ -3,7 +3,7 @@
   "runtime_minutes": 91,
   "scares": [
     {
-      "description": "Kathy\u2019s car hits something on the road.",
+      "description": "Kathy’s car hits something on the road.",
       "id": "scare_01",
       "resolved_time_ms": 866000,
       "type": "minor"
@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "During a tense scene Lizzy\u2019s toy starts playing a song.",
+      "description": "During a tense scene Lizzy’s toy starts playing a song.",
       "id": "scare_03",
       "resolved_time_ms": 3231000,
       "type": "minor"
@@ -73,5 +73,6 @@
   "source_lastmod": "2025-08-30T11:58:44.372Z",
   "sync_type": "audio_hash",
   "title": "The Monster",
-  "tmdb_id": 340103
+  "tmdb_id": 340103,
+  "tmdb_updated_at": "2026-12-10T12:29:21Z"
 }

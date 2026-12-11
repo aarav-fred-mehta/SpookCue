@@ -9,7 +9,7 @@
       "type": "minor"
     },
     {
-      "description": "Henry puts his hand over Zoey\u2019s mouth.",
+      "description": "Henry puts his hand over Zoey’s mouth.",
       "id": "scare_02",
       "resolved_time_ms": 1133000,
       "type": "minor"
@@ -33,13 +33,13 @@
       "type": "minor"
     },
     {
-      "description": "Zoey\u2019s face pops up in front of the camera on Max\u2019s remote controlled car.",
+      "description": "Zoey’s face pops up in front of the camera on Max’s remote controlled car.",
       "id": "scare_06",
       "resolved_time_ms": 2839000,
       "type": "minor"
     },
     {
-      "description": "James sees the stranger holding a gun to Zoey\u2019s head.",
+      "description": "James sees the stranger holding a gun to Zoey’s head.",
       "id": "scare_07",
       "resolved_time_ms": 2895000,
       "type": "minor"
@@ -79,5 +79,6 @@
   "source_lastmod": "2026-04-28T03:10:29.824Z",
   "sync_type": "audio_hash",
   "title": "The Purge",
-  "tmdb_id": 158015
+  "tmdb_id": 158015,
+  "tmdb_updated_at": "2026-12-11T13:10:48Z"
 }

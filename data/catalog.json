@@ -410,9 +410,7 @@
     "runtime_minutes": 100,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "A Quiet Place: Day One",
     "tmdb_id": 762441
   },
@@ -1250,7 +1248,9 @@
     "runtime_minutes": 108,
     "scare_count": 10,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Black Swan",
     "tmdb_id": 44214
   },
@@ -1552,7 +1552,8 @@
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Bring Her Back",
     "tmdb_id": 1151031
@@ -3450,9 +3451,7 @@
     "runtime_minutes": 90,
     "scare_count": 3,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Final Destination 2",
     "tmdb_id": 9358
   },
@@ -5433,9 +5432,7 @@
     "runtime_minutes": 97,
     "scare_count": 15,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Insidious: Chapter 3",
     "tmdb_id": 280092
   },
@@ -7749,9 +7746,7 @@
     "runtime_minutes": 124,
     "scare_count": 7,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Prometheus",
     "tmdb_id": 70981
   },
@@ -9452,7 +9447,9 @@
     "runtime_minutes": 125,
     "scare_count": 17,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Terrifier 3",
     "tmdb_id": 1034541
   },
@@ -11756,7 +11753,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/jFC4LS5qTAT3PinzdEzINfu1CV9.jpg",
+    "poster_path": "/aW3qqqlxcmvANJGQ9AvqAyXS2Gh.jpg",
     "release_year": 2023,
     "runtime_minutes": 103,
     "scare_count": 2,
@@ -11965,7 +11962,7 @@
   {
     "audio_offset_ms": -11300,
     "has_acoustic_sync": true,
-    "poster_path": "/9022CYEGqYETCeXN1oE3uwYJWub.jpg",
+    "poster_path": "/kJoFXZPTDwCy5ekrNV1JygBXvnD.jpg",
     "release_year": 2017,
     "runtime_minutes": 95,
     "scare_count": 15,
@@ -12000,7 +11997,7 @@
     "has_acoustic_sync": false,
     "poster_path": "/bnBV7hZmLuA0Si5Aop481sPF2RY.jpg",
     "release_year": 2016,
-    "runtime_minutes": 86,
+    "runtime_minutes": 87,
     "scare_count": 9,
     "sync_type": "audio_hash",
     "tags": [],
@@ -12570,9 +12567,7 @@
     "runtime_minutes": 92,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Witch",
     "tmdb_id": 310131
   },
@@ -13089,7 +13084,9 @@
     "runtime_minutes": 116,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Us",
     "tmdb_id": 458723
   },

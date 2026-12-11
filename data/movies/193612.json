@@ -57,7 +57,7 @@
       "type": "minor"
     },
     {
-      "description": "Harry slowly enters Jane\u2019s room and sees her standing in the corner covered in blood.",
+      "description": "Harry slowly enters Jane’s room and sees her standing in the corner covered in blood.",
       "id": "scare_10",
       "resolved_time_ms": 2425000,
       "type": "minor"
@@ -111,7 +111,7 @@
       "type": "minor"
     },
     {
-      "description": "Jane\u2019s arm suddenly ignites as she goes to pick up Evie. [Video]",
+      "description": "Jane’s arm suddenly ignites as she goes to pick up Evie. [Video]",
       "id": "scare_19",
       "resolved_time_ms": 3919000,
       "type": "major"
@@ -145,5 +145,6 @@
   "source_lastmod": "2025-08-30T11:58:52.705Z",
   "sync_type": "audio_hash",
   "title": "The Quiet Ones",
-  "tmdb_id": 193612
+  "tmdb_id": 193612,
+  "tmdb_updated_at": "2026-12-11T13:10:49Z"
 }

@@ -21,7 +21,7 @@
       "type": "minor"
     },
     {
-      "description": "Something moves across the road in front of John\u2019s car.",
+      "description": "Something moves across the road in front of John’s car.",
       "id": "scare_04",
       "resolved_time_ms": 2990000,
       "type": "minor"
@@ -73,5 +73,6 @@
   "source_lastmod": "2025-09-06T20:21:43.640Z",
   "sync_type": "audio_hash",
   "title": "The New Daughter",
-  "tmdb_id": 37534
+  "tmdb_id": 37534,
+  "tmdb_updated_at": "2026-12-11T13:10:47Z"
 }

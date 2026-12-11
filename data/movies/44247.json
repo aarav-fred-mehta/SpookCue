@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "While running, a Chatman grabs Pam\u2019s arm.",
+      "description": "While running, a Chatman grabs Pam’s arm.",
       "id": "scare_07",
       "resolved_time_ms": 1904000,
       "type": "major"
@@ -87,7 +87,7 @@
       "type": "major"
     },
     {
-      "description": "Mark opens a coffin, revealing Lisa\u2019s Body.",
+      "description": "Mark opens a coffin, revealing Lisa’s Body.",
       "id": "scare_15",
       "resolved_time_ms": 3770000,
       "type": "minor"
@@ -135,7 +135,7 @@
       "type": "minor"
     },
     {
-      "description": "In the shower, Carl\u2019s arm lashes out at Pam, grabbing her.",
+      "description": "In the shower, Carl’s arm lashes out at Pam, grabbing her.",
       "id": "scare_23",
       "resolved_time_ms": 5067000,
       "type": "major"
@@ -145,5 +145,6 @@
   "source_lastmod": "2025-09-06T20:21:43.999Z",
   "sync_type": "audio_hash",
   "title": "The Prowler",
-  "tmdb_id": 44247
+  "tmdb_id": 44247,
+  "tmdb_updated_at": "2026-12-11T13:10:48Z"
 }

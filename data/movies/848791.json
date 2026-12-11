@@ -3,7 +3,7 @@
   "runtime_minutes": 117,
   "scares": [
     {
-      "description": "Mark\u2019s son breaks a glass.",
+      "description": "Mark’s son breaks a glass.",
       "id": "scare_01",
       "resolved_time_ms": 1151000,
       "type": "minor"
@@ -43,5 +43,6 @@
   "source_lastmod": "2025-08-30T11:59:01.180Z",
   "sync_type": "audio_hash",
   "title": "The Stranger",
-  "tmdb_id": 848791
+  "tmdb_id": 848791,
+  "tmdb_updated_at": "2026-12-11T13:10:50Z"
 }

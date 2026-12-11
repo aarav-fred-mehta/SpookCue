@@ -15,7 +15,7 @@
       "type": "minor"
     },
     {
-      "description": "A large brick falls on Zahir after he says \u201cWhat the hell is wrong with you, man?\u201d",
+      "description": "A large brick falls on Zahir after he says “What the hell is wrong with you, man?”",
       "id": "scare_03",
       "resolved_time_ms": 1802000,
       "type": "minor"
@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "Holden is impaled by the Anubis after he says \u201cWe have to keep going.\u201d",
+      "description": "Holden is impaled by the Anubis after he says “We have to keep going.”",
       "id": "scare_07",
       "resolved_time_ms": 3913000,
       "type": "major"
@@ -57,13 +57,13 @@
       "type": "minor"
     },
     {
-      "description": "Fitzie places his hand over Nora\u2019s mouth.",
+      "description": "Fitzie places his hand over Nora’s mouth.",
       "id": "scare_10",
       "resolved_time_ms": 4245000,
       "type": "minor"
     },
     {
-      "description": "As the camera\u2019s light comes back on the Anubis jumps towards it.",
+      "description": "As the camera’s light comes back on the Anubis jumps towards it.",
       "id": "scare_11",
       "resolved_time_ms": 4667000,
       "type": "minor"
@@ -91,5 +91,6 @@
   "source_lastmod": "2025-09-06T20:21:43.650Z",
   "sync_type": "audio_hash",
   "title": "The Pyramid",
-  "tmdb_id": 282813
+  "tmdb_id": 282813,
+  "tmdb_updated_at": "2026-12-11T13:10:49Z"
 }

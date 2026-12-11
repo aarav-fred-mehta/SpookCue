@@ -3,7 +3,7 @@
   "runtime_minutes": 110,
   "scares": [
     {
-      "description": "Sun-ju opens the closet door and there is a quick flash of an image of Sang-Mi\u2019s corpse.",
+      "description": "Sun-ju opens the closet door and there is a quick flash of an image of Sang-Mi’s corpse.",
       "id": "scare_01",
       "resolved_time_ms": 496000,
       "type": "minor"
@@ -25,5 +25,6 @@
   "source_lastmod": "2025-08-30T11:58:57.593Z",
   "sync_type": "audio_hash",
   "title": "The Ring Virus",
-  "tmdb_id": 37576
+  "tmdb_id": 37576,
+  "tmdb_updated_at": "2026-12-11T13:10:49Z"
 }

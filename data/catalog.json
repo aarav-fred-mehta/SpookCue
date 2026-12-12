@@ -3440,7 +3440,9 @@
     "runtime_minutes": 98,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Final Destination",
     "tmdb_id": 9532
   },
@@ -5184,8 +5186,7 @@
     "scare_count": 7,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Ice Cream Man",
     "tmdb_id": 1477712
@@ -7746,7 +7747,9 @@
     "runtime_minutes": 124,
     "scare_count": 7,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Prometheus",
     "tmdb_id": 70981
   },
@@ -8726,7 +8729,9 @@
     "runtime_minutes": 110,
     "scare_count": 17,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Sinister",
     "tmdb_id": 82507
   },
@@ -11758,9 +11763,7 @@
     "runtime_minutes": 103,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Pope's Exorcist",
     "tmdb_id": 758323
   },
@@ -11841,9 +11844,7 @@
     "runtime_minutes": 103,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Purge: Anarchy",
     "tmdb_id": 238636
   },
@@ -11922,7 +11923,9 @@
     "runtime_minutes": 115,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Ring",
     "tmdb_id": 565
   },
@@ -12233,7 +12236,9 @@
     "runtime_minutes": 83,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Texas Chain Saw Massacre",
     "tmdb_id": 30497
   },
@@ -12386,7 +12391,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/cg1SBFMIkxi3ZM76ZGAHwxs6XyN.jpg",
+    "poster_path": "/n2LbppkswgMEaSRbbWaOTScNU1R.jpg",
     "release_year": 2009,
     "runtime_minutes": 87,
     "scare_count": 11,
@@ -12567,7 +12572,9 @@
     "runtime_minutes": 92,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Witch",
     "tmdb_id": 310131
   },
@@ -12663,7 +12670,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/mExWtHfC0x6mc7LB3gD2CXlYwEE.jpg",
+    "poster_path": "/hnh5wBmg3hR7HnxzBGPFVh9WeNb.jpg",
     "release_year": 2013,
     "runtime_minutes": 96,
     "scare_count": 16,
@@ -12674,7 +12681,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/lzD8bdIptcgsAUaTgAdvD1e9NDu.jpg",
+    "poster_path": "/w1ynKTlqOfbIMwcDsTSvCku9bQg.jpg",
     "release_year": 1996,
     "runtime_minutes": 125,
     "scare_count": 3,
@@ -12726,7 +12733,7 @@
     "scare_count": 7,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "Things Heard and Seen",
+    "title": "Things Heard & Seen",
     "tmdb_id": 631060
   },
   {
@@ -12768,7 +12775,7 @@
     "has_acoustic_sync": false,
     "poster_path": "/zdxQRP7mzczMJBwKnv8MCPRq7rQ.jpg",
     "release_year": 2007,
-    "runtime_minutes": 93,
+    "runtime_minutes": 92,
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [],
@@ -12814,7 +12821,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/52YBwGJ3cJs54fpBzwnT1lnqgTo.jpg",
+    "poster_path": "/19nfqXcCtzpclS0X0XHyzZ8Q1WQ.jpg",
     "release_year": 2023,
     "runtime_minutes": 104,
     "scare_count": 11,
@@ -13038,8 +13045,7 @@
     "scare_count": 18,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Until Dawn",
     "tmdb_id": 1232546

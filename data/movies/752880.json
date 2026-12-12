@@ -3,7 +3,7 @@
   "runtime_minutes": 119,
   "scares": [
     {
-      "description": "Very minor but there\u2019s a really quiet poem and then the title card happens with noise of a rain storm",
+      "description": "Very minor but there’s a really quiet poem and then the title card happens with noise of a rain storm",
       "id": "scare_01",
       "resolved_time_ms": 72000,
       "type": "minor"
@@ -19,5 +19,6 @@
   "source_lastmod": "2026-08-25T04:09:51.814Z",
   "sync_type": "audio_hash",
   "title": "Tinsman Road",
-  "tmdb_id": 752880
+  "tmdb_id": 752880,
+  "tmdb_updated_at": "2026-12-12T13:17:54Z"
 }

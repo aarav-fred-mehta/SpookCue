@@ -3,7 +3,7 @@
   "runtime_minutes": 95,
   "scares": [
     {
-      "description": "Dylan\u2019s mom grabs him as he\u2019s staring at the tree.",
+      "description": "Dylan’s mom grabs him as he’s staring at the tree.",
       "id": "scare_01",
       "resolved_time_ms": 895000,
       "type": "minor"
@@ -55,5 +55,6 @@
   "source_lastmod": "2025-08-30T11:59:13.704Z",
   "sync_type": "audio_hash",
   "title": "The Wretched",
-  "tmdb_id": 605804
+  "tmdb_id": 605804,
+  "tmdb_updated_at": "2026-12-12T13:17:53Z"
 }

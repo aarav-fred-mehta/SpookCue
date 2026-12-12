@@ -9,13 +9,13 @@
       "type": "minor"
     },
     {
-      "description": "The detective reaches in towards a plant, and Katie\u2019s pet bird suddenly flies out from it.",
+      "description": "The detective reaches in towards a plant, and Katie’s pet bird suddenly flies out from it.",
       "id": "scare_02",
       "resolved_time_ms": 2500000,
       "type": "minor"
     },
     {
-      "description": "Katie\u2019s bird suddenly flies in through the car window and attacks the detective.",
+      "description": "Katie’s bird suddenly flies in through the car window and attacks the detective.",
       "id": "scare_03",
       "resolved_time_ms": 2633000,
       "type": "minor"
@@ -49,5 +49,6 @@
   "source_lastmod": "2025-08-30T11:59:09.771Z",
   "sync_type": "audio_hash",
   "title": "The Visitor",
-  "tmdb_id": 54013
+  "tmdb_id": 54013,
+  "tmdb_updated_at": "2026-12-12T13:17:52Z"
 }

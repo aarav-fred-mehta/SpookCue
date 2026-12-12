@@ -3,7 +3,7 @@
   "runtime_minutes": 85,
   "scares": [
     {
-      "description": "A masked man breaks the window of Corey\u2019s car as he is about to drive off.",
+      "description": "A masked man breaks the window of Corey’s car as he is about to drive off.",
       "id": "scare_01",
       "resolved_time_ms": 433000,
       "type": "minor"
@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "A close up shot of a man\u2019s face as he is shot in the eye may startle some viewers.",
+      "description": "A close up shot of a man’s face as he is shot in the eye may startle some viewers.",
       "id": "scare_05",
       "resolved_time_ms": 3256000,
       "type": "minor"
@@ -45,7 +45,7 @@
       "type": "minor"
     },
     {
-      "description": "The killer\u2019s masked face suddenly appears on the screen, accompanied by a sound effect. [Video]",
+      "description": "The killer’s masked face suddenly appears on the screen, accompanied by a sound effect. [Video]",
       "id": "scare_08",
       "resolved_time_ms": 4072000,
       "type": "major"
@@ -55,5 +55,6 @@
   "source_lastmod": "2025-08-30T11:59:05.687Z",
   "sync_type": "audio_hash",
   "title": "The Town That Dreaded Sundown",
-  "tmdb_id": 287084
+  "tmdb_id": 287084,
+  "tmdb_updated_at": "2026-12-12T13:17:51Z"
 }

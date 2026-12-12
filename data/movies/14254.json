@@ -3,7 +3,7 @@
   "runtime_minutes": 87,
   "scares": [
     {
-      "description": "Anna goes to open a bag when a corpse pops out and slumps to the ground, a few seconds later the corpse\u2019s head turns to face Anna and it says \u201cDon\u2019t go home\u201d.",
+      "description": "Anna goes to open a bag when a corpse pops out and slumps to the ground, a few seconds later the corpse’s head turns to face Anna and it says “Don’t go home”.",
       "id": "scare_01",
       "resolved_time_ms": 168000,
       "type": "minor"
@@ -15,13 +15,13 @@
       "type": "minor"
     },
     {
-      "description": "There is a metallic clanking noise as the door to Anna\u2019s room is opened.",
+      "description": "There is a metallic clanking noise as the door to Anna’s room is opened.",
       "id": "scare_03",
       "resolved_time_ms": 1087000,
       "type": "minor"
     },
     {
-      "description": "A hand grabs Anna\u2019s bed. [Video]",
+      "description": "A hand grabs Anna’s bed. [Video]",
       "id": "scare_04",
       "resolved_time_ms": 1139000,
       "type": "major"
@@ -57,13 +57,13 @@
       "type": "minor"
     },
     {
-      "description": "Anna has a vision of her mother, but her face suddenly transforms into Rachel\u2019s.",
+      "description": "Anna has a vision of her mother, but her face suddenly transforms into Rachel’s.",
       "id": "scare_10",
       "resolved_time_ms": 3979000,
       "type": "minor"
     },
     {
-      "description": "Anna opens the rubbish bag and sees Rachel\u2019s dead body.",
+      "description": "Anna opens the rubbish bag and sees Rachel’s dead body.",
       "id": "scare_11",
       "resolved_time_ms": 4258000,
       "type": "minor"
@@ -73,5 +73,6 @@
   "source_lastmod": "2025-08-30T11:59:09.696Z",
   "sync_type": "audio_hash",
   "title": "The Uninvited",
-  "tmdb_id": 14254
+  "tmdb_id": 14254,
+  "tmdb_updated_at": "2026-12-12T13:17:52Z"
 }

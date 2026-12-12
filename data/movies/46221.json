@@ -3,7 +3,7 @@
   "runtime_minutes": 90,
   "scares": [
     {
-      "description": "Tangles\u2019 audio cable is ripped away.",
+      "description": "Tangles’ audio cable is ripped away.",
       "id": "scare_01",
       "resolved_time_ms": 2550000,
       "type": "minor"
@@ -43,5 +43,6 @@
   "source_lastmod": "2025-08-30T11:59:05.546Z",
   "sync_type": "audio_hash",
   "title": "The Tunnel",
-  "tmdb_id": 46221
+  "tmdb_id": 46221,
+  "tmdb_updated_at": "2026-12-12T13:17:51Z"
 }

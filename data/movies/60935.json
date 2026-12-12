@@ -3,7 +3,7 @@
   "runtime_minutes": 103,
   "scares": [
     {
-      "description": "Lars scares Derek by shouting \u201cboo\u201d from behind him.",
+      "description": "Lars scares Derek by shouting “boo” from behind him.",
       "id": "scare_01",
       "resolved_time_ms": 1484000,
       "type": "minor"
@@ -15,7 +15,7 @@
       "type": "major"
     },
     {
-      "description": "One of The Thing\u2019s tentacles shoots out and impales Henrik.",
+      "description": "One of The Thing’s tentacles shoots out and impales Henrik.",
       "id": "scare_03",
       "resolved_time_ms": 1735000,
       "type": "minor"
@@ -27,7 +27,7 @@
       "type": "minor"
     },
     {
-      "description": "The Thing takes over Juliette\u2019s body lunging at Kate with a jarring sound.",
+      "description": "The Thing takes over Juliette’s body lunging at Kate with a jarring sound.",
       "id": "scare_05",
       "resolved_time_ms": 2962000,
       "type": "minor"
@@ -39,7 +39,7 @@
       "type": "minor"
     },
     {
-      "description": "A miniature \u201cThing\u201d jumps at Kate.",
+      "description": "A miniature “Thing” jumps at Kate.",
       "id": "scare_07",
       "resolved_time_ms": 4580000,
       "type": "minor"
@@ -51,7 +51,7 @@
       "type": "minor"
     },
     {
-      "description": "One of The Thing\u2019s tentacles suddenly lashes out at Kate as she inches towards the grenade.",
+      "description": "One of The Thing’s tentacles suddenly lashes out at Kate as she inches towards the grenade.",
       "id": "scare_09",
       "resolved_time_ms": 5398000,
       "type": "minor"
@@ -61,5 +61,6 @@
   "source_lastmod": "2025-12-11T14:21:01.630Z",
   "sync_type": "audio_hash",
   "title": "The Thing",
-  "tmdb_id": 60935
+  "tmdb_id": 60935,
+  "tmdb_updated_at": "2026-12-12T13:17:51Z"
 }

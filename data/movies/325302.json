@@ -3,7 +3,7 @@
   "runtime_minutes": 80,
   "scares": [
     {
-      "description": "There is a screeching noise as a man in a mask grabs Christian\u2019s face.",
+      "description": "There is a screeching noise as a man in a mask grabs Christian’s face.",
       "id": "scare_01",
       "resolved_time_ms": 2003000,
       "type": "minor"
@@ -19,5 +19,6 @@
   "source_lastmod": "2025-08-30T11:59:17.833Z",
   "sync_type": "audio_hash",
   "title": "They Look Like People",
-  "tmdb_id": 325302
+  "tmdb_id": 325302,
+  "tmdb_updated_at": "2026-12-12T13:17:53Z"
 }

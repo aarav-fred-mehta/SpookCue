@@ -1,21 +1,21 @@
 {
   "release_year": 2007,
-  "runtime_minutes": 93,
+  "runtime_minutes": 92,
   "scares": [
     {
-      "description": "As Hector looks down the naked woman\u2019s body, an unseen assailant suddenly stabs H\u00e9ctor in the arm.",
+      "description": "As Hector looks down the naked woman’s body, an unseen assailant suddenly stabs Héctor in the arm.",
       "id": "scare_01",
       "resolved_time_ms": 696000,
       "type": "minor"
     },
     {
-      "description": "The man with the bandaged head suddenly looks through the window at H\u00e9ctor.",
+      "description": "The man with the bandaged head suddenly looks through the window at Héctor.",
       "id": "scare_02",
       "resolved_time_ms": 1380000,
       "type": "minor"
     },
     {
-      "description": "A table is thrown at H\u00e9ctor as he climbs the stairs.",
+      "description": "A table is thrown at Héctor as he climbs the stairs.",
       "id": "scare_03",
       "resolved_time_ms": 3257000,
       "type": "minor"
@@ -25,5 +25,6 @@
   "source_lastmod": "2025-08-30T11:59:17.903Z",
   "sync_type": "audio_hash",
   "title": "Timecrimes",
-  "tmdb_id": 14139
+  "tmdb_id": 14139,
+  "tmdb_updated_at": "2026-12-12T13:17:54Z"
 }

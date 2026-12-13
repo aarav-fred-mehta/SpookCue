@@ -1,4 +1,22 @@
 {
+  "audio_offset_ms": 3600,
+  "audio_sync_segments": [
+    {
+      "end_hash_ms": 4000000,
+      "offset_ms": 3600,
+      "start_hash_ms": 0
+    },
+    {
+      "end_hash_ms": 4800000,
+      "offset_ms": 4750,
+      "start_hash_ms": 4000001
+    },
+    {
+      "offset_ms": -11200,
+      "start_hash_ms": 4800001
+    }
+  ],
+  "audio_sync_sig": "a2eff3e887c0",
   "release_year": 2021,
   "runtime_minutes": 100,
   "scares": [

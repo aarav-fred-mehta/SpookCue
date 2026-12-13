@@ -34,6 +34,7 @@ class ScareScheduler @Inject constructor(
 
     private val firedEvents = mutableSetOf<String>()
     private var activeScares: List<JumpScare> = emptyList()
+    private var lastPollMovieTimeMs: Long = -1L
 
     private val _alertEvents = MutableSharedFlow<AlertEvent>(extraBufferCapacity = 16)
     val alertEvents: SharedFlow<AlertEvent> = _alertEvents.asSharedFlow()
@@ -41,6 +42,7 @@ class ScareScheduler @Inject constructor(
     fun startScheduling(scares: List<JumpScare>) {
         activeScares = scares.sortedBy { it.resolvedTimeMs }
         firedEvents.clear()
+        lastPollMovieTimeMs = -1L
 
         schedulerJob?.cancel()
         schedulerJob = scope.launch {
@@ -53,6 +55,12 @@ class ScareScheduler @Inject constructor(
                 val leadTimeSec = preferencesManager.getLeadTime()
                 val leadTimeMs = leadTimeSec * 1000L
 
+                // Determine the scan range: from the last polled position to now.
+                // This prevents missing alerts when the clock jumps (e.g. initial snap)
+                // or advances faster than our poll interval.
+                val scanFrom = if (lastPollMovieTimeMs < 0L) movieTime else lastPollMovieTimeMs
+                lastPollMovieTimeMs = movieTime
+
                 for (scare in activeScares) {
                     val isMajor = scare.type.equals("major", ignoreCase = true)
                     if (majorOnly && !isMajor) {
@@ -61,8 +69,14 @@ class ScareScheduler @Inject constructor(
 
                     val remaining = scare.resolvedTimeMs - movieTime
 
+                    // For each alert tier, check using both the instantaneous window
+                    // AND a swept range to catch alerts skipped between polls.
+                    // Swept check: did the trigger point fall between scanFrom and movieTime?
+
                     // Dynamic Lead Time Warning (e.g. 5s, 10s, 15s, 20s)
-                    if (remaining in (leadTimeMs - 500)..(leadTimeMs + 500)) {
+                    val leadTriggerTime = scare.resolvedTimeMs - leadTimeMs
+                    if (remaining in (leadTimeMs - 500)..(leadTimeMs + 500)
+                        || (leadTriggerTime in scanFrom..movieTime)) {
                         val key = "${scare.id}_lead_${leadTimeSec}"
                         if (firedEvents.add(key)) {
                             if (isMajor) {
@@ -72,19 +86,34 @@ class ScareScheduler @Inject constructor(
                             }
                             _alertEvents.emit(AlertEvent.WarningLead(scare, leadTimeSec))
                         }
-                    } else if (remaining in 4500..5500 && isMajor && leadTimeSec > 5) {
+                    }
+
+                    // 5s Warning
+                    val warn5sTriggerTime = scare.resolvedTimeMs - 5000L
+                    if ((remaining in 4500..5500 && isMajor && leadTimeSec > 5)
+                        || (isMajor && leadTimeSec > 5 && warn5sTriggerTime in scanFrom..movieTime)) {
                         val key = "${scare.id}_5s"
                         if (firedEvents.add(key)) {
                             hapticManager.vibrateMajorScare5s()
                             _alertEvents.emit(AlertEvent.Warning5s(scare))
                         }
-                    } else if (remaining in 1500..2500 && isMajor && leadTimeSec > 2) {
+                    }
+
+                    // 2s Warning
+                    val warn2sTriggerTime = scare.resolvedTimeMs - 2000L
+                    if ((remaining in 1500..2500 && isMajor && leadTimeSec > 2)
+                        || (isMajor && leadTimeSec > 2 && warn2sTriggerTime in scanFrom..movieTime)) {
                         val key = "${scare.id}_2s"
                         if (firedEvents.add(key)) {
                             hapticManager.vibrateMajorScare2s()
                             _alertEvents.emit(AlertEvent.Warning2s(scare))
                         }
-                    } else if (remaining in -200..300) {
+                    }
+
+                    // Scare Now
+                    val scareNowTriggerTime = scare.resolvedTimeMs
+                    if (remaining in -200..300
+                        || (scareNowTriggerTime in scanFrom..movieTime)) {
                         val key = "${scare.id}_now"
                         if (firedEvents.add(key)) {
                             _alertEvents.emit(AlertEvent.ScareNow(scare))
@@ -100,6 +129,7 @@ class ScareScheduler @Inject constructor(
         schedulerJob = null
         firedEvents.clear()
         activeScares = emptyList()
+        lastPollMovieTimeMs = -1L
         hapticManager.cancel()
     }
 }

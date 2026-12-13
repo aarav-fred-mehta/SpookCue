@@ -1,9 +1,11 @@
 package dev.spookcue.sync
 
 import dev.spookcue.data.model.AudioHashEntry
+import dev.spookcue.data.model.AudioSyncSegment
 import dev.spookcue.util.AppLogger
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.math.abs
 import kotlin.math.roundToLong
 
 /**
@@ -17,10 +19,10 @@ class AudioHashMatcher @Inject constructor() {
     companion object {
         private const val TAG = "AudioHashMatcher"
         const val BUCKET_SIZE_MS = 300L // 300ms histogram resolution
-        const val MIN_CONSENSUS_VOTES = 6 // Minimum peak pair alignments required for full search
+        const val MIN_CONSENSUS_VOTES = 8 // Minimum peak pair alignments required for full search
         const val MIN_WEIGHTED_SCORE = 10.0f // Minimum uniqueness score required
-        const val CONFIDENCE_RATIO_THRESHOLD = 1.6f // Primary bucket score vs runner-up score
-        const val MAX_KEY_OCCURRENCES = 25 // Stop-word threshold to prune repetitive drone/noise frequencies
+        const val CONFIDENCE_RATIO_THRESHOLD = 2.0f // Primary bucket score vs runner-up score
+        const val MAX_KEY_OCCURRENCES = 15 // Stop-word threshold to prune repetitive drone/noise frequencies
     }
 
     data class HashMatchResult(
@@ -59,37 +61,94 @@ class AudioHashMatcher @Inject constructor() {
     var lastDiagnostics: HashMatchDiagnostics = HashMatchDiagnostics()
         private set
 
+    private fun resolveCanonicalTimeMs(
+        hashTimeMs: Long,
+        audioOffsetMs: Long,
+        safeGlobalScale: Double,
+        sortedSegments: List<AudioSyncSegment>
+    ): Long? {
+        val canonicalT = if (sortedSegments.isEmpty()) {
+            ((hashTimeMs - audioOffsetMs) / safeGlobalScale).roundToLong()
+        } else {
+            var active: AudioSyncSegment? = null
+            for (seg in sortedSegments) {
+                if (hashTimeMs >= seg.startHashMs) {
+                    active = seg
+                } else {
+                    break
+                }
+            }
+            if (active == null) return null
+            val endBound = active.endHashMs
+            if (endBound != null && hashTimeMs >= endBound) return null
+            val segScale = if (active.scale > 0.0 && active.scale.isFinite()) active.scale else 1.0
+            ((hashTimeMs - active.offsetMs) / segScale).roundToLong()
+        }
+        return if (canonicalT >= 0L) canonicalT else null
+    }
+
     /**
-     * Initializes the lookup table for the movie's acoustic hashes with stop-word pruning.
+     * Initializes the lookup table for the movie's acoustic hashes with stop-word pruning,
+     * translating source media timestamps to canonical DB time via [audioOffsetMs],
+     * playback [audioTimeScale], and piecewise [syncSegments].
      */
     @Synchronized
-    fun initIndex(entries: List<AudioHashEntry>) {
+    fun initIndex(
+        entries: List<AudioHashEntry>,
+        audioOffsetMs: Long = 0L,
+        audioTimeScale: Double = 1.0,
+        syncSegments: List<AudioSyncSegment> = emptyList()
+    ) {
         indexTable.clear()
         keyFrequencyTable.clear()
         totalIndexedEntries = entries.size
 
-        // Count raw occurrences across movie to detect repetitive drone/hum frequencies
-        for (entry in entries) {
-            keyFrequencyTable[entry.h] = (keyFrequencyTable[entry.h] ?: 0) + 1
+        val safeScale = if (audioTimeScale > 0.0 && audioTimeScale.isFinite()) audioTimeScale else 1.0
+        val sortedSegments = if (syncSegments.isNotEmpty()) {
+            syncSegments.sortedBy { it.startHashMs }
+        } else {
+            emptyList()
+        }
+
+        val resolvedTimes = LongArray(entries.size) { idx ->
+            resolveCanonicalTimeMs(entries[idx].t, audioOffsetMs, safeScale, sortedSegments) ?: -1L
+        }
+
+        // Count raw occurrences across valid movie body to detect repetitive drone/hum frequencies
+        for (i in entries.indices) {
+            if (resolvedTimes[i] < 0L) continue
+            val h = entries[i].h
+            keyFrequencyTable[h] = (keyFrequencyTable[h] ?: 0) + 1
         }
 
         var prunedKeys = 0
         var prunedHashes = 0
-        for (entry in entries) {
-            val freq = keyFrequencyTable[entry.h] ?: 1
+        var skippedOutOfRange = 0
+        for (i in entries.indices) {
+            val canonicalT = resolvedTimes[i]
+            if (canonicalT < 0L) {
+                skippedOutOfRange++
+                continue
+            }
+            val h = entries[i].h
+            val freq = keyFrequencyTable[h] ?: 1
             if (freq > MAX_KEY_OCCURRENCES) {
                 prunedHashes++
                 continue
             }
-            val list = indexTable.getOrPut(entry.h) { mutableListOf() }
-            list.add(entry.t)
+            val list = indexTable.getOrPut(h) { mutableListOf() }
+            list.add(canonicalT)
         }
 
         for ((_, freq) in keyFrequencyTable) {
             if (freq > MAX_KEY_OCCURRENCES) prunedKeys++
         }
 
-        AppLogger.i(TAG, "Initialized acoustic hash index: ${totalIndexedEntries - prunedHashes} hashes retained (${indexTable.size} unique keys). Pruned $prunedKeys stop-word keys ($prunedHashes repetitive hashes).")
+        val retained = totalIndexedEntries - prunedHashes - skippedOutOfRange
+        AppLogger.i(
+            TAG,
+            "Initialized acoustic hash index: $retained hashes retained (${indexTable.size} unique keys, offset=${audioOffsetMs}ms, scale=$safeScale, segments=${sortedSegments.size}, skipped=$skippedOutOfRange). Pruned $prunedKeys stop-word keys ($prunedHashes repetitive hashes)."
+        )
     }
 
     @Synchronized
@@ -222,7 +281,7 @@ class AudioHashMatcher @Inject constructor() {
         val actualOffset = best.value.averageOffset()
         val estimatedMovieTimeMs = (actualOffset + bufferDurationMs).coerceAtLeast(0L)
 
-        val isLocked = votes >= 3
+        val isLocked = votes >= 5
         lastDiagnostics = HashMatchDiagnostics(
             totalHashes = sampleHashes.size,
             bestVotes = votes,

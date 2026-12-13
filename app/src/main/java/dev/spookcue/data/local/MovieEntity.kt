@@ -15,6 +15,9 @@ data class MovieEntity(
     val posterPath: String? = null,
     val hasAcousticSync: Boolean = false,
     val syncType: String = "audio_hash",
+    val audioOffsetMs: Long = 0L,
+    val audioTimeScale: Double = 1.0,
+    val audioSyncSig: String = "",
     val lastSyncedAt: Long? = null,
     val tags: String = ""
 ) {
@@ -27,6 +30,9 @@ data class MovieEntity(
         posterPath = posterPath?.takeIf { it.isNotBlank() },
         hasAcousticSync = hasAcousticSync,
         syncType = syncType,
+        audioOffsetMs = audioOffsetMs,
+        audioTimeScale = audioTimeScale,
+        audioSyncSig = audioSyncSig,
         lastSyncedAt = lastSyncedAt,
         tags = if (tags.isBlank()) emptyList() else tags.split(",").map { it.trim() }.filter { it.isNotEmpty() }
     )
@@ -41,6 +47,9 @@ data class MovieEntity(
             posterPath = item.posterPath?.takeIf { it.isNotBlank() },
             hasAcousticSync = item.hasAcousticSync,
             syncType = item.syncType,
+            audioOffsetMs = item.audioOffsetMs,
+            audioTimeScale = item.audioTimeScale,
+            audioSyncSig = item.audioSyncSig,
             lastSyncedAt = item.lastSyncedAt,
             tags = item.tags.joinToString(",")
         )

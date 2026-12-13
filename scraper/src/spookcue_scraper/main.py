@@ -214,6 +214,85 @@ def _has_acoustic_sync(tmdb_id: int, sync_dir: Path, sync_manifest_ids: Optional
     return (sync_dir / f"{tmdb_id}.json").exists()
 
 
+def _preserve_audio_offset(
+    movie_doc: Optional[Dict[str, Any]],
+    catalog_entry: Optional[Dict[str, Any]],
+    source_doc: Optional[Dict[str, Any]] = None,
+    source_cat: Optional[Dict[str, Any]] = None,
+) -> int:
+    """Carry calibrated timing fields (offset, time_scale, sync_segments, sig) across updates."""
+    candidates = [c for c in (movie_doc, catalog_entry, source_doc, source_cat) if isinstance(c, dict)]
+
+    offset = 0
+    for c in candidates:
+        if c.get("audio_offset_ms"):
+            try:
+                offset = int(c["audio_offset_ms"])
+            except (TypeError, ValueError):
+                offset = 0
+            if offset != 0:
+                break
+
+    scale = 1.0
+    for c in candidates:
+        raw_s = c.get("audio_time_scale")
+        if raw_s is not None:
+            try:
+                val_s = float(raw_s)
+            except (TypeError, ValueError):
+                val_s = 1.0
+            if val_s > 0.0 and abs(val_s - 1.0) >= 1e-4:
+                scale = round(val_s, 5)
+                break
+
+    segments: list[Dict[str, Any]] = []
+    for c in (movie_doc, source_doc):
+        if isinstance(c, dict) and isinstance(c.get("audio_sync_segments"), list) and c["audio_sync_segments"]:
+            segments = list(c["audio_sync_segments"])
+            break
+
+    sig = ""
+    for c in candidates:
+        if c.get("audio_sync_sig"):
+            sig = str(c["audio_sync_sig"]).strip()
+            if sig:
+                break
+
+    if movie_doc is not None:
+        if offset:
+            movie_doc["audio_offset_ms"] = offset
+        else:
+            movie_doc.pop("audio_offset_ms", None)
+        if scale != 1.0:
+            movie_doc["audio_time_scale"] = scale
+        else:
+            movie_doc.pop("audio_time_scale", None)
+        if segments:
+            movie_doc["audio_sync_segments"] = segments
+        else:
+            movie_doc.pop("audio_sync_segments", None)
+        if sig:
+            movie_doc["audio_sync_sig"] = sig
+        else:
+            movie_doc.pop("audio_sync_sig", None)
+
+    if catalog_entry is not None:
+        if offset:
+            catalog_entry["audio_offset_ms"] = offset
+        else:
+            catalog_entry.pop("audio_offset_ms", None)
+        if scale != 1.0:
+            catalog_entry["audio_time_scale"] = scale
+        else:
+            catalog_entry.pop("audio_time_scale", None)
+        if sig:
+            catalog_entry["audio_sync_sig"] = sig
+        else:
+            catalog_entry.pop("audio_sync_sig", None)
+
+    return offset
+
+
 async def process_movie(
     item: Dict[str, Any],
     scraper: WhenJumpScareScraper,
@@ -361,6 +440,7 @@ async def run_pipeline(
                         "has_acoustic_sync": _has_acoustic_sync(tid, sync_dir, sync_manifest_ids),
                         "sync_type": "audio_hash",
                     }
+                    _preserve_audio_offset(doc, catalog_by_id[tid])
                 if tid and doc.get("title"):
                     known_tmdb_ids.setdefault(f"{doc['title'].lower()}::{doc.get('release_year')}", tid)
             except Exception:
@@ -616,13 +696,32 @@ async def run_pipeline(
                                 updated_count += 1
 
                     if doc_changed:
+                        _preserve_audio_offset(movie_doc, cat_entry)
                         movie_file.write_bytes(dump_json_bytes(movie_doc))
+                        catalog_by_id[existing_tmdb_id] = cat_entry
+                    elif (
+                        (movie_doc.get("audio_offset_ms") and not cat_entry.get("audio_offset_ms"))
+                        or (movie_doc.get("audio_time_scale") and not cat_entry.get("audio_time_scale"))
+                        or (movie_doc.get("audio_sync_sig") and not cat_entry.get("audio_sync_sig"))
+                    ):
+                        _preserve_audio_offset(movie_doc, cat_entry)
                         catalog_by_id[existing_tmdb_id] = cat_entry
 
                     continue
 
             if not run_scrape:
                 continue
+
+            existing_doc_for_offset: Optional[Dict[str, Any]] = None
+            if movie_file and movie_file.exists():
+                try:
+                    existing_doc_for_offset = load_json_bytes(movie_file.read_bytes())
+                except Exception:
+                    existing_doc_for_offset = None
+            existing_cat_for_offset = (
+                catalog_by_id.get(sitemap_tmdb_id or 0)
+                or catalog_by_id.get(legacy_tmdb_id or 0)
+            )
 
             logger.info("Processing movie '%s' (%s)...", title, year)
             result = await process_movie(
@@ -643,6 +742,17 @@ async def run_pipeline(
             tmdb_id = movie_doc["tmdb_id"]
 
             out_file = movies_dir / f"{tmdb_id}.json"
+            if existing_doc_for_offset is None and out_file.exists():
+                try:
+                    existing_doc_for_offset = load_json_bytes(out_file.read_bytes())
+                except Exception:
+                    existing_doc_for_offset = None
+            _preserve_audio_offset(
+                movie_doc,
+                catalog_entry,
+                source_doc=existing_doc_for_offset,
+                source_cat=existing_cat_for_offset or catalog_by_id.get(tmdb_id),
+            )
             is_new = not out_file.exists()
             movie_doc.pop("phonetic_index", None)
             movie_doc["sync_type"] = "audio_hash"

@@ -61,11 +61,13 @@ class AcousticFingerprinterTest {
             AudioHashEntry(h = 504, t = 10_900L),
             AudioHashEntry(h = 505, t = 11_200L),
             AudioHashEntry(h = 506, t = 11_500L),
-            AudioHashEntry(h = 507, t = 11_800L)
+            AudioHashEntry(h = 507, t = 11_800L),
+            AudioHashEntry(h = 508, t = 12_100L),
+            AudioHashEntry(h = 509, t = 12_400L)
         )
         matcher.initIndex(referenceHashes)
 
-        // Capture buffer with 7 matching sample hashes at offset 10_000ms
+        // Capture buffer with 9 matching sample hashes at offset 10_000ms
         val sampleHashes = listOf(
             AudioHashEntry(h = 501, t = 0L),
             AudioHashEntry(h = 502, t = 300L),
@@ -73,13 +75,15 @@ class AcousticFingerprinterTest {
             AudioHashEntry(h = 504, t = 900L),
             AudioHashEntry(h = 505, t = 1200L),
             AudioHashEntry(h = 506, t = 1500L),
-            AudioHashEntry(h = 507, t = 1800L)
+            AudioHashEntry(h = 507, t = 1800L),
+            AudioHashEntry(h = 508, t = 2100L),
+            AudioHashEntry(h = 509, t = 2400L)
         )
 
-        val result = matcher.match(sampleHashes, bufferDurationMs = 1800L)
+        val result = matcher.match(sampleHashes, bufferDurationMs = 2400L)
         assertNotNull("Expected positive hash match", result)
-        assertEquals(11_800L, result!!.movieTimeMs)
-        assertEquals(7, result.votes)
+        assertEquals(12_400L, result!!.movieTimeMs)
+        assertEquals(9, result.votes)
     }
 
     @Test

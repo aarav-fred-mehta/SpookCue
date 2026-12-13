@@ -49,6 +49,7 @@ class ModelSerializationTest {
               "release_year": 2013,
               "runtime_minutes": 112,
               "sync_type": "audio_hash",
+              "audio_offset_ms": 15000,
               "scares": [
                 {
                   "id": "scare_01",
@@ -65,6 +66,7 @@ class ModelSerializationTest {
         assertEquals(1, movie.scares.size)
         assertEquals("major", movie.scares[0].type)
         assertEquals("audio_hash", movie.syncType)
+        assertEquals(15000L, movie.audioOffsetMs)
     }
 
     @Test
@@ -111,5 +113,35 @@ class ModelSerializationTest {
         assertNull(items[0].releaseYear)
         assertEquals(3, items[0].scareCount)
         assertEquals(false, items[0].hasAcousticSync)
+    }
+
+    @Test
+    fun testMovieDetailsAffineAndSegmentsSerialization() {
+        val raw = """
+            {
+              "tmdb_id": 10072,
+              "title": "An American Haunting",
+              "release_year": 2005,
+              "runtime_minutes": 96,
+              "sync_type": "audio_hash",
+              "audio_offset_ms": -4750,
+              "audio_time_scale": 0.95904,
+              "audio_sync_sig": "a1b2c3d4e5f6",
+              "audio_sync_segments": [
+                { "start_hash_ms": 0, "offset_ms": -4750 },
+                { "start_hash_ms": 2500000, "end_hash_ms": 3800000, "offset_ms": -8500, "scale": 1.0 }
+              ],
+              "scares": []
+            }
+        """.trimIndent()
+
+        val details = json.decodeFromString<MovieDetails>(raw)
+        assertEquals(-4750L, details.audioOffsetMs)
+        assertEquals(0.95904, details.audioTimeScale, 1e-5)
+        assertEquals("a1b2c3d4e5f6", details.audioSyncSig)
+        assertEquals(2, details.audioSyncSegments.size)
+        assertEquals(2_500_000L, details.audioSyncSegments[1].startHashMs)
+        assertEquals(3_800_000L, details.audioSyncSegments[1].endHashMs)
+        assertEquals(-8500L, details.audioSyncSegments[1].offsetMs)
     }
 }

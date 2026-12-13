@@ -19,6 +19,7 @@ import kotlinx.serialization.json.Json
 import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.math.abs
 
 interface MovieRepository {
     fun getCatalogStream(): Flow<List<MovieCatalogItem>>
@@ -107,11 +108,29 @@ class MovieRepositoryImpl @Inject constructor(
         }
 
         // 4. Offline fallback to stale disk cache or bundled asset
-        if (diskDetails != null) {
-            return@withContext Result.success(diskDetails)
-        }
-        if (bundled != null) {
-            return@withContext Result.success(bundled)
+        val offlineFallback = diskDetails ?: bundled
+        if (offlineFallback != null) {
+            val scaleChanged = abs(offlineFallback.audioTimeScale - dbEntity?.audioTimeScale.let { it ?: offlineFallback.audioTimeScale }) >= 1e-4
+            val offsetChanged = dbEntity != null && offlineFallback.audioOffsetMs != dbEntity.audioOffsetMs
+            val resolved = if (dbEntity != null && (offsetChanged || scaleChanged)) {
+                offlineFallback.copy(
+                    audioOffsetMs = dbEntity.audioOffsetMs,
+                    audioTimeScale = dbEntity.audioTimeScale,
+                    audioSyncSegments = if (offlineFallback.audioSyncSig == dbEntity.audioSyncSig) {
+                        offlineFallback.audioSyncSegments
+                    } else {
+                        emptyList()
+                    },
+                    audioSyncSig = if (offlineFallback.audioSyncSig == dbEntity.audioSyncSig) {
+                        offlineFallback.audioSyncSig
+                    } else {
+                        ""
+                    }
+                )
+            } else {
+                offlineFallback
+            }
+            return@withContext Result.success(resolved)
         }
         remoteResult
     }
@@ -119,7 +138,10 @@ class MovieRepositoryImpl @Inject constructor(
     private fun isDetailsFresh(details: MovieDetails, dbEntity: MovieEntity): Boolean {
         return dbEntity.syncType == details.syncType &&
             dbEntity.scareCount == details.scares.size &&
-            dbEntity.title == details.title
+            dbEntity.title == details.title &&
+            dbEntity.audioOffsetMs == details.audioOffsetMs &&
+            abs(dbEntity.audioTimeScale - details.audioTimeScale) < 1e-4 &&
+            dbEntity.audioSyncSig == details.audioSyncSig
     }
 
     override suspend fun getMovieSyncData(tmdbId: Int): Result<MovieSyncData> = withContext(ioDispatcher) {

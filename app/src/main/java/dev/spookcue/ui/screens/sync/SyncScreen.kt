@@ -714,8 +714,13 @@ private fun AudioDebugConsole(
 
         Spacer(modifier = Modifier.height(2.dp))
 
+        val offsetNote = if (debugInfo.audioOffsetMs != 0L) {
+            " | Offset: ${"%+.1fs".format(debugInfo.audioOffsetMs / 1000.0)}"
+        } else {
+            ""
+        }
         Text(
-            text = "Energy Dropped: ${debugInfo.isEnergyDropped} | Misses: ${debugInfo.consecutiveMisses}",
+            text = "Energy Dropped: ${debugInfo.isEnergyDropped} | Misses: ${debugInfo.consecutiveMisses}$offsetNote",
             fontSize = 9.sp,
             fontFamily = FontFamily.Monospace,
             color = LunarSlateDim

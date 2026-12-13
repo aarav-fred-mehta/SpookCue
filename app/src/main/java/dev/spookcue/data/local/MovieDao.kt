@@ -71,6 +71,9 @@ interface MovieDao {
             posterPath = COALESCE(:posterPath, posterPath),
             hasAcousticSync = :hasAcousticSync,
             syncType = :syncType,
+            audioOffsetMs = :audioOffsetMs,
+            audioTimeScale = :audioTimeScale,
+            audioSyncSig = :audioSyncSig,
             tags = :tags
         WHERE tmdbId = :tmdbId
         """
@@ -84,6 +87,9 @@ interface MovieDao {
         posterPath: String?,
         hasAcousticSync: Boolean,
         syncType: String,
+        audioOffsetMs: Long,
+        audioTimeScale: Double,
+        audioSyncSig: String,
         tags: String
     )
 
@@ -99,6 +105,9 @@ interface MovieDao {
                 posterPath = item.posterPath,
                 hasAcousticSync = item.hasAcousticSync,
                 syncType = item.syncType,
+                audioOffsetMs = item.audioOffsetMs,
+                audioTimeScale = item.audioTimeScale,
+                audioSyncSig = item.audioSyncSig,
                 tags = item.tags
             )
         }

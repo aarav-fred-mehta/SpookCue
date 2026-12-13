@@ -5,7 +5,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [MovieEntity::class, MovieFtsEntity::class],
-    version = 6,
+    version = 8,
     exportSchema = false
 )
 abstract class CatalogDatabase : RoomDatabase() {

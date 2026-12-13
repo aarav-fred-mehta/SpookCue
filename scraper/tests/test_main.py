@@ -880,6 +880,80 @@ class TestMainPipeline(unittest.TestCase):
 
         asyncio.run(run_test())
 
+    def test_pipeline_preserves_audio_offset_across_forced_rescrape(self):
+        """Calibrated audio_offset_ms must survive forced scraper/metadata refreshes."""
+        async def run_test():
+            with tempfile.TemporaryDirectory() as tmp_dir:
+                data_dir = Path(tmp_dir)
+                movies_dir = data_dir / "movies"
+                movies_dir.mkdir(parents=True)
+
+                doc = {
+                    "tmdb_id": 10014,
+                    "title": "Freddy's Revenge",
+                    "release_year": 1985,
+                    "runtime_minutes": 87,
+                    "audio_offset_ms": -14500,
+                    "audio_time_scale": 0.95904,
+                    "audio_sync_segments": [
+                        {"start_hash_ms": 0, "offset_ms": -14500},
+                        {"start_hash_ms": 2500000, "offset_ms": -18500},
+                    ],
+                    "audio_sync_sig": "sig123456789",
+                    "scares": [{"id": "scare_01", "resolved_time_ms": 899000, "type": "minor", "description": "x"}],
+                    "source": "whenjumpscare",
+                    "sync_type": "audio_hash",
+                }
+                (movies_dir / "10014.json").write_text(dump_json_bytes(doc).decode("utf-8"))
+                (data_dir / "catalog.json").write_text(dump_json_bytes([{
+                    "tmdb_id": 10014,
+                    "title": "Freddy's Revenge",
+                    "release_year": 1985,
+                    "runtime_minutes": 87,
+                    "scare_count": 1,
+                    "poster_path": "",
+                    "has_acoustic_sync": False,
+                    "sync_type": "audio_hash",
+                    "audio_offset_ms": -14500,
+                    "audio_time_scale": 0.95904,
+                    "audio_sync_sig": "sig123456789",
+                    "tags": [],
+                }]).decode("utf-8"))
+
+                mock_index = [{
+                    "title": "Freddy's Revenge",
+                    "year": 1985,
+                    "tmdb_id": 10014,
+                    "url": "https://www.whenjumpscare.com/movie/10014-freddy",
+                    "slug": "10014-freddy",
+                    "lastmod": "2026-12-01T00:00:00Z",
+                    "source": "whenjumpscare",
+                }]
+                scraped = {
+                    "title": "Freddy's Revenge",
+                    "year": 1985,
+                    "runtime_minutes": 87,
+                    "tmdb_id": 10014,
+                    "scares": [{"resolved_time_ms": 900000, "type": "minor", "description": "Updated"}],
+                    "source": "whenjumpscare",
+                    "fetch_failed": False,
+                }
+                with patch("spookcue_scraper.main.WhenJumpScareScraper.fetch_movie_index", AsyncMock(return_value=mock_index)), \
+                     patch("spookcue_scraper.main.WhenJumpScareScraper.parse_movie_page", AsyncMock(return_value=scraped)):
+                    await run_pipeline(data_dir=data_dir, force=True, delay_seconds=0, mode="whenjumpscare")
+
+                updated_doc = load_json_bytes((movies_dir / "10014.json").read_bytes())
+                cat = {m["tmdb_id"]: m for m in load_json_bytes((data_dir / "catalog.json").read_bytes())}
+                self.assertEqual(updated_doc["audio_offset_ms"], -14500)
+                self.assertAlmostEqual(updated_doc["audio_time_scale"], 0.95904, places=5)
+                self.assertEqual(len(updated_doc["audio_sync_segments"]), 2)
+                self.assertEqual(updated_doc["audio_sync_sig"], "sig123456789")
+                self.assertEqual(cat[10014]["audio_offset_ms"], -14500)
+                self.assertAlmostEqual(cat[10014]["audio_time_scale"], 0.95904, places=5)
+                self.assertEqual(cat[10014]["audio_sync_sig"], "sig123456789")
+
+        asyncio.run(run_test())
+
 
 if __name__ == "__main__":
     unittest.main()

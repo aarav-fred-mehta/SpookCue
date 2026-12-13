@@ -68,10 +68,16 @@ class MovieEntityMappingTest {
             scareCount = 11,
             posterPath = "/sinister.jpg",
             hasAcousticSync = true,
+            audioOffsetMs = -12500L,
+            audioTimeScale = 0.95904,
+            audioSyncSig = "abc123def456",
             lastSyncedAt = 1712345678900L
         )
 
         val entity = MovieEntity.fromDomain(original)
+        assertEquals(-12500L, entity.audioOffsetMs)
+        assertEquals(0.95904, entity.audioTimeScale, 1e-5)
+        assertEquals("abc123def456", entity.audioSyncSig)
         val roundtrip = entity.toDomain()
 
         assertEquals(original, roundtrip)

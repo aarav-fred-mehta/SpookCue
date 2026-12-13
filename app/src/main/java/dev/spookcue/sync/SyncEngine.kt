@@ -33,7 +33,9 @@ data class SyncDebugInfo(
     val hashCount: Int = 0,
     val hashVotes: Int = 0,
     val hashRunnerUpVotes: Int = 0,
-    val isEnergyDropped: Boolean = false
+    val isEnergyDropped: Boolean = false,
+    val audioOffsetMs: Long = 0L,
+    val audioTimeScale: Double = 1.0
 )
 
 @Singleton
@@ -49,10 +51,16 @@ class SyncEngine @Inject constructor(
         // Stage 2 Checkpoint & Drift Thresholds
         private const val DRIFT_CORRECTION_MIN_MS = 500L
         private const val DRIFT_CORRECTION_MAX_MS = 6_000L
-        private const val DRIFT_DAMPING_FACTOR = 0.25f
+        private const val DRIFT_DAMPING_FACTOR = 0.15f
+        private const val DRIFT_COOLDOWN_MS = 5_000L
 
         // Stage 3 Re-acquisition
         private const val PAUSE_LOCAL_WINDOW_MS = 30_000L
+
+        // Post-lock validation: detect wrong locks by tracking bounded misses
+        // in the first POST_LOCK_VALIDATION_WINDOW_MS after locking.
+        private const val POST_LOCK_VALIDATION_WINDOW_MS = 15_000L
+        private const val POST_LOCK_MISS_THRESHOLD = 8
     }
 
     internal var timeProvider: () -> Long = { SystemClock.elapsedRealtime() }
@@ -97,6 +105,8 @@ class SyncEngine @Inject constructor(
     private var currentSyncData: MovieSyncData? = null
     private var consecutiveMissedCheckpoints = 0
     private var activeSoundscapeSustainedMs = 0L
+    private var lastDriftCorrectionMs = 0L
+    private var lockTimestampMs = 0L
 
     data class AcousticCandidate(
         val movieTimeMs: Long,
@@ -107,20 +117,37 @@ class SyncEngine @Inject constructor(
     private var pendingAcousticCandidate: AcousticCandidate? = null
 
     fun start(movie: MovieDetails, syncData: MovieSyncData) {
-        AppLogger.i(TAG, "Starting Acoustic Landmark Sync for '${movie.title}' (hashes: ${syncData.audioHashes.size}, scares: ${movie.scares.size})")
-        recordSyncEvent("START", 0L, 1.0f, "Starting acoustic sync for '${movie.title}'")
+        AppLogger.i(
+            TAG,
+            "Starting Acoustic Landmark Sync for '${movie.title}' (hashes: ${syncData.audioHashes.size}, scares: ${movie.scares.size}, offset: ${movie.audioOffsetMs}ms, scale: ${movie.audioTimeScale}, segments: ${movie.audioSyncSegments.size})"
+        )
+        recordSyncEvent(
+            "START",
+            0L,
+            1.0f,
+            "Starting acoustic sync for '${movie.title}' (offset: ${movie.audioOffsetMs}ms, scale: ${movie.audioTimeScale})"
+        )
         currentMovie = movie
         currentSyncData = syncData
         movieClock.reset()
         consecutiveMissedCheckpoints = 0
         activeSoundscapeSustainedMs = 0L
+        lastDriftCorrectionMs = 0L
+        lockTimestampMs = 0L
         pendingAcousticCandidate = null
 
-        audioHashMatcher.initIndex(syncData.audioHashes)
+        audioHashMatcher.initIndex(
+            entries = syncData.audioHashes,
+            audioOffsetMs = movie.audioOffsetMs,
+            audioTimeScale = movie.audioTimeScale,
+            syncSegments = movie.audioSyncSegments
+        )
 
         _debugInfo.value = SyncDebugInfo(
             stageName = "Stage 1: Finding Progress",
-            syncMode = "audio_hash"
+            syncMode = "audio_hash",
+            audioOffsetMs = movie.audioOffsetMs,
+            audioTimeScale = movie.audioTimeScale
         )
 
         _state.value = SyncState.FindingProgress(startedAtMs = timeProvider(), candidatesFound = 0)
@@ -138,6 +165,7 @@ class SyncEngine @Inject constructor(
         movieClock.reset()
         consecutiveMissedCheckpoints = 0
         activeSoundscapeSustainedMs = 0L
+        lockTimestampMs = 0L
         _state.value = SyncState.Idle
     }
 
@@ -148,6 +176,8 @@ class SyncEngine @Inject constructor(
         movieClock.reset()
         consecutiveMissedCheckpoints = 0
         activeSoundscapeSustainedMs = 0L
+        lastDriftCorrectionMs = 0L
+        lockTimestampMs = 0L
         _state.value = SyncState.FindingProgress(startedAtMs = timeProvider(), candidatesFound = 0)
     }
 
@@ -209,7 +239,7 @@ class SyncEngine @Inject constructor(
                     val ratio = if (result.runnerUpVotes > 0) result.votes.toFloat() / result.runnerUpVotes else 999f
 
                     // Fast lock strictly for isolated clean match with zero runner-up votes (e.g. tests or pristine quiet audio).
-                    val isFastLock = (result.runnerUpVotes == 0 && result.votes >= 6)
+                    val isFastLock = (result.runnerUpVotes == 0 && result.votes >= 12)
 
                     var consensusConfirmed = isFastLock
                     var newHits = 1
@@ -218,12 +248,12 @@ class SyncEngine @Inject constructor(
                         val deltaMovie = result.movieTimeMs - prev.movieTimeMs
                         val deltaSystem = now - prev.systemTimeMs
                         // Forward trajectory agreement: movie must advance in sync with wall clock
-                        if (deltaMovie >= 0L && abs(deltaMovie - deltaSystem) <= 1200L) {
+                        if (deltaMovie >= 0L && abs(deltaMovie - deltaSystem) <= 800L) {
                             newHits = prev.consensusHits + 1
                             val requiredHits = when {
-                                ratio >= 2.0f && result.votes >= 6 -> 2
-                                result.votes >= 12 && ratio >= 1.6f -> 2
-                                else -> 3
+                                ratio >= 3.0f && result.votes >= 10 -> 2
+                                ratio >= 2.0f && result.votes >= 8 -> 3
+                                else -> 4
                             }
                             if (newHits >= requiredHits) {
                                 consensusConfirmed = true
@@ -235,6 +265,7 @@ class SyncEngine @Inject constructor(
                         pendingAcousticCandidate = null
                         movieClock.snap(result.movieTimeMs)
                         consecutiveMissedCheckpoints = 0
+                        lockTimestampMs = timeProvider()
                         AppLogger.i(TAG, ">>> ACOUSTIC HASH LOCKED! Snapped to movie time: ${result.movieTimeMs / 1000}s (votes: ${result.votes}, ratio=%.1f, hits=$newHits) <<<".format(ratio))
                         recordSyncEvent("LOCK", result.movieTimeMs, result.confidence, "Acoustic hash locked (votes: ${result.votes}, hits: $newHits)")
                         _state.value = SyncState.MoviePlaying(
@@ -271,15 +302,31 @@ class SyncEngine @Inject constructor(
                 if (bounded != null) {
                     consecutiveMissedCheckpoints = 0
                     val drift = bounded.movieTimeMs - currentMovieTime
-                    if (abs(drift) in DRIFT_CORRECTION_MIN_MS..DRIFT_CORRECTION_MAX_MS) {
+                    val now = timeProvider()
+                    if (abs(drift) in DRIFT_CORRECTION_MIN_MS..DRIFT_CORRECTION_MAX_MS
+                        && (now - lastDriftCorrectionMs) >= DRIFT_COOLDOWN_MS) {
                         val correction = (DRIFT_DAMPING_FACTOR * drift).toLong()
                         movieClock.adjustOffset(correction)
+                        lastDriftCorrectionMs = now
                         AppLogger.d(TAG, "Applied acoustic hash drift correction: ${correction}ms")
                         recordSyncEvent("DRIFT", currentMovieTime, 1.0f, "Acoustic drift correction applied: ${correction}ms")
                     }
                 } else {
                     consecutiveMissedCheckpoints++
                     AppLogger.d(TAG, "Acoustic bounded checkpoint missed ($consecutiveMissedCheckpoints in a row)")
+
+                    // Post-lock validation: if we're still within the validation window
+                    // after the initial lock and have too many consecutive misses,
+                    // the lock was likely wrong — force a resync.
+                    val timeSinceLock = timeProvider() - lockTimestampMs
+                    if (lockTimestampMs > 0L
+                        && timeSinceLock <= POST_LOCK_VALIDATION_WINDOW_MS
+                        && consecutiveMissedCheckpoints >= POST_LOCK_MISS_THRESHOLD) {
+                        AppLogger.w(TAG, "Post-lock validation FAILED: $consecutiveMissedCheckpoints consecutive misses within ${timeSinceLock}ms of lock — forcing resync")
+                        recordSyncEvent("RESYNC", movieClock.getCurrentMovieTimeMs(), 0f,
+                            "Post-lock validation failed ($consecutiveMissedCheckpoints misses in ${timeSinceLock}ms)")
+                        forceResync()
+                    }
                 }
             }
 
@@ -330,6 +377,7 @@ class SyncEngine @Inject constructor(
         movieClock.snap(movieTimeMs)
         pendingAcousticCandidate = null
         consecutiveMissedCheckpoints = 0
+        lockTimestampMs = timeProvider()
         _state.value = SyncState.MoviePlaying(
             currentMovieTimeMs = movieTimeMs,
             confidence = 0.95f,

@@ -45,6 +45,7 @@ object DataModule {
                 "`lastSyncedAt` INTEGER, " +
                 "`tags` TEXT NOT NULL, " +
                 "`syncType` TEXT NOT NULL DEFAULT 'audio_hash', " +
+                "`audioOffsetMs` INTEGER NOT NULL DEFAULT 0, " +
                 "PRIMARY KEY(`tmdbId`)" +
             ")"
         )
@@ -77,6 +78,19 @@ object DataModule {
         override fun migrate(db: SupportSQLiteDatabase) = resetCatalogTables(db)
     }
 
+    private val MIGRATION_6_7 = object : Migration(6, 7) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `movies` ADD COLUMN `audioOffsetMs` INTEGER NOT NULL DEFAULT 0")
+        }
+    }
+
+    private val MIGRATION_7_8 = object : Migration(7, 8) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `movies` ADD COLUMN `audioTimeScale` REAL NOT NULL DEFAULT 1.0")
+            db.execSQL("ALTER TABLE `movies` ADD COLUMN `audioSyncSig` TEXT NOT NULL DEFAULT ''")
+        }
+    }
+
     @Provides
     @Singleton
     fun provideCatalogDatabase(
@@ -86,7 +100,10 @@ object DataModule {
         CatalogDatabase::class.java,
         CatalogDatabase.DATABASE_NAME
     )
-        .addMigrations(MIGRATION_1_4, MIGRATION_2_4, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+        .addMigrations(
+            MIGRATION_1_4, MIGRATION_2_4, MIGRATION_3_4,
+            MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8
+        )
         .fallbackToDestructiveMigration()
         .fallbackToDestructiveMigrationOnDowngrade()
         .build()

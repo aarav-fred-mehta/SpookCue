@@ -90,6 +90,11 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
+    androidResources {
+        // Keep app/src/main/assets/sync/ on disk for local tooling, never bundle 7+ GB into APKs
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!<dir>sync:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }
 }
 
 dependencies {

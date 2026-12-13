@@ -238,6 +238,28 @@ class MovieRepositoryTest {
     }
 
     @Test
+    fun testGetMovieDetailsRefetchesCdnWhenAudioOffsetChanges() = runBlocking {
+        fakeMovieDao.insertMovies(
+            listOf(
+                MovieEntity(
+                    tmdbId = 138843,
+                    title = "The Conjuring",
+                    releaseYear = 2013,
+                    runtimeMinutes = 112,
+                    scareCount = 1,
+                    syncType = "audio_hash",
+                    audioOffsetMs = 18_500L
+                )
+            )
+        )
+        fakeCdnClient.movieDetailsMap[138843] = testConjuringDetails.copy(audioOffsetMs = 18_500L)
+
+        val result = repository.getMovieDetails(138843)
+        assertTrue(result.isSuccess)
+        assertEquals(18_500L, result.getOrNull()?.audioOffsetMs)
+    }
+
+    @Test
     fun testSearchCatalog() = runBlocking {
         fakeMovieDao.insertMovies(testCatalog.map { MovieEntity.fromDomain(it) })
 
@@ -337,6 +359,45 @@ class MovieRepositoryTest {
         assertEquals(syncTime, updated?.lastSyncedAt)
     }
 
+    @Test
+    fun testStaleCalibrationSignatureInvalidatesDiskCacheAndFetchesSegments() = runBlocking {
+        val moviesDir = File(tempFolder.root, "movies").apply { mkdirs() }
+        val staleLocal = testConjuringDetails.copy(
+            audioOffsetMs = -4500L,
+            audioTimeScale = 1.0,
+            audioSyncSig = "old_sig"
+        )
+        File(moviesDir, "138843.json").writeText(json.encodeToString(MovieDetails.serializer(), staleLocal))
+
+        fakeMovieDao.insertMovies(
+            listOf(
+                MovieEntity.fromDomain(
+                    testCatalog[0].copy(
+                        audioOffsetMs = -4500L,
+                        audioTimeScale = 0.95904,
+                        audioSyncSig = "new_sig"
+                    )
+                )
+            )
+        )
+        val refreshedRemote = staleLocal.copy(
+            audioTimeScale = 0.95904,
+            audioSyncSig = "new_sig",
+            audioSyncSegments = listOf(
+                dev.spookcue.data.model.AudioSyncSegment(startHashMs = 0L, offsetMs = -4500L),
+                dev.spookcue.data.model.AudioSyncSegment(startHashMs = 1800_000L, offsetMs = -9000L)
+            )
+        )
+        fakeCdnClient.movieDetailsMap[138843] = refreshedRemote
+
+        val result = repository.getMovieDetails(138843)
+        assertTrue(result.isSuccess)
+        val loaded = result.getOrNull()!!
+        assertEquals("new_sig", loaded.audioSyncSig)
+        assertEquals(0.95904, loaded.audioTimeScale, 1e-5)
+        assertEquals(2, loaded.audioSyncSegments.size)
+    }
+
     private class FakeMovieDao : MovieDao {
         private val moviesFlow = MutableStateFlow<List<MovieEntity>>(emptyList())
 
@@ -429,6 +490,9 @@ class MovieRepositoryTest {
             posterPath: String?,
             hasAcousticSync: Boolean,
             syncType: String,
+            audioOffsetMs: Long,
+            audioTimeScale: Double,
+            audioSyncSig: String,
             tags: String
         ) {
             val current = moviesFlow.value.toMutableList()
@@ -443,6 +507,9 @@ class MovieRepositoryTest {
                     posterPath = posterPath ?: prev.posterPath,
                     hasAcousticSync = hasAcousticSync,
                     syncType = syncType,
+                    audioOffsetMs = audioOffsetMs,
+                    audioTimeScale = audioTimeScale,
+                    audioSyncSig = audioSyncSig,
                     tags = tags
                 )
                 moviesFlow.value = current

@@ -1,6 +1,6 @@
 [
   {
-    "audio_offset_ms": 1000,
+    "audio_offset_ms": 950,
     "has_acoustic_sync": true,
     "poster_path": "/q8A39vcBDruhvoDTJd6L8a4lnTi.jpg",
     "release_year": 2016,
@@ -34,6 +34,7 @@
     "tmdb_id": 3021
   },
   {
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/iZf0KyrE25z1sage4SYFLCCrMi9.jpg",
     "release_year": 2019,
@@ -78,7 +79,6 @@
     "tmdb_id": 611605
   },
   {
-    "audio_offset_ms": 600,
     "has_acoustic_sync": true,
     "poster_path": "/sQckQRt17VaWbo39GIu0TMOiszq.jpg",
     "release_year": 2002,
@@ -92,7 +92,6 @@
     "tmdb_id": 170
   },
   {
-    "audio_offset_ms": 700,
     "has_acoustic_sync": true,
     "poster_path": "/oix0aNv1lvW3nUGspUyvSIBlpbs.jpg",
     "release_year": 2007,
@@ -104,7 +103,8 @@
     "tmdb_id": 1562
   },
   {
-    "audio_offset_ms": 600,
+    "audio_offset_ms": 450,
+    "audio_sync_sig": "4ecfaf1abfd9",
     "has_acoustic_sync": true,
     "poster_path": "/n5FygjEppOvac6yEaowi26nTyw3.jpg",
     "release_year": 2025,
@@ -133,7 +133,7 @@
     "tmdb_id": 1272837
   },
   {
-    "audio_offset_ms": 1300,
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/7LwSrvFA0gz1KAlcrGcinoQPene.jpg",
     "release_year": 2007,
@@ -213,7 +213,7 @@
     "tmdb_id": 8329
   },
   {
-    "audio_offset_ms": -20400,
+    "audio_offset_ms": -20000,
     "has_acoustic_sync": true,
     "poster_path": "/n9okN1DnWQWI2fuByXTrv9DCL7u.jpg",
     "release_year": 2009,
@@ -259,6 +259,8 @@
     "tmdb_id": 340837
   },
   {
+    "audio_offset_ms": -1300,
+    "audio_sync_sig": "b2e66f9e9ec7",
     "has_acoustic_sync": true,
     "poster_path": "/fguce8M1bZnWjVkRWCFh9P3kt6A.jpg",
     "release_year": 2016,
@@ -270,6 +272,7 @@
     "tmdb_id": 409297
   },
   {
+    "audio_offset_ms": 570,
     "has_acoustic_sync": true,
     "poster_path": "/rp5JPIyZi9sMob15l46zNQLe5cO.jpg",
     "release_year": 2017,
@@ -303,7 +306,6 @@
     "tmdb_id": 945729
   },
   {
-    "audio_offset_ms": 700,
     "has_acoustic_sync": true,
     "poster_path": "/nsmW28GcNabCUZfP5YtUEe8Li0f.jpg",
     "release_year": 2010,
@@ -315,7 +317,7 @@
     "tmdb_id": 23437
   },
   {
-    "audio_offset_ms": 600,
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/b9rMHAAKISRmIonaQd9Cccx0S4X.jpg",
     "release_year": 1984,
@@ -329,8 +331,8 @@
     "tmdb_id": 377
   },
   {
-    "audio_offset_ms": -5000,
-    "audio_sync_sig": "09f3dc8754e2",
+    "audio_offset_ms": -5600,
+    "audio_sync_sig": "f3d189eeb3b5",
     "has_acoustic_sync": true,
     "poster_path": "/qbtZewU6EGvxi8yFVzwZ31NijLX.jpg",
     "release_year": 1987,
@@ -342,7 +344,7 @@
     "tmdb_id": 10072
   },
   {
-    "audio_offset_ms": 800,
+    "audio_offset_ms": 550,
     "has_acoustic_sync": true,
     "poster_path": "/boStYG7jKdoIZTduiOOsUVknD13.jpg",
     "release_year": 1988,
@@ -354,6 +356,7 @@
     "tmdb_id": 10131
   },
   {
+    "audio_offset_ms": 710,
     "has_acoustic_sync": true,
     "poster_path": "/53kxYw0G3o55yJ23K7s7KMaOyAM.jpg",
     "release_year": 1985,
@@ -377,7 +380,7 @@
     "tmdb_id": 10160
   },
   {
-    "audio_offset_ms": 1300,
+    "audio_offset_ms": 1110,
     "has_acoustic_sync": true,
     "poster_path": "/nAU74GmpUk7t5iklEp3bufwDq4n.jpg",
     "release_year": 2018,
@@ -404,6 +407,7 @@
     "tmdb_id": 520763
   },
   {
+    "audio_offset_ms": -15840,
     "has_acoustic_sync": true,
     "poster_path": "/hU42CRk14JuPEdqZG3AWmagiPAP.jpg",
     "release_year": 2024,
@@ -451,7 +455,6 @@
     "tmdb_id": 4552
   },
   {
-    "audio_offset_ms": 600,
     "has_acoustic_sync": true,
     "poster_path": "/5gKKSoD3iezjoL7YqZONjmyAiRA.jpg",
     "release_year": 2024,
@@ -475,7 +478,7 @@
     "tmdb_id": 74777
   },
   {
-    "audio_offset_ms": 1000,
+    "audio_offset_ms": 1200,
     "has_acoustic_sync": true,
     "poster_path": "/gUREuXCnJLVHsvKXDH9fgIcfM6e.jpg",
     "release_year": 2024,
@@ -509,6 +512,7 @@
     "tmdb_id": 763149
   },
   {
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",
     "release_year": 1979,
@@ -547,6 +551,8 @@
     "tmdb_id": 126889
   },
   {
+    "audio_offset_ms": 1280,
+    "audio_sync_sig": "814e572a8ef2",
     "has_acoustic_sync": true,
     "poster_path": "/2uSWRTtCG336nuBiG8jOTEUKSy8.jpg",
     "release_year": 2024,
@@ -582,6 +588,7 @@
     "tmdb_id": 8077
   },
   {
+    "audio_offset_ms": 600,
     "has_acoustic_sync": true,
     "poster_path": "/bSe8CBqK8HkbP6sqZWzcJfQV9Ci.jpg",
     "release_year": 2013,
@@ -661,7 +668,7 @@
     "tmdb_id": 653615
   },
   {
-    "audio_offset_ms": -1400,
+    "audio_offset_ms": -1100,
     "has_acoustic_sync": true,
     "poster_path": "/hVEqUASJmCQaolkKFEySCHZ8uKG.jpg",
     "release_year": 1981,
@@ -684,7 +691,7 @@
     "tmdb_id": 9406
   },
   {
-    "audio_offset_ms": 700,
+    "audio_offset_ms": 550,
     "has_acoustic_sync": true,
     "poster_path": "/33NysOnLpLZY0ewHTcfpalzAsRG.jpg",
     "release_year": 1997,
@@ -696,6 +703,9 @@
     "tmdb_id": 9360
   },
   {
+    "audio_offset_ms": 2400,
+    "audio_sync_sig": "ddd82d5f54c1",
+    "audio_time_scale": 1.04271,
     "has_acoustic_sync": true,
     "poster_path": "/apAZ6o1SyYgcC8R2LqTCYnBe1lK.jpg",
     "release_year": 2004,
@@ -718,6 +728,7 @@
     "tmdb_id": 227700
   },
   {
+    "audio_offset_ms": 540,
     "has_acoustic_sync": true,
     "poster_path": "/jVyqqMzDVRjUMeIoaJKSUpRnB9Y.jpg",
     "release_year": 2018,
@@ -729,7 +740,7 @@
     "tmdb_id": 461928
   },
   {
-    "audio_offset_ms": 900,
+    "audio_offset_ms": 750,
     "has_acoustic_sync": true,
     "poster_path": "/uXygZAPNsnCkzpZAa0UpRjgK5Mg.jpg",
     "release_year": 2014,
@@ -755,7 +766,7 @@
     "tmdb_id": 521029
   },
   {
-    "audio_offset_ms": 1100,
+    "audio_offset_ms": 1190,
     "has_acoustic_sync": true,
     "poster_path": "/tb86j8jVCVsdZnzf8I6cIi65IeM.jpg",
     "release_year": 2017,
@@ -816,7 +827,7 @@
     "tmdb_id": 720109
   },
   {
-    "audio_offset_ms": -3600,
+    "audio_offset_ms": -2800,
     "has_acoustic_sync": true,
     "poster_path": "/cMch3tiexw3FdOEeZxMWVel61Xg.jpg",
     "release_year": 2021,
@@ -828,6 +839,7 @@
     "tmdb_id": 516329
   },
   {
+    "audio_offset_ms": -14700,
     "has_acoustic_sync": true,
     "poster_path": "/r8C0eUGpqiJZqoU84UjXAMS474B.jpg",
     "release_year": 2020,
@@ -852,7 +864,7 @@
     "tmdb_id": 1318447
   },
   {
-    "audio_offset_ms": 1700,
+    "audio_offset_ms": 990,
     "has_acoustic_sync": true,
     "poster_path": "/wIGJnIFQlESkC2rLpfA8EDHqk4g.jpg",
     "release_year": 2024,
@@ -864,7 +876,7 @@
     "tmdb_id": 1118031
   },
   {
-    "audio_offset_ms": -500,
+    "audio_offset_ms": -600,
     "has_acoustic_sync": true,
     "poster_path": "/4bLqU6YncqvKETzvPZPPoVrLUYM.jpg",
     "release_year": 2011,
@@ -876,7 +888,7 @@
     "tmdb_id": 50357
   },
   {
-    "audio_offset_ms": -4800,
+    "audio_offset_ms": -4500,
     "has_acoustic_sync": true,
     "poster_path": "/rd269f2Yftxxam3EOJPYVwrvjIJ.jpg",
     "release_year": 2018,
@@ -899,7 +911,7 @@
     "tmdb_id": 6488
   },
   {
-    "audio_offset_ms": 600,
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/ochcUJTPQSfU5fDMA21y4xoDzeX.jpg",
     "release_year": 2015,
@@ -933,7 +945,7 @@
     "tmdb_id": 329865
   },
   {
-    "audio_offset_ms": -48800,
+    "audio_offset_ms": -49210,
     "has_acoustic_sync": true,
     "poster_path": "/oJZSajKLJkoTOzSZQN2ZwRnPwHZ.jpg",
     "release_year": 2014,
@@ -945,7 +957,7 @@
     "tmdb_id": 256274
   },
   {
-    "audio_offset_ms": 700,
+    "audio_offset_ms": 660,
     "has_acoustic_sync": true,
     "poster_path": "/wzCMnA6NDruLzgWeqMcLPDrGAdF.jpg",
     "release_year": 2011,
@@ -990,7 +1002,7 @@
     "tmdb_id": 228973
   },
   {
-    "audio_offset_ms": 700,
+    "audio_offset_ms": 680,
     "has_acoustic_sync": true,
     "poster_path": "/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg",
     "release_year": 2026,
@@ -1005,7 +1017,7 @@
     "tmdb_id": 1083381
   },
   {
-    "audio_offset_ms": 800,
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/8L4jifugHPASkrssmOUVdQxn3WN.jpg",
     "release_year": 2015,
@@ -1031,6 +1043,7 @@
     "tmdb_id": 207769
   },
   {
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/idT5mnqPcJgSkvpDX7pJffBzdVH.jpg",
     "release_year": 2022,
@@ -1044,6 +1057,7 @@
     "tmdb_id": 913290
   },
   {
+    "audio_offset_ms": -14000,
     "has_acoustic_sync": true,
     "poster_path": "/ciyzEBzJ1TnafkgGXr6DqEVh1wk.jpg",
     "release_year": 1982,
@@ -1088,8 +1102,8 @@
     "tmdb_id": 70349
   },
   {
-    "audio_offset_ms": 11600,
-    "audio_sync_sig": "6f2bccb41630",
+    "audio_offset_ms": 11200,
+    "audio_sync_sig": "6fe109ab9354",
     "audio_time_scale": 0.95904,
     "has_acoustic_sync": true,
     "poster_path": "/sI9neTbF3ECdpf2MpC88EMGJH13.jpg",
@@ -1113,7 +1127,7 @@
     "tmdb_id": 684139
   },
   {
-    "audio_offset_ms": 2100,
+    "audio_offset_ms": 1600,
     "has_acoustic_sync": true,
     "poster_path": "/4tsaLD98DcXh4ltOn9wEWhsUkSc.jpg",
     "release_year": 2002,
@@ -1147,7 +1161,7 @@
     "tmdb_id": 363126
   },
   {
-    "audio_offset_ms": 1900,
+    "audio_offset_ms": 2300,
     "has_acoustic_sync": true,
     "poster_path": "/liI4c3GYaKuAo4FsCF4RKvFFqbV.jpg",
     "release_year": 2017,
@@ -1206,7 +1220,7 @@
     "tmdb_id": 551808
   },
   {
-    "audio_offset_ms": 3600,
+    "audio_offset_ms": 2900,
     "has_acoustic_sync": true,
     "poster_path": "/vf9Ex4EwSPlwbva4ZJdljsQQOML.jpg",
     "release_year": 2021,
@@ -1242,6 +1256,7 @@
     "tmdb_id": 3603
   },
   {
+    "audio_offset_ms": -600,
     "has_acoustic_sync": true,
     "poster_path": "/viWheBd44bouiLCHgNMvahLThqx.jpg",
     "release_year": 2010,
@@ -1277,6 +1292,9 @@
     "tmdb_id": 14138
   },
   {
+    "audio_offset_ms": 18800,
+    "audio_sync_sig": "084382010da1",
+    "audio_time_scale": 1.001,
     "has_acoustic_sync": true,
     "poster_path": "/pmAv14TPE2vKMIRrVeCd1Ll7K94.jpg",
     "release_year": 2020,
@@ -1472,7 +1490,7 @@
     "tmdb_id": 409164
   },
   {
-    "audio_offset_ms": 24600,
+    "audio_offset_ms": 24400,
     "has_acoustic_sync": true,
     "poster_path": "/swTC1DSZcvdxTOzmAKrtoUUPiDW.jpg",
     "release_year": 2020,
@@ -1508,7 +1526,7 @@
     "tmdb_id": 6114
   },
   {
-    "audio_offset_ms": 500,
+    "audio_offset_ms": 810,
     "has_acoustic_sync": true,
     "poster_path": "/yaIPNOcC7ZRuwH3maNwP9qzIo5G.jpg",
     "release_year": 1998,
@@ -1531,7 +1549,7 @@
     "tmdb_id": 18111
   },
   {
-    "audio_offset_ms": 700,
+    "audio_offset_ms": 520,
     "has_acoustic_sync": true,
     "poster_path": "/sJWwkYc9ajwnPRSkqj8Aue5JbKz.jpg",
     "release_year": 2019,
@@ -1571,6 +1589,7 @@
     "tmdb_id": 9707
   },
   {
+    "audio_offset_ms": 1600,
     "has_acoustic_sync": true,
     "poster_path": "/1BdZbNvl1SfrrX8J9X5tQzN6Ivu.jpg",
     "release_year": 2026,
@@ -1598,6 +1617,7 @@
     "tmdb_id": 1495041
   },
   {
+    "audio_offset_ms": 3840,
     "has_acoustic_sync": true,
     "poster_path": "/rSdOua3wKMEaFWDcKAYWRjXQWOt.jpg",
     "release_year": 2025,
@@ -1623,6 +1643,7 @@
     "tmdb_id": 1032666
   },
   {
+    "audio_offset_ms": -480,
     "has_acoustic_sync": true,
     "poster_path": "/a1EpGJRGSxsM8HKOSFpSJYbbZOI.jpg",
     "release_year": 1981,
@@ -1656,7 +1677,6 @@
     "tmdb_id": 23730
   },
   {
-    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/vaUkSL7PbeeKfdFKOh9TYR9M1ds.jpg",
     "release_year": 2003,
@@ -1712,6 +1732,7 @@
     "tmdb_id": 565515
   },
   {
+    "audio_offset_ms": -1000,
     "has_acoustic_sync": true,
     "poster_path": "/dqoshZPLNsXlC1qtz5n34raUyrE.jpg",
     "release_year": 2021,
@@ -1723,7 +1744,7 @@
     "tmdb_id": 565028
   },
   {
-    "audio_offset_ms": -2100,
+    "audio_offset_ms": -2010,
     "has_acoustic_sync": true,
     "poster_path": "/jQtgkgDZE7egMq532sOt83DnT83.jpg",
     "release_year": 1992,
@@ -1735,6 +1756,7 @@
     "tmdb_id": 9529
   },
   {
+    "audio_offset_ms": 1710,
     "has_acoustic_sync": true,
     "poster_path": "/meJZAAuVcjic2ipvbOPz5UlE4P9.jpg",
     "release_year": 1991,
@@ -1768,7 +1790,7 @@
     "tmdb_id": 16093
   },
   {
-    "audio_offset_ms": 900,
+    "audio_offset_ms": 1000,
     "has_acoustic_sync": true,
     "poster_path": "/kloXz9qwO23z9Kbt3z3MgnjF4xO.jpg",
     "release_year": 2013,
@@ -1791,6 +1813,7 @@
     "tmdb_id": 7340
   },
   {
+    "audio_offset_ms": 1040,
     "has_acoustic_sync": true,
     "poster_path": "/b16EjFeHd2AwoYXWUne7DA346pU.jpg",
     "release_year": 2009,
@@ -1826,7 +1849,7 @@
     "tmdb_id": 25508
   },
   {
-    "audio_offset_ms": 8900,
+    "audio_offset_ms": 8920,
     "has_acoustic_sync": true,
     "poster_path": "/nbug05AceVU8PMXIONDFxMRtq54.jpg",
     "release_year": 2021,
@@ -1838,7 +1861,7 @@
     "tmdb_id": 744746
   },
   {
-    "audio_offset_ms": -38000,
+    "audio_offset_ms": -37680,
     "has_acoustic_sync": true,
     "poster_path": "/c5N6Pw3P6TqQnGcqiVkhO9u85KB.jpg",
     "release_year": 2016,
@@ -1872,6 +1895,7 @@
     "tmdb_id": 1142414
   },
   {
+    "audio_offset_ms": 800,
     "has_acoustic_sync": true,
     "poster_path": "/9AKhThGA8IATBy3gR7I4dw9SEc4.jpg",
     "release_year": 2012,
@@ -1938,6 +1962,9 @@
     "tmdb_id": 201024
   },
   {
+    "audio_offset_ms": 2000,
+    "audio_sync_sig": "4f247b0e33e6",
+    "audio_time_scale": 1.04271,
     "has_acoustic_sync": true,
     "poster_path": "/jJTrFHu3rjAgP1lryKGEsC9hqyM.jpg",
     "release_year": 1984,
@@ -1949,6 +1976,7 @@
     "tmdb_id": 10823
   },
   {
+    "audio_offset_ms": 770,
     "has_acoustic_sync": true,
     "poster_path": "/ggHbJPYJsjiJnEwHi4xUyJxWpmS.jpg",
     "release_year": 1986,
@@ -2051,6 +2079,7 @@
     "tmdb_id": 12767
   },
   {
+    "audio_offset_ms": -18400,
     "has_acoustic_sync": true,
     "poster_path": "/yYDNVAckvOHH9v6EGVB73cMyZgZ.jpg",
     "release_year": 2017,
@@ -2090,6 +2119,7 @@
     "tmdb_id": 1375646
   },
   {
+    "audio_offset_ms": 5150,
     "has_acoustic_sync": true,
     "poster_path": "/k7rD7LzlsPS4jmE6Siah0QO4tAc.jpg",
     "release_year": 2020,
@@ -2112,6 +2142,7 @@
     "tmdb_id": 571384
   },
   {
+    "audio_offset_ms": 10110,
     "has_acoustic_sync": true,
     "poster_path": "/uAfeUHiaINCMi2DGNiGbpKGX7C2.jpg",
     "release_year": 2019,
@@ -2123,7 +2154,6 @@
     "tmdb_id": 586592
   },
   {
-    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/ogavoWVR5ESW5vrHqBIPtsSK5A5.jpg",
     "release_year": 2008,
@@ -2146,7 +2176,6 @@
     "tmdb_id": 28774
   },
   {
-    "audio_offset_ms": -500,
     "has_acoustic_sync": true,
     "poster_path": "/vPYgvd2MwHlxTamAOjwVQp4qs1W.jpg",
     "release_year": 2005,
@@ -2184,6 +2213,7 @@
     "tmdb_id": 241843
   },
   {
+    "audio_offset_ms": 700,
     "has_acoustic_sync": true,
     "poster_path": "/qCDPKUMX5xrxxQY8XhGVCKO3fks.jpg",
     "release_year": 2019,
@@ -2195,7 +2225,7 @@
     "tmdb_id": 599975
   },
   {
-    "audio_offset_ms": 900,
+    "audio_offset_ms": 1100,
     "has_acoustic_sync": true,
     "poster_path": "/fSzs9ZXYcrln0FRrjGIPCjuB6En.jpg",
     "release_year": 2025,
@@ -2209,6 +2239,7 @@
     "tmdb_id": 1386827
   },
   {
+    "audio_offset_ms": -600,
     "has_acoustic_sync": true,
     "poster_path": "/4WH6AZd473lRZ3hUp8TYiv2LfZW.jpg",
     "release_year": 2019,
@@ -2276,7 +2307,7 @@
     "tmdb_id": 819876
   },
   {
-    "audio_offset_ms": 2300,
+    "audio_offset_ms": 2350,
     "has_acoustic_sync": true,
     "poster_path": "/g6lDR5EQuOwNwl9Ni5ROEVNXYbw.jpg",
     "release_year": 2015,
@@ -2445,7 +2476,7 @@
     "tmdb_id": 62213
   },
   {
-    "audio_offset_ms": 1100,
+    "audio_offset_ms": 700,
     "has_acoustic_sync": true,
     "poster_path": "/wVhLQ3yqWMCZIO3zzyAoVva5VxE.jpg",
     "release_year": 2013,
@@ -2490,7 +2521,7 @@
     "tmdb_id": 65899
   },
   {
-    "audio_offset_ms": 700,
+    "audio_offset_ms": 560,
     "has_acoustic_sync": true,
     "poster_path": "/qoceKsM15yL5Tmyuhkdl7vM5Vi4.jpg",
     "release_year": 2003,
@@ -2537,6 +2568,8 @@
     "tmdb_id": 923
   },
   {
+    "audio_offset_ms": -6600,
+    "audio_sync_sig": "69cc050c5c2f",
     "has_acoustic_sync": true,
     "poster_path": "/bi7SO5F4VyyGQTlxQirbH1dwKzW.jpg",
     "release_year": 1985,
@@ -2559,6 +2592,7 @@
     "tmdb_id": 755566
   },
   {
+    "audio_offset_ms": 2200,
     "has_acoustic_sync": true,
     "poster_path": "/hXpav86ZX5N1YIfVfVtzuZLNrjW.jpg",
     "release_year": 1989,
@@ -2570,6 +2604,9 @@
     "tmdb_id": 10493
   },
   {
+    "audio_offset_ms": 1700,
+    "audio_sync_sig": "11fa4fe58470",
+    "audio_time_scale": 1.04271,
     "has_acoustic_sync": true,
     "poster_path": "/7zEQIztSdusobBMM2TNHcffaldp.jpg",
     "release_year": 2003,
@@ -2603,6 +2640,9 @@
     "tmdb_id": 14001
   },
   {
+    "audio_offset_ms": 12300,
+    "audio_sync_sig": "2f7e844fd922",
+    "audio_time_scale": 1.04167,
     "has_acoustic_sync": true,
     "poster_path": "/sfwVo5cZJtO8VyDWTILDt4f69IT.jpg",
     "release_year": 2009,
@@ -2614,7 +2654,7 @@
     "tmdb_id": 14451
   },
   {
-    "audio_offset_ms": 600,
+    "audio_offset_ms": 470,
     "has_acoustic_sync": true,
     "poster_path": "/dC38JMmb17geWFIjIBgNoKRMFnL.jpg",
     "release_year": 2022,
@@ -2673,7 +2713,7 @@
     "tmdb_id": 614196
   },
   {
-    "audio_offset_ms": 1400,
+    "audio_offset_ms": 1200,
     "has_acoustic_sync": true,
     "poster_path": "/e4dF2KRSZ0l7PaZg3XvSsCMAeNZ.jpg",
     "release_year": 2015,
@@ -2718,7 +2758,6 @@
     "tmdb_id": 20126
   },
   {
-    "audio_offset_ms": 700,
     "has_acoustic_sync": true,
     "poster_path": "/Uz32ERsyCmGwV8Eg2wmT2ooWpo.jpg",
     "release_year": 2014,
@@ -2933,6 +2972,7 @@
     "tmdb_id": 726208
   },
   {
+    "audio_offset_ms": -2800,
     "has_acoustic_sync": true,
     "poster_path": "/ivWsU3QtcstImCTOjItsH0SAbNn.jpg",
     "release_year": 1973,
@@ -3001,7 +3041,7 @@
     "tmdb_id": 1140648
   },
   {
-    "audio_offset_ms": 1000,
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/jnAfl6GSZbBMigL98RJGbOSk4V1.jpg",
     "release_year": 2000,
@@ -4513,7 +4553,8 @@
     "tmdb_id": 998134
   },
   {
-    "audio_offset_ms": 12500,
+    "audio_offset_ms": 12550,
+    "audio_sync_sig": "f010016a5e3d",
     "has_acoustic_sync": true,
     "poster_path": "/haQSrjFlq30I60UVN1VsB6uRwKM.jpg",
     "release_year": 2019,
@@ -4604,7 +4645,7 @@
     "tmdb_id": 614722
   },
   {
-    "audio_offset_ms": -3600,
+    "audio_offset_ms": -3400,
     "has_acoustic_sync": true,
     "poster_path": "/bsd1ovBNOhYpQElhlZAqpMo51q6.jpg",
     "release_year": 2023,
@@ -4641,6 +4682,7 @@
     "tmdb_id": 1487
   },
   {
+    "audio_offset_ms": -18300,
     "has_acoustic_sync": true,
     "poster_path": "/RCjdqmiz0yT3X16uWfuizg0qHQ.jpg",
     "release_year": 1987,
@@ -4697,6 +4739,7 @@
     "tmdb_id": 574030
   },
   {
+    "audio_offset_ms": 580,
     "has_acoustic_sync": true,
     "poster_path": "/4GFPuL14eXi66V96xBWY73Y9PfR.jpg",
     "release_year": 2018,
@@ -4710,7 +4753,6 @@
     "tmdb_id": 493922
   },
   {
-    "audio_offset_ms": 600,
     "has_acoustic_sync": true,
     "poster_path": "/fr96XzlzsONrQrGfdLMiwtQjott.jpg",
     "release_year": 2024,
@@ -4755,6 +4797,7 @@
     "tmdb_id": 10226
   },
   {
+    "audio_offset_ms": 3000,
     "has_acoustic_sync": true,
     "poster_path": "/qPJzcYR2f1O1uynYBCVPPJuOiAH.jpg",
     "release_year": 2025,
@@ -4793,7 +4836,7 @@
     "tmdb_id": 1430077
   },
   {
-    "audio_offset_ms": -11600,
+    "audio_offset_ms": -11400,
     "has_acoustic_sync": true,
     "poster_path": "/5FXtPtetZaB0giJEqC6mOLBr15A.jpg",
     "release_year": 2016,
@@ -4838,6 +4881,7 @@
     "tmdb_id": 254191
   },
   {
+    "audio_offset_ms": -14550,
     "has_acoustic_sync": true,
     "poster_path": "/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
     "release_year": 2026,
@@ -4851,6 +4895,7 @@
     "tmdb_id": 1058424
   },
   {
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/tjTy6W05mPXXw87IqpjeGNhIcM4.jpg",
     "release_year": 2013,
@@ -4873,6 +4918,7 @@
     "tmdb_id": 653601
   },
   {
+    "audio_offset_ms": 630,
     "has_acoustic_sync": true,
     "poster_path": "/h7dZpJDORYs5c56dydbrLFkEXpE.jpg",
     "release_year": 2020,
@@ -4897,7 +4943,7 @@
     "tmdb_id": 1690
   },
   {
-    "audio_offset_ms": 1200,
+    "audio_offset_ms": 1000,
     "has_acoustic_sync": true,
     "poster_path": "/qB20aiY8Ah3pQikkBxm3j7jQVc8.jpg",
     "release_year": 2007,
@@ -4998,7 +5044,7 @@
     "tmdb_id": 11415
   },
   {
-    "audio_offset_ms": 900,
+    "audio_offset_ms": 600,
     "has_acoustic_sync": true,
     "poster_path": "/29c2qgXmSREosLBevOILEuMWzQC.jpg",
     "release_year": 2003,
@@ -5010,6 +5056,9 @@
     "tmdb_id": 2662
   },
   {
+    "audio_offset_ms": 2280,
+    "audio_sync_sig": "8375b9160eee",
+    "audio_time_scale": 1.04271,
     "has_acoustic_sync": true,
     "poster_path": "/jmRjnbrcP85xV6LBtsVTM1BVOxM.jpg",
     "release_year": 2003,
@@ -5054,8 +5103,8 @@
     "tmdb_id": 11377
   },
   {
-    "audio_offset_ms": 12800,
-    "audio_sync_sig": "20c42e5df85a",
+    "audio_offset_ms": 12810,
+    "audio_sync_sig": "122bbb30dd8e",
     "audio_time_scale": 1.04271,
     "has_acoustic_sync": true,
     "poster_path": "/jPKEeHmUuoDnIaRs6VUqSr4qRGR.jpg",
@@ -5079,6 +5128,7 @@
     "tmdb_id": 449550
   },
   {
+    "audio_offset_ms": 9300,
     "has_acoustic_sync": true,
     "poster_path": "/azyqPCRap3iHCF3jJJIhDei5wzW.jpg",
     "release_year": 2015,
@@ -5090,7 +5140,7 @@
     "tmdb_id": 301846
   },
   {
-    "audio_offset_ms": 26200,
+    "audio_offset_ms": 26240,
     "has_acoustic_sync": true,
     "poster_path": "/tyqD4C2vVKrvP3FkFK0GS9IWbTo.jpg",
     "release_year": 2016,
@@ -5102,7 +5152,7 @@
     "tmdb_id": 376570
   },
   {
-    "audio_offset_ms": -800,
+    "audio_offset_ms": -1480,
     "has_acoustic_sync": true,
     "poster_path": "/fhbiz5BsGUVEZmzPP72SoPlbMz0.jpg",
     "release_year": 2007,
@@ -5160,7 +5210,7 @@
     "tmdb_id": 1083433
   },
   {
-    "audio_offset_ms": 800,
+    "audio_offset_ms": 820,
     "has_acoustic_sync": true,
     "poster_path": "/dQyaJx0SptDqvQcAewAr8FAtLB2.jpg",
     "release_year": 1997,
@@ -5194,6 +5244,7 @@
     "tmdb_id": 524251
   },
   {
+    "audio_offset_ms": -4900,
     "has_acoustic_sync": true,
     "poster_path": "/5ynWWapdl45hJXUh0KIevxSG9JQ.jpg",
     "release_year": 2020,
@@ -5229,7 +5280,7 @@
     "tmdb_id": 2832
   },
   {
-    "audio_offset_ms": 800,
+    "audio_offset_ms": 700,
     "has_acoustic_sync": true,
     "poster_path": "/mCO4gU1lkViGXTkoRBEYrvjDIJu.jpg",
     "release_year": 1999,
@@ -5241,7 +5292,7 @@
     "tmdb_id": 6552
   },
   {
-    "audio_offset_ms": 800,
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/bPCxkrCEGJmaYfvdXj0x3mCLbGr.jpg",
     "release_year": 2024,
@@ -5253,7 +5304,7 @@
     "tmdb_id": 1125311
   },
   {
-    "audio_offset_ms": 7200,
+    "audio_offset_ms": 6800,
     "has_acoustic_sync": true,
     "poster_path": "/zyopv7D5j7cfswG0NYiA14qAdPC.jpg",
     "release_year": 2024,
@@ -5265,6 +5316,7 @@
     "tmdb_id": 1041613
   },
   {
+    "audio_offset_ms": -1700,
     "has_acoustic_sync": true,
     "poster_path": "/dku2KnAPALsi69MnvTV7cXrylWm.jpg",
     "release_year": 2019,
@@ -5287,7 +5339,7 @@
     "tmdb_id": 475220
   },
   {
-    "audio_offset_ms": -3700,
+    "audio_offset_ms": -3900,
     "has_acoustic_sync": true,
     "poster_path": "/msh4tEUzbnEqlHcFOUH4O0Zti8r.jpg",
     "release_year": 1995,
@@ -5299,6 +5351,7 @@
     "tmdb_id": 2654
   },
   {
+    "audio_offset_ms": -4300,
     "has_acoustic_sync": true,
     "poster_path": "/giwVdUy7aj5zIsWQGzX4Idz5uVT.jpg",
     "release_year": 2019,
@@ -5310,6 +5363,7 @@
     "tmdb_id": 523139
   },
   {
+    "audio_offset_ms": -4800,
     "has_acoustic_sync": true,
     "poster_path": "/cWz28oGV3cSajWdziVQbqrYCmnX.jpg",
     "release_year": 2022,
@@ -5321,6 +5375,8 @@
     "tmdb_id": 864370
   },
   {
+    "audio_offset_ms": 26000,
+    "audio_sync_sig": "da1378ddf439",
     "has_acoustic_sync": true,
     "poster_path": "/8j8PLnghBHpDEGfANNh8wc5cT4F.jpg",
     "release_year": 2016,
@@ -5332,6 +5388,8 @@
     "tmdb_id": 241258
   },
   {
+    "audio_offset_ms": 13150,
+    "audio_sync_sig": "89aaad76415f",
     "has_acoustic_sync": true,
     "poster_path": "/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
     "release_year": 2010,
@@ -5366,7 +5424,7 @@
     "tmdb_id": 16395
   },
   {
-    "audio_offset_ms": -6400,
+    "audio_offset_ms": -6380,
     "has_acoustic_sync": true,
     "poster_path": "/dY98PkUAbIGUUg0FhXEcOkbzHIZ.jpg",
     "release_year": 2023,
@@ -5404,7 +5462,7 @@
     "tmdb_id": 1610703
   },
   {
-    "audio_offset_ms": 27000,
+    "audio_offset_ms": 26800,
     "has_acoustic_sync": true,
     "poster_path": "/s5f0FbVAABEnJYKaApWORTxhiFC.jpg",
     "release_year": 2006,
@@ -5525,6 +5583,7 @@
     "tmdb_id": 628
   },
   {
+    "audio_offset_ms": -10400,
     "has_acoustic_sync": true,
     "poster_path": "/5zRiFh5d1hWmYDqcYKz6uSUXKnl.jpg",
     "release_year": 2015,
@@ -5536,7 +5595,7 @@
     "tmdb_id": 333674
   },
   {
-    "audio_offset_ms": -5000,
+    "audio_offset_ms": -5400,
     "has_acoustic_sync": true,
     "poster_path": "/o6ozTBflWXlBje0uxJv4m6s4HTq.jpg",
     "release_year": 2021,
@@ -5548,7 +5607,7 @@
     "tmdb_id": 785752
   },
   {
-    "audio_offset_ms": 18200,
+    "audio_offset_ms": 18310,
     "has_acoustic_sync": true,
     "poster_path": "/dIjwNLwbs3ySlBNmNf6EE0cFIY8.jpg",
     "release_year": 1978,
@@ -5560,6 +5619,8 @@
     "tmdb_id": 11850
   },
   {
+    "audio_offset_ms": -10450,
+    "audio_sync_sig": "338f5f39ebf6",
     "has_acoustic_sync": true,
     "poster_path": "/sIwakdbMGS1krtgendTWpxTY9Hw.jpg",
     "release_year": 2026,
@@ -5586,6 +5647,8 @@
     "tmdb_id": 346364
   },
   {
+    "audio_offset_ms": 100,
+    "audio_sync_sig": "c236803d1a20",
     "has_acoustic_sync": true,
     "poster_path": "/zfE0R94v1E8cuKAerbskfD3VfUt.jpg",
     "release_year": 2019,
@@ -5599,6 +5662,7 @@
     "tmdb_id": 474350
   },
   {
+    "audio_offset_ms": 1300,
     "has_acoustic_sync": true,
     "poster_path": "/rNKJpFMlOZn5zkzBPZxEJrQn5Km.jpg",
     "release_year": 2017,
@@ -5623,7 +5687,7 @@
     "tmdb_id": 1422011
   },
   {
-    "audio_offset_ms": 7600,
+    "audio_offset_ms": 7700,
     "has_acoustic_sync": true,
     "poster_path": "/rV4DQSJq0ESOv7NYUIZG0e0jCux.jpg",
     "release_year": 2025,
@@ -5637,7 +5701,7 @@
     "tmdb_id": 1145221
   },
   {
-    "audio_offset_ms": -1200,
+    "audio_offset_ms": -2150,
     "has_acoustic_sync": true,
     "poster_path": "/iwnQ1JH1wdWrGYkgWySptJ5284A.jpg",
     "release_year": 2015,
@@ -5684,7 +5748,8 @@
     "tmdb_id": 10285
   },
   {
-    "audio_offset_ms": 1000,
+    "audio_offset_ms": 800,
+    "audio_sync_sig": "bf5061902dbb",
     "has_acoustic_sync": true,
     "poster_path": "/ggOND0hfoE0f3K857joSzEeIchb.jpg",
     "release_year": 2001,
@@ -5720,6 +5785,7 @@
     "tmdb_id": 579
   },
   {
+    "audio_offset_ms": 730,
     "has_acoustic_sync": true,
     "poster_path": "/kqDXj53F9paqVGJLGfHtz7giJ3s.jpg",
     "release_year": 1983,
@@ -5731,6 +5797,7 @@
     "tmdb_id": 17692
   },
   {
+    "audio_offset_ms": 1100,
     "has_acoustic_sync": true,
     "poster_path": "/ebYw9tR0iqBzDGA6HVBhtd2xJM3.jpg",
     "release_year": 1987,
@@ -5742,7 +5809,7 @@
     "tmdb_id": 580
   },
   {
-    "audio_offset_ms": 1100,
+    "audio_offset_ms": 700,
     "has_acoustic_sync": true,
     "poster_path": "/g410Y1U1ELbmJG14Zru3UAimm1G.jpg",
     "release_year": 2001,
@@ -5765,7 +5832,6 @@
     "tmdb_id": 55341
   },
   {
-    "audio_offset_ms": 600,
     "has_acoustic_sync": true,
     "poster_path": "/wrkjsGcFJxcQqR56kJUYAEKKg2T.jpg",
     "release_year": 2009,
@@ -5801,6 +5867,7 @@
     "tmdb_id": 203834
   },
   {
+    "audio_offset_ms": 800,
     "has_acoustic_sync": true,
     "poster_path": "/7RwHxhdUNS996JPFNB9a7CJtlwR.jpg",
     "release_year": 2017,
@@ -5868,8 +5935,6 @@
     "tmdb_id": 52274
   },
   {
-    "audio_offset_ms": -29600,
-    "audio_sync_sig": "3adfda7ea2c5",
     "has_acoustic_sync": true,
     "poster_path": "/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg",
     "release_year": 1993,
@@ -5892,6 +5957,7 @@
     "tmdb_id": 135397
   },
   {
+    "audio_sync_sig": "6a4fcf9b1af3",
     "has_acoustic_sync": true,
     "poster_path": "/x2Us3jR6ToMJjbcPbLimYoxf6xr.jpg",
     "release_year": 2018,
@@ -5903,6 +5969,7 @@
     "tmdb_id": 351286
   },
   {
+    "audio_offset_ms": -35600,
     "has_acoustic_sync": true,
     "poster_path": "/uJgdT1boTSP0dDIjdTgGleg71l4.jpg",
     "release_year": 2021,
@@ -5914,7 +5981,7 @@
     "tmdb_id": 597891
   },
   {
-    "audio_offset_ms": 41900,
+    "audio_offset_ms": 42150,
     "has_acoustic_sync": true,
     "poster_path": "/mbGHijUc0C3fcM12l6ro6FgxIvg.jpg",
     "release_year": 2025,
@@ -5963,7 +6030,6 @@
     "tmdb_id": 1412598
   },
   {
-    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/cUC4rUb1Cs2KMaZ6RD4uYUEEwls.jpg",
     "release_year": 2015,
@@ -6052,7 +6118,7 @@
     "tmdb_id": 9825
   },
   {
-    "audio_offset_ms": 800,
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/oSTFMqFpVB4yq9SOIxBp8xZ9jh5.jpg",
     "release_year": 2014,
@@ -6075,6 +6141,7 @@
     "tmdb_id": 938614
   },
   {
+    "audio_offset_ms": 900,
     "has_acoustic_sync": true,
     "poster_path": "/7ulbyPajXTNZkki9AtcLI9YYhc2.jpg",
     "release_year": 2014,
@@ -6122,7 +6189,8 @@
     "tmdb_id": 1304313
   },
   {
-    "audio_offset_ms": -2500,
+    "audio_offset_ms": -2100,
+    "audio_sync_sig": "388fc4b1a83b",
     "has_acoustic_sync": true,
     "poster_path": "/8SZgqIjiCSaRq03SxW1Z6yLfBHf.jpg",
     "release_year": 1993,
@@ -6157,7 +6225,7 @@
   },
   {
     "audio_offset_ms": 1200,
-    "audio_sync_sig": "70764582a897",
+    "audio_sync_sig": "65b5d329f63d",
     "has_acoustic_sync": true,
     "poster_path": "/yyZ7folrZTqEJFD7wUuGf84CmPK.jpg",
     "release_year": 2014,
@@ -6180,6 +6248,8 @@
     "tmdb_id": 41402
   },
   {
+    "audio_offset_ms": -2150,
+    "audio_sync_sig": "a8e282ff9b73",
     "has_acoustic_sync": true,
     "poster_path": "/1WnuPsOam27hTy8xsV748NqmoAA.jpg",
     "release_year": 2008,
@@ -6191,7 +6261,6 @@
     "tmdb_id": 13310
   },
   {
-    "audio_offset_ms": 600,
     "has_acoustic_sync": true,
     "poster_path": "/7X5VhHwDaSLkrDoifRbfvGZJxFP.jpg",
     "release_year": 2014,
@@ -6227,6 +6296,7 @@
     "tmdb_id": 1107568
   },
   {
+    "audio_offset_ms": 800,
     "has_acoustic_sync": true,
     "poster_path": "/wztfli5NgYDgurVgShNflvnyA3Z.jpg",
     "release_year": 2017,
@@ -6252,7 +6322,7 @@
     "tmdb_id": 345911
   },
   {
-    "audio_offset_ms": -4500,
+    "audio_offset_ms": -4700,
     "has_acoustic_sync": true,
     "poster_path": "/na7hmXernwsm59rEBwewJ0mf53m.jpg",
     "release_year": 2017,
@@ -6308,7 +6378,7 @@
     "tmdb_id": 86008
   },
   {
-    "audio_offset_ms": 900,
+    "audio_offset_ms": 800,
     "has_acoustic_sync": true,
     "poster_path": "/1EwNyiiNFd863H4e8nWEzutnZD7.jpg",
     "release_year": 2024,
@@ -6410,7 +6480,7 @@
     "tmdb_id": 670426
   },
   {
-    "audio_offset_ms": 600,
+    "audio_offset_ms": 800,
     "has_acoustic_sync": true,
     "poster_path": "/d9nBoowhjiiYc4FBNtQkPY7c11H.jpg",
     "release_year": 2022,
@@ -6422,7 +6492,7 @@
     "tmdb_id": 536554
   },
   {
-    "audio_offset_ms": 600,
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/oekamLQrwlJjRNmfaBE4llIvkir.jpg",
     "release_year": 2025,
@@ -6447,7 +6517,7 @@
     "tmdb_id": 502416
   },
   {
-    "audio_offset_ms": -6600,
+    "audio_offset_ms": -6520,
     "has_acoustic_sync": true,
     "poster_path": "/hLJJT2vTGPSRKlTOBe68xjQCCob.jpg",
     "release_year": 2024,
@@ -6494,7 +6564,7 @@
     "tmdb_id": 2246
   },
   {
-    "audio_offset_ms": -31600,
+    "audio_offset_ms": -31500,
     "has_acoustic_sync": true,
     "poster_path": "/dGv2BWjzwAz6LB8a8JeRIZL8hSz.jpg",
     "release_year": 2021,
@@ -6506,7 +6576,6 @@
     "tmdb_id": 619778
   },
   {
-    "audio_offset_ms": 700,
     "has_acoustic_sync": true,
     "poster_path": "/eo8BhR8Q5STmWE9sMLsEPagxmy6.jpg",
     "release_year": 2013,
@@ -6544,7 +6613,7 @@
     "tmdb_id": 1465986
   },
   {
-    "audio_offset_ms": -8800,
+    "audio_offset_ms": -8670,
     "has_acoustic_sync": true,
     "poster_path": "/m0yf7J7HsKeK6E81SMRcX8vx6mH.jpg",
     "release_year": 2018,
@@ -6556,7 +6625,7 @@
     "tmdb_id": 460885
   },
   {
-    "audio_offset_ms": -4200,
+    "audio_offset_ms": -4190,
     "has_acoustic_sync": true,
     "poster_path": "/nbDkRvhmbYnHDXkoq0sF0PLeo8j.jpg",
     "release_year": 2012,
@@ -6568,7 +6637,7 @@
     "tmdb_id": 103620
   },
   {
-    "audio_offset_ms": 500,
+    "audio_offset_ms": 600,
     "has_acoustic_sync": true,
     "poster_path": "/iX77zMSqUv2Qt7ToEnN2mmEudEf.jpg",
     "release_year": 2017,
@@ -6580,7 +6649,7 @@
     "tmdb_id": 399366
   },
   {
-    "audio_offset_ms": 700,
+    "audio_offset_ms": 950,
     "has_acoustic_sync": true,
     "poster_path": "/qZseaOw1BgLkJsfiEmNpS1KhH8d.jpg",
     "release_year": 2025,
@@ -7235,7 +7304,7 @@
     "tmdb_id": 242512
   },
   {
-    "audio_offset_ms": 3000,
+    "audio_offset_ms": 2300,
     "has_acoustic_sync": true,
     "poster_path": "/gwynHc2RrOFaplYMMpQRpr3TIA4.jpg",
     "release_year": 2016,
@@ -7486,6 +7555,7 @@
     "tmdb_id": 8913
   },
   {
+    "audio_offset_ms": 500,
     "has_acoustic_sync": false,
     "poster_path": "/eR0uJ0Wje1lYJ4aHEpkcjgIM8d7.jpg",
     "release_year": 1979,
@@ -7622,6 +7692,7 @@
     "tmdb_id": 10306
   },
   {
+    "audio_offset_ms": 400,
     "has_acoustic_sync": false,
     "poster_path": "/4wWMvurzg1AoArX57pqsPWwhps2.jpg",
     "release_year": 2009,
@@ -7644,6 +7715,7 @@
     "tmdb_id": 576004
   },
   {
+    "audio_offset_ms": 8000,
     "has_acoustic_sync": false,
     "poster_path": "/xC9GZeJZ3NagdkGg9nLQx0aPG6J.jpg",
     "release_year": 2020,
@@ -7699,6 +7771,8 @@
     "tmdb_id": 58431
   },
   {
+    "audio_offset_ms": 600,
+    "audio_sync_sig": "51e1f939b467",
     "has_acoustic_sync": false,
     "poster_path": "/8tGM0Vv4X60r6zHDGcpanIrDcdm.jpg",
     "release_year": 2018,
@@ -7710,6 +7784,7 @@
     "tmdb_id": 436373
   },
   {
+    "audio_sync_sig": "8d93569756f5",
     "has_acoustic_sync": false,
     "poster_path": "/rKleYiEj4pFqxedTRWfujLooi84.jpg",
     "release_year": 2026,
@@ -7758,6 +7833,7 @@
     "tmdb_id": 523638
   },
   {
+    "audio_offset_ms": 600,
     "has_acoustic_sync": false,
     "poster_path": "/pKSeyN02R5khphImEIpAdBjQgEP.jpg",
     "release_year": 2008,
@@ -7771,6 +7847,7 @@
     "tmdb_id": 8617
   },
   {
+    "audio_offset_ms": 590,
     "has_acoustic_sync": false,
     "poster_path": "/twTmUKjBBOs9y9ifsKpWbcGOQIz.jpg",
     "release_year": 2012,
@@ -7784,6 +7861,7 @@
     "tmdb_id": 70981
   },
   {
+    "audio_offset_ms": 1200,
     "has_acoustic_sync": false,
     "poster_path": "/yz4QVqPx3h1hD1DfqqQkCq3rmxW.jpg",
     "release_year": 1960,
@@ -7819,6 +7897,7 @@
     "tmdb_id": 670428
   },
   {
+    "audio_offset_ms": 1200,
     "has_acoustic_sync": false,
     "poster_path": "/sJAPRj3vHmjV4z97YK84iDovYlm.jpg",
     "release_year": 1983,
@@ -7854,6 +7933,8 @@
     "tmdb_id": 27324
   },
   {
+    "audio_offset_ms": 103000,
+    "audio_sync_sig": "6b3bba2bad83",
     "has_acoustic_sync": false,
     "poster_path": "/gx7Gej5Srp3E13oqy1Kghtox2VZ.jpg",
     "release_year": 1988,
@@ -7865,6 +7946,7 @@
     "tmdb_id": 26515
   },
   {
+    "audio_offset_ms": 800,
     "has_acoustic_sync": false,
     "poster_path": "/rGfOD8IC1x4PqmnqRuA8KyCckia.jpg",
     "release_year": 2008,
@@ -7876,6 +7958,7 @@
     "tmdb_id": 13812
   },
   {
+    "audio_offset_ms": -13150,
     "has_acoustic_sync": false,
     "poster_path": "/jzaweEESl54ejxo3EE5uNL8lgTn.jpg",
     "release_year": 2010,
@@ -7909,6 +7992,7 @@
     "tmdb_id": 393519
   },
   {
+    "audio_offset_ms": 100,
     "has_acoustic_sync": false,
     "poster_path": "/vIEaIVlV5XRIUVoaptsymIexaL2.jpg",
     "release_year": 1986,
@@ -7931,6 +8015,7 @@
     "tmdb_id": 1694
   },
   {
+    "audio_offset_ms": 620,
     "has_acoustic_sync": false,
     "poster_path": "/oJD9KQFoObZmxAS1je56SIFVNJt.jpg",
     "release_year": 2019,
@@ -8071,6 +8156,7 @@
     "tmdb_id": 1577
   },
   {
+    "audio_offset_ms": 500,
     "has_acoustic_sync": false,
     "poster_path": "/AjZl19aWAE9zb14uCmxfnFDcxgE.jpg",
     "release_year": 2007,
@@ -8141,6 +8227,7 @@
     "tmdb_id": 680493
   },
   {
+    "audio_offset_ms": 20350,
     "has_acoustic_sync": false,
     "poster_path": "/dWXjUGwpwGWWevcnpPuf5QGpKMw.jpg",
     "release_year": 2017,
@@ -8196,6 +8283,7 @@
     "tmdb_id": 14564
   },
   {
+    "audio_offset_ms": 1000,
     "has_acoustic_sync": false,
     "poster_path": "/cZ5U4Ae74g29E02JR5oR98RQhiR.jpg",
     "release_year": 2024,
@@ -8273,6 +8361,7 @@
     "tmdb_id": 257527
   },
   {
+    "audio_offset_ms": 500,
     "has_acoustic_sync": false,
     "poster_path": "/ArNYeeDFLVye7JpqLElYdbE6fOa.jpg",
     "release_year": 2020,
@@ -8330,6 +8419,7 @@
     "tmdb_id": 176
   },
   {
+    "audio_offset_ms": -14900,
     "has_acoustic_sync": false,
     "poster_path": "/qHCZ6LjtmqWDfXXN28TlIC9OppK.jpg",
     "release_year": 2010,
@@ -8341,6 +8431,7 @@
     "tmdb_id": 41439
   },
   {
+    "audio_offset_ms": 500,
     "has_acoustic_sync": false,
     "poster_path": "/gTnaTysN8HsvVQqTRUh8m35mmUA.jpg",
     "release_year": 2005,
@@ -8407,6 +8498,7 @@
     "tmdb_id": 951491
   },
   {
+    "audio_offset_ms": -6190,
     "has_acoustic_sync": false,
     "poster_path": "/nrOtmvhe9gF7RLDeadKyFLciNO8.jpg",
     "release_year": 2020,
@@ -8440,6 +8532,7 @@
     "tmdb_id": 4248
   },
   {
+    "audio_offset_ms": 400,
     "has_acoustic_sync": false,
     "poster_path": "/8dLsax5KSwlCY5uWXETKjud5k6U.jpg",
     "release_year": 2003,
@@ -8486,6 +8579,7 @@
     "tmdb_id": 417384
   },
   {
+    "audio_offset_ms": 12960,
     "has_acoustic_sync": false,
     "poster_path": "/lr9ZIrmuwVmZhpZuTCW8D9g0ZJe.jpg",
     "release_year": 1996,
@@ -8512,6 +8606,7 @@
     "tmdb_id": 646385
   },
   {
+    "audio_offset_ms": 600,
     "has_acoustic_sync": false,
     "poster_path": "/dORlVasiaDkJXTqt9bdH7nFNs6C.jpg",
     "release_year": 1997,
@@ -8536,6 +8631,8 @@
     "tmdb_id": 4234
   },
   {
+    "audio_offset_ms": 510,
+    "audio_sync_sig": "1960f9afd540",
     "has_acoustic_sync": false,
     "poster_path": "/3cf8p2qw9qnsaaFWc64AG6U05eT.jpg",
     "release_year": 2011,
@@ -8547,6 +8644,7 @@
     "tmdb_id": 41446
   },
   {
+    "audio_offset_ms": 550,
     "has_acoustic_sync": false,
     "poster_path": "/jjyuk0edLiW8vOSnlfwWCCLpbh5.jpg",
     "release_year": 2026,
@@ -8585,6 +8683,8 @@
     "tmdb_id": 807
   },
   {
+    "audio_offset_ms": -9100,
+    "audio_sync_sig": "fe3d5f9b38a4",
     "has_acoustic_sync": true,
     "poster_path": "/7gnWZMWPBFBLraWj8L5WcG1eI1u.jpg",
     "release_year": 2021,
@@ -8608,7 +8708,8 @@
     "tmdb_id": 1586
   },
   {
-    "audio_offset_ms": 2800,
+    "audio_offset_ms": 2700,
+    "audio_sync_sig": "d2f02b2680dd",
     "has_acoustic_sync": true,
     "poster_path": "/zbJWVHOtj3ljBzWgL1P8pxP03Up.jpg",
     "release_year": 2026,
@@ -8667,7 +8768,7 @@
     "tmdb_id": 747
   },
   {
-    "audio_offset_ms": -1300,
+    "audio_offset_ms": -900,
     "has_acoustic_sync": true,
     "poster_path": "/i3omY4P6QUzFQlEeclWY92RuXCH.jpg",
     "release_year": 2025,
@@ -8681,8 +8782,8 @@
     "tmdb_id": 937941
   },
   {
-    "audio_offset_ms": 38400,
-    "audio_sync_sig": "44eccb202af0",
+    "audio_offset_ms": 38260,
+    "audio_sync_sig": "a16bb543a66d",
     "audio_time_scale": 1.04167,
     "has_acoustic_sync": true,
     "poster_path": "/7Tq7SrB14r3WpjJQOldbDHQk89J.jpg",
@@ -8706,7 +8807,7 @@
     "tmdb_id": 11324
   },
   {
-    "audio_offset_ms": 1300,
+    "audio_offset_ms": 700,
     "has_acoustic_sync": true,
     "poster_path": "/YtrIdrTxpRhvCnlw43dwOjfLqx.jpg",
     "release_year": 2002,
@@ -8754,7 +8855,7 @@
     "tmdb_id": 17898
   },
   {
-    "audio_offset_ms": -4800,
+    "audio_offset_ms": -4780,
     "has_acoustic_sync": true,
     "poster_path": "/nzx10sca3arCeYBAomHan4Q6wa1.jpg",
     "release_year": 2012,
@@ -8793,7 +8894,8 @@
     "tmdb_id": 1233413
   },
   {
-    "audio_offset_ms": 600,
+    "audio_offset_ms": 750,
+    "audio_sync_sig": "e1d5bdc2dd31",
     "has_acoustic_sync": true,
     "poster_path": "/6lrdc1Nhb7kUViPDhhgfB6jkJQD.jpg",
     "release_year": 2022,
@@ -8849,7 +8951,7 @@
     "tmdb_id": 2668
   },
   {
-    "audio_offset_ms": 1000,
+    "audio_offset_ms": 600,
     "has_acoustic_sync": true,
     "poster_path": "/huSncs4RyvQDBmHjBBYHSBYJbSJ.jpg",
     "release_year": 2018,
@@ -8861,7 +8963,7 @@
     "tmdb_id": 439015
   },
   {
-    "audio_offset_ms": -1900,
+    "audio_offset_ms": -2000,
     "has_acoustic_sync": true,
     "poster_path": "/kW3YriFoOAQZ6AqZhBde770BI3n.jpg",
     "release_year": 2006,
@@ -8884,7 +8986,7 @@
     "tmdb_id": 463602
   },
   {
-    "audio_offset_ms": 800,
+    "audio_offset_ms": 600,
     "has_acoustic_sync": true,
     "poster_path": "/aPqcQwu4VGEewPhagWNncDbJ9Xp.jpg",
     "release_year": 2022,
@@ -8955,7 +9057,6 @@
     "tmdb_id": 35640
   },
   {
-    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/dA4N6uWOnEMgbxXwFX7qX7adzs8.jpg",
     "release_year": 2024,
@@ -8989,6 +9090,7 @@
     "tmdb_id": 10153
   },
   {
+    "audio_offset_ms": 3500,
     "has_acoustic_sync": false,
     "poster_path": "/or6XJBVpcEbIkma0V9zshnbEtx4.jpg",
     "release_year": 2002,
@@ -9000,6 +9102,7 @@
     "tmdb_id": 557
   },
   {
+    "audio_offset_ms": 1200,
     "has_acoustic_sync": true,
     "poster_path": "/aGuvNAaaZuWXYQQ6N2v7DeuP6mB.jpg",
     "release_year": 2004,
@@ -9022,7 +9125,6 @@
     "tmdb_id": 614199
   },
   {
-    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/cTvSDfBuXTZTdRCNduGMANd7VEP.jpg",
     "release_year": 2021,
@@ -9080,6 +9182,7 @@
     "tmdb_id": 653598
   },
   {
+    "audio_offset_ms": -5900,
     "has_acoustic_sync": true,
     "poster_path": "/ghg3kgKDCFcX5ps1BXlgENNd3po.jpg",
     "release_year": 2014,
@@ -9146,7 +9249,7 @@
     "tmdb_id": 542713
   },
   {
-    "audio_offset_ms": 700,
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/t1sIumVCl91XThMoJqUjpERYeAM.jpg",
     "release_year": 2014,
@@ -9227,7 +9330,6 @@
     "tmdb_id": 1029281
   },
   {
-    "audio_offset_ms": -1100,
     "has_acoustic_sync": true,
     "poster_path": "/fYe0FNJNy0EIb8q4JUMLbbSmCth.jpg",
     "release_year": 2025,
@@ -9285,7 +9387,7 @@
     "tmdb_id": 1272
   },
   {
-    "audio_offset_ms": 800,
+    "audio_offset_ms": 760,
     "has_acoustic_sync": true,
     "poster_path": "/pUWIjaMMYJjeBm5bJyE3mIXdQ62.jpg",
     "release_year": 2011,
@@ -9297,7 +9399,6 @@
     "tmdb_id": 37686
   },
   {
-    "audio_offset_ms": 229100,
     "has_acoustic_sync": true,
     "poster_path": "/1HhlR1XbG1cw7dfAq3rme6Qs1lh.jpg",
     "release_year": 2020,
@@ -9355,6 +9456,7 @@
     "tmdb_id": 328252
   },
   {
+    "audio_offset_ms": 500,
     "has_acoustic_sync": true,
     "poster_path": "/xyPPBPkGbZxfS6UM4PjR5bnVfwR.jpg",
     "release_year": 2019,
@@ -9366,6 +9468,7 @@
     "tmdb_id": 463843
   },
   {
+    "audio_offset_ms": 500,
     "has_acoustic_sync": false,
     "poster_path": "/tauZsCSZ9a5IvzBZmsX1sl1vDrQ.jpg",
     "release_year": 1998,
@@ -9377,6 +9480,7 @@
     "tmdb_id": 66892
   },
   {
+    "audio_offset_ms": -3800,
     "has_acoustic_sync": false,
     "poster_path": "/fc4YBCqjfXv8EZpV5MpNsKPW3fY.jpg",
     "release_year": 2015,
@@ -9388,9 +9492,8 @@
     "tmdb_id": 306964
   },
   {
-    "audio_offset_ms": 6800,
-    "audio_sync_sig": "4a7573ee47bf",
-    "audio_time_scale": 1.001,
+    "audio_offset_ms": 8900,
+    "audio_sync_sig": "12cafbe8989e",
     "has_acoustic_sync": true,
     "poster_path": "/kdPMUMJzyYAc4roD52qavX0nLIC.jpg",
     "release_year": 2023,
@@ -9415,7 +9518,7 @@
     "tmdb_id": 92393
   },
   {
-    "audio_offset_ms": 500,
+    "audio_offset_ms": 600,
     "has_acoustic_sync": true,
     "poster_path": "/sS9ePS66VV2HMUPk4pyA5qAyhII.jpg",
     "release_year": 2024,
@@ -9443,7 +9546,7 @@
     "tmdb_id": 1240889
   },
   {
-    "audio_offset_ms": -23800,
+    "audio_offset_ms": -23700,
     "has_acoustic_sync": true,
     "poster_path": "/eMP4F0POBgrB4icn6XgYeLLIrld.jpg",
     "release_year": 2018,
@@ -9466,7 +9569,7 @@
     "tmdb_id": 420634
   },
   {
-    "audio_offset_ms": -10800,
+    "audio_offset_ms": -11100,
     "has_acoustic_sync": true,
     "poster_path": "/qEAlwXbYk6IHA4ztoS2XFFaa7Xo.jpg",
     "release_year": 2022,
@@ -9478,6 +9581,9 @@
     "tmdb_id": 663712
   },
   {
+    "audio_offset_ms": -6500,
+    "audio_sync_sig": "028d24b8fe44",
+    "audio_time_scale": 0.999,
     "has_acoustic_sync": true,
     "poster_path": "/ju10W5gl3PPK3b7TjEmVOZap51I.jpg",
     "release_year": 2024,
@@ -9513,7 +9619,7 @@
     "tmdb_id": 76617
   },
   {
-    "audio_offset_ms": 1000,
+    "audio_offset_ms": 1200,
     "has_acoustic_sync": true,
     "poster_path": "/f5f3TEVst1nHHyqgn7Z3tlwnBIH.jpg",
     "release_year": 2023,
@@ -9583,7 +9689,8 @@
     "tmdb_id": 11449
   },
   {
-    "audio_offset_ms": -3400,
+    "audio_offset_ms": 200,
+    "audio_sync_sig": "0c9a184689fc",
     "has_acoustic_sync": true,
     "poster_path": "/4D246dpe7yy2GvHI2IbpeqkUXry.jpg",
     "release_year": 2005,
@@ -9631,7 +9738,7 @@
     "tmdb_id": 397243
   },
   {
-    "audio_offset_ms": -27800,
+    "audio_offset_ms": -26890,
     "has_acoustic_sync": true,
     "poster_path": "/txmiJkl8su0jkEABLIHZBqVHrTj.jpg",
     "release_year": 2011,
@@ -9667,7 +9774,7 @@
     "tmdb_id": 242224
   },
   {
-    "audio_offset_ms": -5300,
+    "audio_offset_ms": -4900,
     "has_acoustic_sync": true,
     "poster_path": "/uAzKNxGnbK5SL7VF7UeQyZdQLHV.jpg",
     "release_year": 2017,
@@ -9701,6 +9808,9 @@
     "tmdb_id": 414906
   },
   {
+    "audio_offset_ms": -34600,
+    "audio_sync_sig": "b1d26ec51f4b",
+    "audio_time_scale": 0.95904,
     "has_acoustic_sync": true,
     "poster_path": "/fnmYgr4AOOE09zKa7omPW1FWT8K.jpg",
     "release_year": 2012,
@@ -9723,7 +9833,7 @@
     "tmdb_id": 632304
   },
   {
-    "audio_offset_ms": -11000,
+    "audio_offset_ms": -10940,
     "has_acoustic_sync": true,
     "poster_path": "/faJK0dP3S92kQoKtO4LZMjy41kf.jpg",
     "release_year": 2017,
@@ -9748,6 +9858,7 @@
     "tmdb_id": 19204
   },
   {
+    "audio_offset_ms": -1300,
     "has_acoustic_sync": true,
     "poster_path": "/p9ZUzCyy9wRTDuuQexkQ78R2BgF.jpg",
     "release_year": 2022,
@@ -9803,6 +9914,7 @@
     "tmdb_id": 532408
   },
   {
+    "audio_offset_ms": 14400,
     "has_acoustic_sync": true,
     "poster_path": "/1H1y9ZiqNFaLgQiRDDZLA55PviW.jpg",
     "release_year": 2010,
@@ -9814,6 +9926,7 @@
     "tmdb_id": 20504
   },
   {
+    "audio_offset_ms": -1500,
     "has_acoustic_sync": true,
     "poster_path": "/dNtkysYSyE3FcUGbdkooDckD16Y.jpg",
     "release_year": 2014,
@@ -10027,8 +10140,8 @@
     "tmdb_id": 1454741
   },
   {
-    "audio_offset_ms": 500,
-    "audio_sync_sig": "93d8a5be7655",
+    "audio_offset_ms": 600,
+    "audio_sync_sig": "42993f5183ef",
     "audio_time_scale": 0.999,
     "has_acoustic_sync": true,
     "poster_path": "/wVYREutTvI2tmxr6ujrHT704wGF.jpg",
@@ -11991,7 +12104,7 @@
     "tmdb_id": 48171
   },
   {
-    "audio_offset_ms": -11300,
+    "audio_offset_ms": -11600,
     "has_acoustic_sync": true,
     "poster_path": "/kJoFXZPTDwCy5ekrNV1JygBXvnD.jpg",
     "release_year": 2017,
@@ -13206,7 +13319,7 @@
     "tmdb_id": 267806
   },
   {
-    "audio_offset_ms": 700,
+    "audio_offset_ms": 720,
     "has_acoustic_sync": true,
     "poster_path": "/1DdfXaXzi1sJysZ800GOUAwlLR4.jpg",
     "release_year": 2007,
@@ -13254,7 +13367,7 @@
     "tmdb_id": 463684
   },
   {
-    "audio_offset_ms": -10400,
+    "audio_offset_ms": -10600,
     "has_acoustic_sync": true,
     "poster_path": "/2uNW4WbgBXL25BAbXGLnLqX71Sw.jpg",
     "release_year": 2018,
@@ -13266,6 +13379,7 @@
     "tmdb_id": 335983
   },
   {
+    "audio_offset_ms": 460,
     "has_acoustic_sync": true,
     "poster_path": "/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
     "release_year": 2026,
@@ -13279,7 +13393,7 @@
     "tmdb_id": 1283515
   },
   {
-    "audio_offset_ms": 4100,
+    "audio_offset_ms": 4300,
     "has_acoustic_sync": true,
     "poster_path": "/xHP6mYLQKbJY9pg99PGoGKmmBZX.jpg",
     "release_year": 2017,
@@ -13302,6 +13416,7 @@
     "tmdb_id": 624779
   },
   {
+    "audio_offset_ms": 700,
     "has_acoustic_sync": true,
     "poster_path": "/shKGDGrwqmc9x2aTJcQszoXinq0.jpg",
     "release_year": 2025,
@@ -13337,6 +13452,7 @@
     "tmdb_id": 837
   },
   {
+    "audio_offset_ms": 1900,
     "has_acoustic_sync": true,
     "poster_path": "/hDNZHzYy62mOAsby0PTadKQh7so.jpg",
     "release_year": 1995,
@@ -13383,7 +13499,7 @@
     "tmdb_id": 11206
   },
   {
-    "audio_offset_ms": -1400,
+    "audio_offset_ms": -1160,
     "has_acoustic_sync": true,
     "poster_path": "/i8vCO3uszvlfBJVEyuIZVUDlt60.jpg",
     "release_year": 2013,
@@ -13395,6 +13511,7 @@
     "tmdb_id": 82654
   },
   {
+    "audio_offset_ms": -1150,
     "has_acoustic_sync": true,
     "poster_path": "/dXCjoI3jdtBrwPHgVsyNLkl8Rvs.jpg",
     "release_year": 2022,
@@ -13407,7 +13524,6 @@
   },
   {
     "audio_offset_ms": 1500,
-    "audio_sync_sig": "81fff6b65c57",
     "has_acoustic_sync": true,
     "poster_path": "/f8Btwn93gNycI1tFo29Gy1zB5kv.jpg",
     "release_year": 2015,
@@ -13419,6 +13535,7 @@
     "tmdb_id": 291272
   },
   {
+    "audio_offset_ms": -16200,
     "has_acoustic_sync": true,
     "poster_path": "/3Q0rtUfNHFOEnVoRv1pmKaAbZEV.jpg",
     "release_year": 2013,
@@ -13430,6 +13547,7 @@
     "tmdb_id": 159128
   },
   {
+    "audio_offset_ms": 900,
     "has_acoustic_sync": true,
     "poster_path": "/xZqo0yPARmyF8TACVNyaOACkYWG.jpg",
     "release_year": 2026,
@@ -13491,7 +13609,7 @@
     "tmdb_id": 894205
   },
   {
-    "audio_offset_ms": 12400,
+    "audio_offset_ms": 12500,
     "has_acoustic_sync": true,
     "poster_path": "/fS4fdiuJFRZAuMXWSYw8sYi6pLo.jpg",
     "release_year": 2021,
@@ -13619,6 +13737,7 @@
     "tmdb_id": 759071
   },
   {
+    "audio_offset_ms": 1600,
     "has_acoustic_sync": true,
     "poster_path": "/wZQR6hKRUBqHRL4lfECFES68zGF.jpg",
     "release_year": 2018,
@@ -13643,7 +13762,7 @@
     "tmdb_id": 791523
   },
   {
-    "audio_offset_ms": -27600,
+    "audio_offset_ms": -27900,
     "has_acoustic_sync": true,
     "poster_path": "/79JtBWsWmG6zhektBbwq0u8r9pE.jpg",
     "release_year": 2013,
@@ -13655,7 +13774,7 @@
     "tmdb_id": 185460
   },
   {
-    "audio_offset_ms": -1500,
+    "audio_offset_ms": -1470,
     "has_acoustic_sync": true,
     "poster_path": "/keEnkeAvifw8NSEC4f6WsqeLJgF.jpg",
     "release_year": 2021,
@@ -13667,7 +13786,7 @@
     "tmdb_id": 643586
   },
   {
-    "audio_offset_ms": 1000,
+    "audio_offset_ms": 970,
     "has_acoustic_sync": true,
     "poster_path": "/4D9Bby0pNtRUYeI5mNJ3F0mSmXG.jpg",
     "release_year": 2018,
@@ -13679,7 +13798,7 @@
     "tmdb_id": 416234
   },
   {
-    "audio_offset_ms": 800,
+    "audio_offset_ms": 550,
     "has_acoustic_sync": true,
     "poster_path": "/hCHJNA3ZhfwmbMARfj0XqwYI0hC.jpg",
     "release_year": 2007,
@@ -13746,7 +13865,6 @@
     "tmdb_id": 199534
   },
   {
-    "audio_offset_ms": -500,
     "has_acoustic_sync": true,
     "poster_path": "/wpSDzTBfF0Eeo5lzu2w9FTujGqd.jpg",
     "release_year": 2025,

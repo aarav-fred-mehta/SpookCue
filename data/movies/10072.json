@@ -1,16 +1,16 @@
 {
-  "audio_offset_ms": -5000,
+  "audio_offset_ms": -5600,
   "audio_sync_segments": [
     {
-      "offset_ms": -5000,
+      "offset_ms": -5600,
       "start_hash_ms": 0
     },
     {
-      "offset_ms": -8400,
-      "start_hash_ms": 3167800
+      "offset_ms": -8800,
+      "start_hash_ms": 3167500
     }
   ],
-  "audio_sync_sig": "09f3dc8754e2",
+  "audio_sync_sig": "f3d189eeb3b5",
   "release_year": 1987,
   "runtime_minutes": 96,
   "scares": [

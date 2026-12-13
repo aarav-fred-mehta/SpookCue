@@ -1,4 +1,20 @@
 {
+  "audio_offset_ms": -1300,
+  "audio_sync_segments": [
+    {
+      "offset_ms": -1300,
+      "start_hash_ms": 0
+    },
+    {
+      "offset_ms": -40800,
+      "start_hash_ms": 2900000
+    },
+    {
+      "offset_ms": -24300,
+      "start_hash_ms": 4900000
+    }
+  ],
+  "audio_sync_sig": "b2e66f9e9ec7",
   "release_year": 2016,
   "runtime_minutes": 100,
   "scares": [

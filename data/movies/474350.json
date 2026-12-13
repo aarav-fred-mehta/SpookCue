@@ -1,4 +1,26 @@
 {
+  "audio_offset_ms": 100,
+  "audio_sync_segments": [
+    {
+      "offset_ms": 100,
+      "scale": 1.001,
+      "start_hash_ms": 0
+    },
+    {
+      "offset_ms": 1500,
+      "start_hash_ms": 4200000
+    },
+    {
+      "offset_ms": -1750,
+      "start_hash_ms": 4350000
+    },
+    {
+      "offset_ms": 100,
+      "scale": 1.001,
+      "start_hash_ms": 4520000
+    }
+  ],
+  "audio_sync_sig": "c236803d1a20",
   "release_year": 2019,
   "runtime_minutes": 169,
   "scares": [

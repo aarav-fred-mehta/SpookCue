@@ -1,4 +1,24 @@
 {
+  "audio_offset_ms": 103000,
+  "audio_sync_segments": [
+    {
+      "offset_ms": 103000,
+      "start_hash_ms": 0
+    },
+    {
+      "offset_ms": 132000,
+      "start_hash_ms": 2630000
+    },
+    {
+      "offset_ms": 165000,
+      "start_hash_ms": 3350000
+    },
+    {
+      "offset_ms": 183000,
+      "start_hash_ms": 4000000
+    }
+  ],
+  "audio_sync_sig": "6b3bba2bad83",
   "release_year": 1988,
   "runtime_minutes": 86,
   "scares": [

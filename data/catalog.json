@@ -1972,13 +1972,14 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "",
+    "poster_path": "/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
     "release_year": 2026,
     "runtime_minutes": 109,
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Clayface",
     "tmdb_id": 1400940
@@ -2502,7 +2503,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "",
+    "poster_path": "/ex7AuAClgyMn3WqZ3nN9L3VksMM.jpg",
     "release_year": 2022,
     "runtime_minutes": 80,
     "scare_count": 24,
@@ -4786,8 +4787,7 @@
     "scare_count": 19,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Hokum",
     "tmdb_id": 1430077
@@ -6233,7 +6233,9 @@
     "runtime_minutes": 104,
     "scare_count": 8,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Life",
     "tmdb_id": 395992
   },
@@ -6665,7 +6667,9 @@
     "runtime_minutes": 116,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Meg 2: The Trench",
     "tmdb_id": 615656
   },
@@ -8475,7 +8479,9 @@
     "runtime_minutes": 108,
     "scare_count": 8,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Scary Stories to Tell in the Dark",
     "tmdb_id": 417384
   },
@@ -10070,9 +10076,7 @@
     "runtime_minutes": 111,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Conjuring: The Devil Made Me Do It",
     "tmdb_id": 423108
   },
@@ -11949,9 +11953,7 @@
     "runtime_minutes": 115,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Ring",
     "tmdb_id": 565
   },
@@ -13016,7 +13018,7 @@
     "tags": [
       "NEW"
     ],
-    "title": "Undertone",
+    "title": "undertone",
     "tmdb_id": 1480387
   },
   {
@@ -13038,7 +13040,7 @@
     "scare_count": 7,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "Underworld Evolution",
+    "title": "Underworld: Evolution",
     "tmdb_id": 834
   },
   {
@@ -13135,7 +13137,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/xVGfCaTwVdZt3lFqtOVhTDqmG58.jpg",
+    "poster_path": "/iB87cxOXa10ll3eXsLlZjRhM16j.jpg",
     "release_year": 2012,
     "runtime_minutes": 116,
     "scare_count": 7,
@@ -13189,7 +13191,7 @@
     "tags": [
       "NEW"
     ],
-    "title": "V/H/S/Mixtape",
+    "title": "V/H/S/MIXTAPE",
     "tmdb_id": 1742441
   },
   {
@@ -13200,7 +13202,7 @@
     "scare_count": 9,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "V/H/S/Viral",
+    "title": "V/H/S: Viral",
     "tmdb_id": 267806
   },
   {
@@ -13491,7 +13493,7 @@
   {
     "audio_offset_ms": 12400,
     "has_acoustic_sync": true,
-    "poster_path": "/5CGgbgyvmE39Yoqa80GKsgClbQm.jpg",
+    "poster_path": "/fS4fdiuJFRZAuMXWSYw8sYi6pLo.jpg",
     "release_year": 2021,
     "runtime_minutes": 96,
     "scare_count": 21,
@@ -13537,7 +13539,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "/r5FAdQAtgRpHuSI4x5ydvcVHuFz.jpg",
+    "poster_path": "/pawBNlIsnQl4e9wyD02ELAcKbmA.jpg",
     "release_year": 2006,
     "runtime_minutes": 87,
     "scare_count": 14,
@@ -13629,7 +13631,7 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "",
+    "poster_path": "/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
     "release_year": 2026,
     "runtime_minutes": 132,
     "scare_count": 4,

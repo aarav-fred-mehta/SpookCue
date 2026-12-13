@@ -15,13 +15,13 @@
       "type": "minor"
     },
     {
-      "description": "The screen fades out, followed by a cut to a moving truck\u2019s door loudly opening a few seconds later which might startle some viewers.",
+      "description": "The screen fades out, followed by a cut to a moving truck’s door loudly opening a few seconds later which might startle some viewers.",
       "id": "scare_03",
       "resolved_time_ms": 1147000,
       "type": "minor"
     },
     {
-      "description": "Jonathan\u2019s phone suddenly goes off during a quiet scene.",
+      "description": "Jonathan’s phone suddenly goes off during a quiet scene.",
       "id": "scare_04",
       "resolved_time_ms": 1279000,
       "type": "minor"
@@ -109,5 +109,6 @@
   "source_lastmod": "2025-08-30T11:59:33.612Z",
   "sync_type": "audio_hash",
   "title": "White Noise",
-  "tmdb_id": 11804
+  "tmdb_id": 11804,
+  "tmdb_updated_at": "2026-12-13T01:50:29Z"
 }

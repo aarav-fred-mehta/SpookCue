@@ -9,26 +9,26 @@
       "type": "minor"
     },
     {
-      "description": "dinosaur attack",
+      "description": "A Loud Sound Cause the house to Shake",
       "id": "scare_02",
-      "resolved_time_ms": 2765000,
+      "resolved_time_ms": 2767000,
       "type": "minor"
     },
     {
-      "description": "Dinosaur attack",
+      "description": "A Dinosaur attacks a another small Dinosaur",
       "id": "scare_03",
       "resolved_time_ms": 3022000,
       "type": "minor"
     },
     {
-      "description": "Dinosaur attack",
+      "description": "A Dinosaur runs out of the living room & screeches",
       "id": "scare_04",
-      "resolved_time_ms": 4435000,
+      "resolved_time_ms": 3658000,
       "type": "minor"
     }
   ],
   "source": "whenjumpscare",
-  "source_lastmod": "2026-08-16T05:53:42.553Z",
+  "source_lastmod": "2026-12-12T11:11:18.856Z",
   "sync_type": "audio_hash",
   "title": "The End of Oak Street",
   "tmdb_id": 1101383,

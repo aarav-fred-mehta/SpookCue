@@ -13,10 +13,16 @@
       "id": "scare_02",
       "resolved_time_ms": 4956000,
       "type": "minor"
+    },
+    {
+      "description": "Crew suddenly jumps out from  around the corner",
+      "id": "scare_03",
+      "resolved_time_ms": 6072000,
+      "type": "minor"
     }
   ],
   "source": "whenjumpscare",
-  "source_lastmod": "2026-11-13T14:49:39.149Z",
+  "source_lastmod": "2026-12-12T10:33:17.121Z",
   "sync_type": "audio_hash",
   "title": "Verity",
   "tmdb_id": 1283515

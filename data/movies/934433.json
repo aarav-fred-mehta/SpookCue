@@ -57,50 +57,56 @@
       "type": "minor"
     },
     {
-      "description": "Ethan touches Mindy’s shoulder with a clear lack of manner.",
+      "description": "Ghostface bust through the door to attack.",
       "id": "scare_10",
+      "resolved_time_ms": 4746000,
+      "type": "minor"
+    },
+    {
+      "description": "Ethan touches Mindy’s shoulder with a clear lack of manner.",
+      "id": "scare_11",
       "resolved_time_ms": 5094000,
       "type": "minor"
     },
     {
       "description": "A man with a ghostface costume jumps in front of the camera.",
-      "id": "scare_11",
+      "id": "scare_12",
       "resolved_time_ms": 5244000,
       "type": "minor"
     },
     {
       "description": "The light flickers, then the killer appears in front of Mindy.",
-      "id": "scare_12",
+      "id": "scare_13",
       "resolved_time_ms": 5398000,
       "type": "minor"
     },
     {
       "description": "Sam’s phone suddenly rings during a quiet scene.",
-      "id": "scare_13",
+      "id": "scare_14",
       "resolved_time_ms": 5654000,
       "type": "minor"
     },
     {
       "description": "Ghostface stabs Tara.",
-      "id": "scare_14",
+      "id": "scare_15",
       "resolved_time_ms": 5764000,
       "type": "minor"
     },
     {
       "description": "Ethan, back from the dead, runs into the room screaming.",
-      "id": "scare_15",
+      "id": "scare_16",
       "resolved_time_ms": 6781000,
       "type": "minor"
     },
     {
       "description": "Ghostface quickly flashes on screen before the credits roll.",
-      "id": "scare_16",
+      "id": "scare_17",
       "resolved_time_ms": 6984000,
       "type": "minor"
     }
   ],
   "source": "whenjumpscare",
-  "source_lastmod": "2026-07-06T02:41:24.477Z",
+  "source_lastmod": "2026-12-12T11:13:26.330Z",
   "sync_type": "audio_hash",
   "title": "Scream VI",
   "tmdb_id": 934433,

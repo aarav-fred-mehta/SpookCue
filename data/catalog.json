@@ -1971,6 +1971,19 @@
     "tmdb_id": 8769
   },
   {
+    "has_acoustic_sync": false,
+    "poster_path": "",
+    "release_year": 2026,
+    "runtime_minutes": 109,
+    "scare_count": 3,
+    "sync_type": "audio_hash",
+    "tags": [
+      "NEW"
+    ],
+    "title": "Clayface",
+    "tmdb_id": 1400940
+  },
+  {
     "has_acoustic_sync": true,
     "poster_path": "/47IXH2iEWwX0F7vIyGXaKQ0psBG.jpg",
     "release_year": 2018,
@@ -2486,6 +2499,19 @@
     "tags": [],
     "title": "Darkness Falls",
     "tmdb_id": 10727
+  },
+  {
+    "has_acoustic_sync": false,
+    "poster_path": "",
+    "release_year": 2022,
+    "runtime_minutes": 80,
+    "scare_count": 24,
+    "sync_type": "audio_hash",
+    "tags": [
+      "HOT"
+    ],
+    "title": "Dashcam",
+    "tmdb_id": 858015
   },
   {
     "has_acoustic_sync": true,
@@ -8009,7 +8035,7 @@
     "poster_path": "/gAgWJhUSQWCgtKR8170nMkYlBda.jpg",
     "release_year": 2026,
     "runtime_minutes": 94,
-    "scare_count": 13,
+    "scare_count": 14,
     "sync_type": "audio_hash",
     "tags": [
       "NEW",
@@ -8533,7 +8559,7 @@
     "poster_path": "/wDWwtvkRRlgTiUr6TyLSMX8FCuZ.jpg",
     "release_year": 2023,
     "runtime_minutes": 123,
-    "scare_count": 16,
+    "scare_count": 17,
     "sync_type": "audio_hash",
     "tags": [
       "HOT"
@@ -13242,7 +13268,7 @@
     "poster_path": "/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
     "release_year": 2026,
     "runtime_minutes": 117,
-    "scare_count": 2,
+    "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
       "NEW"
@@ -13600,6 +13626,19 @@
     "tags": [],
     "title": "Wildling",
     "tmdb_id": 362826
+  },
+  {
+    "has_acoustic_sync": false,
+    "poster_path": "",
+    "release_year": 2026,
+    "runtime_minutes": 132,
+    "scare_count": 4,
+    "sync_type": "audio_hash",
+    "tags": [
+      "NEW"
+    ],
+    "title": "Wildwood",
+    "tmdb_id": 791523
   },
   {
     "audio_offset_ms": -27600,

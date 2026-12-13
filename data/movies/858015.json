@@ -1,0 +1,155 @@
+{
+  "release_year": 2022,
+  "runtime_minutes": 80,
+  "scares": [
+    {
+      "description": "Someone throws themselves against the door",
+      "id": "scare_01",
+      "resolved_time_ms": 1450000,
+      "type": "minor"
+    },
+    {
+      "description": "The woman is thrown",
+      "id": "scare_02",
+      "resolved_time_ms": 1492000,
+      "type": "minor"
+    },
+    {
+      "description": "The woman grabs Annie's legs, making her fall",
+      "id": "scare_03",
+      "resolved_time_ms": 1513000,
+      "type": "minor"
+    },
+    {
+      "description": "Annie turns around to see Angela back in the car",
+      "id": "scare_04",
+      "resolved_time_ms": 1555000,
+      "type": "minor"
+    },
+    {
+      "description": "A thud is heard",
+      "id": "scare_05",
+      "resolved_time_ms": 1725000,
+      "type": "minor"
+    },
+    {
+      "description": "Another thud",
+      "id": "scare_06",
+      "resolved_time_ms": 1735000,
+      "type": "minor"
+    },
+    {
+      "description": "Stretch suddenly grabs the camera",
+      "id": "scare_07",
+      "resolved_time_ms": 1921000,
+      "type": "minor"
+    },
+    {
+      "description": "Someone fires a shot",
+      "id": "scare_08",
+      "resolved_time_ms": 1939000,
+      "type": "minor"
+    },
+    {
+      "description": "The car explodes",
+      "id": "scare_09",
+      "resolved_time_ms": 2371000,
+      "type": "minor"
+    },
+    {
+      "description": "Angela suddenly appears",
+      "id": "scare_10",
+      "resolved_time_ms": 2409000,
+      "type": "minor"
+    },
+    {
+      "description": "The airbag inflates",
+      "id": "scare_11",
+      "resolved_time_ms": 2448000,
+      "type": "minor"
+    },
+    {
+      "description": "Angela lunges at Annie",
+      "id": "scare_12",
+      "resolved_time_ms": 2587000,
+      "type": "major"
+    },
+    {
+      "description": "Stretch is pulled away",
+      "id": "scare_13",
+      "resolved_time_ms": 2990000,
+      "type": "minor"
+    },
+    {
+      "description": "Annie punches Stretch",
+      "id": "scare_14",
+      "resolved_time_ms": 3228000,
+      "type": "minor"
+    },
+    {
+      "description": "Angela can be seen behind Stretch, startling them",
+      "id": "scare_15",
+      "resolved_time_ms": 3238000,
+      "type": "major"
+    },
+    {
+      "description": "Angela breaks the glass, attacking Stretch",
+      "id": "scare_16",
+      "resolved_time_ms": 3323000,
+      "type": "major"
+    },
+    {
+      "description": "Annie is suddenly grabbed, accompanied with a loud noise",
+      "id": "scare_17",
+      "resolved_time_ms": 3438000,
+      "type": "major"
+    },
+    {
+      "description": "The car crashes against the ground",
+      "id": "scare_18",
+      "resolved_time_ms": 3476000,
+      "type": "minor"
+    },
+    {
+      "description": "Angela attacks Annie",
+      "id": "scare_19",
+      "resolved_time_ms": 3739000,
+      "type": "minor"
+    },
+    {
+      "description": "Annie cuts Angela's mouth, making her spit lots of blood",
+      "id": "scare_20",
+      "resolved_time_ms": 3757000,
+      "type": "minor"
+    },
+    {
+      "description": "Hands suddenly come out of Angela's mouth",
+      "id": "scare_21",
+      "resolved_time_ms": 3773000,
+      "type": "major"
+    },
+    {
+      "description": "The monster suddenly appears",
+      "id": "scare_22",
+      "resolved_time_ms": 3845000,
+      "type": "minor"
+    },
+    {
+      "description": "The monster's hand appears",
+      "id": "scare_23",
+      "resolved_time_ms": 3926000,
+      "type": "minor"
+    },
+    {
+      "description": "The monster tries to attack Annie",
+      "id": "scare_24",
+      "resolved_time_ms": 3948000,
+      "type": "minor"
+    }
+  ],
+  "source": "whenjumpscare",
+  "source_lastmod": "2026-12-12T10:54:18.964Z",
+  "sync_type": "audio_hash",
+  "title": "Dashcam",
+  "tmdb_id": 858015
+}

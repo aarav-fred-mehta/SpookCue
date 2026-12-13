@@ -18,10 +18,10 @@
       "description": "Something suddenly comes flying out of the door",
       "id": "scare_03",
       "resolved_time_ms": 1617000,
-      "type": "minor"
+      "type": "major"
     },
     {
-      "description": "Scott puts his hand on Chris\u2019s shoulder.",
+      "description": "Scott puts his hand on Chris’s shoulder.",
       "id": "scare_04",
       "resolved_time_ms": 1805000,
       "type": "minor"
@@ -51,7 +51,7 @@
       "type": "minor"
     },
     {
-      "description": "An axe lands in Carly\u2019s face.",
+      "description": "An axe lands in Carly’s face.",
       "id": "scare_09",
       "resolved_time_ms": 3520000,
       "type": "minor"
@@ -94,7 +94,7 @@
     }
   ],
   "source": "whenjumpscare",
-  "source_lastmod": "2026-09-21T16:29:29.294Z",
+  "source_lastmod": "2026-12-12T11:07:22.654Z",
   "sync_type": "audio_hash",
   "title": "Wrong Turn",
   "tmdb_id": 9902

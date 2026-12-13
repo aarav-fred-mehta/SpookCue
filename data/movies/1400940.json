@@ -1,0 +1,29 @@
+{
+  "release_year": 2026,
+  "runtime_minutes": 109,
+  "scares": [
+    {
+      "description": "Matt gets hit by a car.",
+      "id": "scare_01",
+      "resolved_time_ms": 2050000,
+      "type": "minor"
+    },
+    {
+      "description": "Matt turns around and his face is Frank's",
+      "id": "scare_02",
+      "resolved_time_ms": 3080000,
+      "type": "minor"
+    },
+    {
+      "description": "Caitlin suddenly gasps at the sight of Matt's disfigured face.",
+      "id": "scare_03",
+      "resolved_time_ms": 4176000,
+      "type": "minor"
+    }
+  ],
+  "source": "whenjumpscare",
+  "source_lastmod": "2026-12-12T11:51:05.372Z",
+  "sync_type": "audio_hash",
+  "title": "Clayface",
+  "tmdb_id": 1400940
+}

@@ -1,0 +1,35 @@
+{
+  "release_year": 2026,
+  "runtime_minutes": 132,
+  "scares": [
+    {
+      "description": "The coyote appears.",
+      "id": "scare_01",
+      "resolved_time_ms": 1257000,
+      "type": "minor"
+    },
+    {
+      "description": "The General suddenly lands on the front of the truck.",
+      "id": "scare_02",
+      "resolved_time_ms": 1365000,
+      "type": "minor"
+    },
+    {
+      "description": "The General is suddenly struck by an arrow. Not really a jumpscare but still unexpected.",
+      "id": "scare_03",
+      "resolved_time_ms": 3444000,
+      "type": "minor"
+    },
+    {
+      "description": "The crow snaps at Prue's dad.",
+      "id": "scare_04",
+      "resolved_time_ms": 4519000,
+      "type": "minor"
+    }
+  ],
+  "source": "whenjumpscare",
+  "source_lastmod": "2026-12-12T11:51:31.288Z",
+  "sync_type": "audio_hash",
+  "title": "Wildwood",
+  "tmdb_id": 791523
+}

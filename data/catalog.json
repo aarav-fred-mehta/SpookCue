@@ -583,7 +583,9 @@
     "runtime_minutes": 114,
     "scare_count": 14,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Alien³",
     "tmdb_id": 8077
   },
@@ -1193,7 +1195,9 @@
     "runtime_minutes": 124,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Bird Box",
     "tmdb_id": 405774
   },
@@ -4828,8 +4832,7 @@
     "scare_count": 19,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Hokum",
     "tmdb_id": 1430077
@@ -5577,9 +5580,7 @@
     "runtime_minutes": 123,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Interview with the Vampire",
     "tmdb_id": 628
   },
@@ -7134,9 +7135,7 @@
     "runtime_minutes": 133,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Nosferatu",
     "tmdb_id": 426063
   },
@@ -7711,7 +7710,9 @@
     "runtime_minutes": 98,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Porno",
     "tmdb_id": 576004
   },
@@ -7855,7 +7856,9 @@
     "runtime_minutes": 124,
     "scare_count": 7,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Prometheus",
     "tmdb_id": 70981
   },
@@ -11826,9 +11829,7 @@
     "runtime_minutes": 101,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Others",
     "tmdb_id": 1933
   },
@@ -12067,9 +12068,7 @@
     "runtime_minutes": 115,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Ring",
     "tmdb_id": 565
   },
@@ -13266,7 +13265,9 @@
     "runtime_minutes": 116,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Us",
     "tmdb_id": 458723
   },
@@ -13385,9 +13386,7 @@
     "runtime_minutes": 132,
     "scare_count": 3,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Van Helsing",
     "tmdb_id": 7131
   },
@@ -14052,9 +14051,7 @@
     "runtime_minutes": 88,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Zombieland",
     "tmdb_id": 19908
   },

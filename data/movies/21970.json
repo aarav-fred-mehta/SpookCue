@@ -1,4 +1,37 @@
 {
+  "audio_offset_ms": 32500,
+  "audio_sync_segments": [
+    {
+      "end_hash_ms": 550000,
+      "offset_ms": 17000,
+      "start_hash_ms": 0
+    },
+    {
+      "end_hash_ms": 755000,
+      "offset_ms": 30000,
+      "start_hash_ms": 550001
+    },
+    {
+      "end_hash_ms": 900000,
+      "offset_ms": 33000,
+      "start_hash_ms": 755001
+    },
+    {
+      "end_hash_ms": 1250000,
+      "offset_ms": 28500,
+      "start_hash_ms": 900001
+    },
+    {
+      "end_hash_ms": 2000000,
+      "offset_ms": 38200,
+      "start_hash_ms": 1250001
+    },
+    {
+      "offset_ms": 32500,
+      "start_hash_ms": 2000001
+    }
+  ],
+  "audio_sync_sig": "702a824cb113",
   "release_year": 1980,
   "runtime_minutes": 83,
   "scares": [

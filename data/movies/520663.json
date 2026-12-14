@@ -1,22 +1,22 @@
 {
-  "audio_offset_ms": 3600,
+  "audio_offset_ms": -1410,
   "audio_sync_segments": [
     {
-      "end_hash_ms": 4000000,
-      "offset_ms": 3600,
+      "end_hash_ms": 3994990,
+      "offset_ms": -1410,
       "start_hash_ms": 0
     },
     {
-      "end_hash_ms": 4800000,
-      "offset_ms": 4750,
-      "start_hash_ms": 4000001
+      "end_hash_ms": 4794990,
+      "offset_ms": -260,
+      "start_hash_ms": 3994991
     },
     {
-      "offset_ms": -11200,
-      "start_hash_ms": 4800001
+      "offset_ms": -16210,
+      "start_hash_ms": 4794991
     }
   ],
-  "audio_sync_sig": "a2eff3e887c0",
+  "audio_sync_sig": "054e54959763",
   "release_year": 2021,
   "runtime_minutes": 100,
   "scares": [

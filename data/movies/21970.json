@@ -1,5 +1,5 @@
 {
-  "audio_offset_ms": 32500,
+  "audio_offset_ms": 70400,
   "audio_sync_segments": [
     {
       "end_hash_ms": 550000,
@@ -12,26 +12,46 @@
       "start_hash_ms": 550001
     },
     {
-      "end_hash_ms": 900000,
+      "end_hash_ms": 950000,
       "offset_ms": 33000,
       "start_hash_ms": 755001
     },
     {
-      "end_hash_ms": 1250000,
-      "offset_ms": 28500,
-      "start_hash_ms": 900001
+      "end_hash_ms": 1300000,
+      "offset_ms": 66500,
+      "start_hash_ms": 950001
     },
     {
-      "end_hash_ms": 2000000,
-      "offset_ms": 38200,
-      "start_hash_ms": 1250001
+      "end_hash_ms": 1483000,
+      "offset_ms": 60750,
+      "start_hash_ms": 1300001
     },
     {
-      "offset_ms": 32500,
-      "start_hash_ms": 2000001
+      "end_hash_ms": 1620000,
+      "offset_ms": 62250,
+      "start_hash_ms": 1483001
+    },
+    {
+      "end_hash_ms": 2100000,
+      "offset_ms": 74000,
+      "start_hash_ms": 1620001
+    },
+    {
+      "end_hash_ms": 2650000,
+      "offset_ms": 102400,
+      "start_hash_ms": 2100001
+    },
+    {
+      "end_hash_ms": 2980000,
+      "offset_ms": 166000,
+      "start_hash_ms": 2650001
+    },
+    {
+      "offset_ms": 70400,
+      "start_hash_ms": 2980001
     }
   ],
-  "audio_sync_sig": "702a824cb113",
+  "audio_sync_sig": "d5b18cbba905",
   "release_year": 1980,
   "runtime_minutes": 83,
   "scares": [

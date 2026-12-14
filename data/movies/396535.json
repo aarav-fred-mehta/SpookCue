@@ -12,11 +12,16 @@
       "start_hash_ms": 1000001
     },
     {
-      "offset_ms": 1100,
+      "end_hash_ms": 6000000,
+      "offset_ms": 2500,
       "start_hash_ms": 3500001
+    },
+    {
+      "offset_ms": 1100,
+      "start_hash_ms": 6000001
     }
   ],
-  "audio_sync_sig": "18f2dfefbeed",
+  "audio_sync_sig": "3c30331594f7",
   "release_year": 2016,
   "runtime_minutes": 118,
   "scares": [

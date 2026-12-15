@@ -1,4 +1,17 @@
 {
+  "audio_offset_ms": 1900,
+  "audio_sync_segments": [
+    {
+      "end_hash_ms": 3980900,
+      "offset_ms": 1900,
+      "start_hash_ms": 0
+    },
+    {
+      "offset_ms": 177900,
+      "start_hash_ms": 4068900
+    }
+  ],
+  "audio_sync_sig": "004cd41b6c33",
   "release_year": 2026,
   "runtime_minutes": 94,
   "scares": [

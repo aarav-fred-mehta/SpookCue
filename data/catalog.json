@@ -1195,9 +1195,7 @@
     "runtime_minutes": 124,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Bird Box",
     "tmdb_id": 405774
   },
@@ -1574,8 +1572,7 @@
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Bring Her Back",
     "tmdb_id": 1151031
@@ -4832,7 +4829,8 @@
     "scare_count": 19,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Hokum",
     "tmdb_id": 1430077
@@ -5840,7 +5838,9 @@
     "runtime_minutes": 107,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Jennifer's Body",
     "tmdb_id": 19994
   },
@@ -7514,7 +7514,9 @@
     "runtime_minutes": 102,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Pearl",
     "tmdb_id": 949423
   },
@@ -7895,7 +7897,9 @@
     "runtime_minutes": 109,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Psycho",
     "tmdb_id": 539
   },
@@ -8982,7 +8986,9 @@
     "runtime_minutes": 105,
     "scare_count": 1,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Sleepy Hollow",
     "tmdb_id": 2668
   },
@@ -13306,9 +13312,7 @@
     "runtime_minutes": 116,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Us",
     "tmdb_id": 458723
   },
@@ -13672,7 +13676,8 @@
     "scare_count": 9,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Weapons",
     "tmdb_id": 1078605

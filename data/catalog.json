@@ -583,9 +583,7 @@
     "runtime_minutes": 114,
     "scare_count": 14,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Alien³",
     "tmdb_id": 8077
   },
@@ -1572,7 +1570,8 @@
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Bring Her Back",
     "tmdb_id": 1151031
@@ -4758,7 +4757,9 @@
     "runtime_minutes": 111,
     "scare_count": 8,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Heretic",
     "tmdb_id": 1138194
   },
@@ -7883,9 +7884,7 @@
     "runtime_minutes": 124,
     "scare_count": 7,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Prometheus",
     "tmdb_id": 70981
   },
@@ -12690,7 +12689,9 @@
     "runtime_minutes": 156,
     "scare_count": 5,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Wailing",
     "tmdb_id": 293670
   },

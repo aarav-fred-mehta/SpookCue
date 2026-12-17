@@ -1,4 +1,17 @@
 {
+  "audio_offset_ms": -25000,
+  "audio_sync_segments": [
+    {
+      "end_hash_ms": 1050000,
+      "offset_ms": -25000,
+      "start_hash_ms": 0
+    },
+    {
+      "offset_ms": -26000,
+      "start_hash_ms": 1050000
+    }
+  ],
+  "audio_sync_sig": "c2bc30d43edb",
   "release_year": 2022,
   "runtime_minutes": 102,
   "scares": [

@@ -1,4 +1,62 @@
 {
+  "audio_offset_ms": 25250,
+  "audio_sync_segments": [
+    {
+      "end_hash_ms": 550000,
+      "offset_ms": 22800,
+      "start_hash_ms": 0
+    },
+    {
+      "end_hash_ms": 710000,
+      "offset_ms": 23500,
+      "start_hash_ms": 550000
+    },
+    {
+      "end_hash_ms": 1300000,
+      "offset_ms": 25250,
+      "start_hash_ms": 710000
+    },
+    {
+      "end_hash_ms": 1805000,
+      "offset_ms": 110800,
+      "start_hash_ms": 1300000
+    },
+    {
+      "end_hash_ms": 2300000,
+      "offset_ms": 109800,
+      "start_hash_ms": 1805000
+    },
+    {
+      "end_hash_ms": 2950000,
+      "offset_ms": 113400,
+      "start_hash_ms": 2300000
+    },
+    {
+      "end_hash_ms": 3400000,
+      "offset_ms": 118600,
+      "start_hash_ms": 2950000
+    },
+    {
+      "end_hash_ms": 4400000,
+      "offset_ms": 117500,
+      "start_hash_ms": 3400000
+    },
+    {
+      "end_hash_ms": 5100000,
+      "offset_ms": 116500,
+      "start_hash_ms": 4400000
+    },
+    {
+      "end_hash_ms": 5260000,
+      "offset_ms": 116100,
+      "start_hash_ms": 5100000
+    },
+    {
+      "offset_ms": 25400,
+      "start_hash_ms": 5260000
+    }
+  ],
+  "audio_sync_sig": "0d495bbda3c9",
   "release_year": 2018,
   "runtime_minutes": 110,
   "scares": [

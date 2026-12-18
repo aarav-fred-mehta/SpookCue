@@ -1,0 +1,65 @@
+{
+  "release_year": 1990,
+  "runtime_minutes": 84,
+  "scares": [
+    {
+      "description": "Chucky points a gun at a man's head",
+      "id": "scare_01",
+      "resolved_time_ms": 1096000,
+      "type": "minor"
+    },
+    {
+      "description": "Chucky appears in the door keyhole",
+      "id": "scare_02",
+      "resolved_time_ms": 2194000,
+      "type": "major"
+    },
+    {
+      "description": "A ball lands on the teacher's back.",
+      "id": "scare_03",
+      "resolved_time_ms": 2293000,
+      "type": "minor"
+    },
+    {
+      "description": "Chucky attacks the teacher",
+      "id": "scare_04",
+      "resolved_time_ms": 2304000,
+      "type": "major"
+    },
+    {
+      "description": "Chucky attacks Andy",
+      "id": "scare_05",
+      "resolved_time_ms": 2751000,
+      "type": "major"
+    },
+    {
+      "description": "Chucky appears behind Kyle with a knife.",
+      "id": "scare_06",
+      "resolved_time_ms": 3589000,
+      "type": "major"
+    },
+    {
+      "description": "Chucky cuts the worker's face",
+      "id": "scare_07",
+      "resolved_time_ms": 4457000,
+      "type": "minor"
+    },
+    {
+      "description": "The worker's body strikes Kyle",
+      "id": "scare_08",
+      "resolved_time_ms": 4625000,
+      "type": "minor"
+    },
+    {
+      "description": "Chucky jumps out suddenly",
+      "id": "scare_09",
+      "resolved_time_ms": 4739000,
+      "type": "major"
+    }
+  ],
+  "source": "whenjumpscare",
+  "source_lastmod": "2026-12-17T07:25:53.776Z",
+  "sync_type": "audio_hash",
+  "title": "Child's Play 2",
+  "tmdb_id": 11186
+}

@@ -221,7 +221,7 @@
     "scare_count": 16,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "[REC]\u00b2",
+    "title": "[REC]²",
     "tmdb_id": 10664
   },
   {
@@ -232,7 +232,7 @@
     "scare_count": 14,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "[REC]\u00b3 Genesis",
+    "title": "[REC]³ Genesis",
     "tmdb_id": 80280
   },
   {
@@ -243,7 +243,7 @@
     "scare_count": 7,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "[REC]\u2074 Apocalypse",
+    "title": "[REC]⁴ Apocalypse",
     "tmdb_id": 185341
   },
   {
@@ -582,7 +582,7 @@
     "scare_count": 14,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "Alien\u00b3",
+    "title": "Alien³",
     "tmdb_id": 8077
   },
   {
@@ -1181,7 +1181,7 @@
     "tags": [
       "NEW"
     ],
-    "title": "Beware Boi\u00fana",
+    "title": "Beware Boiúna",
     "tmdb_id": 1244523
   },
   {
@@ -1946,6 +1946,17 @@
     "tags": [],
     "title": "Child's Play",
     "tmdb_id": 533642
+  },
+  {
+    "has_acoustic_sync": false,
+    "poster_path": "",
+    "release_year": 1990,
+    "runtime_minutes": 84,
+    "scare_count": 9,
+    "sync_type": "audio_hash",
+    "tags": [],
+    "title": "Child's Play 2",
+    "tmdb_id": 11186
   },
   {
     "has_acoustic_sync": false,
@@ -6836,7 +6847,7 @@
     "tags": [
       "NEW"
     ],
-    "title": "Monkey\u2019s Magic Merry Go Round",
+    "title": "Monkey’s Magic Merry Go Round",
     "tmdb_id": 1314829
   },
   {

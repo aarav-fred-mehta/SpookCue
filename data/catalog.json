@@ -5587,9 +5587,7 @@
     "runtime_minutes": 123,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Interview with the Vampire",
     "tmdb_id": 628
   },
@@ -7533,7 +7531,9 @@
     "runtime_minutes": 102,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Pearl",
     "tmdb_id": 949423
   },
@@ -7753,7 +7753,9 @@
     "runtime_minutes": 98,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Porno",
     "tmdb_id": 576004
   },
@@ -8820,9 +8822,7 @@
     "runtime_minutes": 99,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Shaun of the Dead",
     "tmdb_id": 747
   },

@@ -85,7 +85,9 @@
     "runtime_minutes": 113,
     "scare_count": 10,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "28 Days Later",
     "tmdb_id": 170
   },
@@ -3513,9 +3515,7 @@
     "runtime_minutes": 98,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Final Destination",
     "tmdb_id": 9532
   },
@@ -5586,7 +5586,9 @@
     "runtime_minutes": 123,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Interview with the Vampire",
     "tmdb_id": 628
   },
@@ -6744,9 +6746,7 @@
     "runtime_minutes": 116,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Meg 2: The Trench",
     "tmdb_id": 615656
   },
@@ -8815,7 +8815,9 @@
     "runtime_minutes": 99,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Shaun of the Dead",
     "tmdb_id": 747
   },
@@ -8998,9 +9000,7 @@
     "runtime_minutes": 105,
     "scare_count": 1,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Sleepy Hollow",
     "tmdb_id": 2668
   },

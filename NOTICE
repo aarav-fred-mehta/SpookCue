@@ -1,0 +1,66 @@
+SpookCue Third-Party Notices & Attributions
+=============================================
+
+SpookCue source code is licensed under the MIT License (see LICENSE).
+Copyright (c) 2026 Aarav Mehta.
+
+Third-party data, trademarks, algorithms, and libraries remain the property
+of their respective owners and are governed by their own licenses and terms.
+
+
+Data Sources & APIs
+-------------------
+
+1. The Movie Database (TMDB) — https://www.themoviedb.org/
+   "This product uses the TMDB API but is not endorsed or certified by TMDB."
+   - Metadata (titles, release years, runtimes, poster paths, tags) is used
+     solely under TMDB's non-commercial API Terms of Use.
+   - The official TMDB logo asset (app/src/main/res/drawable/ic_tmdb_logo.xml)
+     is reproduced verbatim from TMDB's official brand kit (blue_square_2)
+     without altering aspect ratio, rotation, or colors.
+   - Cached metadata is refreshed every 150 days to stay safely within TMDB's
+     6-month cache retention limit.
+
+2. WhenJumpScare — https://www.whenjumpscare.com/
+   Jump scare timestamps, severity markers (major/minor), and descriptions
+   referenced by this non-commercial hobby project originate from the
+   community-maintained database at WhenJumpScare.
+   - All automated access uses an honest User-Agent (SpookCueBot/0.1), respects
+     robots.txt and Crawl-delay directives, and stops on HTTP 403 without bypass.
+   - If you are a rights holder or operator of WhenJumpScare and want content
+     updated, rephrased, or removed, please open an issue on GitHub:
+     https://github.com/aarav-fred-mehta/SpookCue/issues
+
+
+Algorithm References
+--------------------
+
+- Acoustic landmark constellation fingerprinting and offset histogram voting
+  follow the general technique described by Avery Li-Chun Wang,
+  "An Industrial-Strength Audio Search Algorithm" (ISMIR 2003), and popular
+  open-source implementations such as Dejavu (MIT License).
+
+
+Android Client Dependencies
+---------------------------
+
+- AndroidX (Core KTX, Lifecycle, Activity Compose, Navigation Compose, Room)
+  — Apache License 2.0 (https://developer.android.com/jetpack)
+- Jetpack Compose & Material 3 — Apache License 2.0
+- Kotlin Standard Library, Coroutines, Serialization — Apache License 2.0
+  (https://github.com/JetBrains/kotlin, https://github.com/Kotlin)
+- Dagger Hilt — Apache License 2.0 (https://github.com/google/dagger)
+- OkHttp — Apache License 2.0 (https://square.github.io/okhttp/)
+- Coil — Apache License 2.0 (https://coil-kt.github.io/coil/)
+- JUnit 4 — Eclipse Public License 1.0 (https://junit.org/junit4/)
+- Espresso — Apache License 2.0
+
+
+Python Scraper Dependencies
+---------------------------
+
+- httpx — BSD 3-Clause License (https://www.python-httpx.org/)
+- BeautifulSoup 4 — MIT License (https://www.crummy.com/software/BeautifulSoup/)
+- orjson — Apache License 2.0 / MIT License (https://github.com/ijl/orjson)
+- pytest & pytest-asyncio — MIT License / Apache License 2.0
+- ruff — MIT License (https://github.com/astral-sh/ruff)

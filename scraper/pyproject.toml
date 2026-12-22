@@ -7,9 +7,10 @@ name = "spookcue-scraper"
 version = "0.1.0"
 description = "Jump-scare scraper and TMDB metadata pipeline for SpookCue"
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.11"
 authors = [
-    { name = "SpookCue Team" }
+    { name = "Aarav Mehta" }
 ]
 dependencies = [
     "httpx[http2]>=0.27.0",

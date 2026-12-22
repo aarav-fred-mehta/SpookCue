@@ -3,13 +3,13 @@
   "runtime_minutes": 94,
   "scares": [
     {
-      "description": "Sam jumps on Amelia\u2019s bed.",
+      "description": "Sam jumps on Amelia’s bed.",
       "id": "scare_01",
       "resolved_time_ms": 900000,
       "type": "minor"
     },
     {
-      "description": "Sam jumps on Amelia\u2019s bed.",
+      "description": "Sam jumps on Amelia’s bed.",
       "id": "scare_02",
       "resolved_time_ms": 941000,
       "type": "minor"
@@ -27,19 +27,19 @@
       "type": "minor"
     },
     {
-      "description": "Amelia sees the Babadook through the window of Mrs. Roach\u2019s house.",
+      "description": "Amelia sees the Babadook through the window of Mrs. Roach’s house.",
       "id": "scare_05",
       "resolved_time_ms": 2663000,
       "type": "minor"
     },
     {
-      "description": "Amelia sees the Babadook through the window of Mrs. Roach\u2019s house.",
+      "description": "Amelia sees the Babadook through the window of Mrs. Roach’s house.",
       "id": "scare_06",
       "resolved_time_ms": 2779000,
       "type": "minor"
     },
     {
-      "description": "The Babadook crawls across the ceiling above Amelia\u2019s bed. [Video].",
+      "description": "The Babadook crawls across the ceiling above Amelia’s bed. [Video].",
       "id": "scare_07",
       "resolved_time_ms": 2840000,
       "type": "major"
@@ -51,7 +51,7 @@
       "type": "major"
     },
     {
-      "description": "The Babadook crawls across the ceiling above Amelia\u2019s bed. [Video].",
+      "description": "The Babadook crawls across the ceiling above Amelia’s bed. [Video].",
       "id": "scare_09",
       "resolved_time_ms": 2963000,
       "type": "major"
@@ -145,5 +145,6 @@
   "source_lastmod": "2026-04-24T01:44:19.817Z",
   "sync_type": "audio_hash",
   "title": "The Babadook",
-  "tmdb_id": 242224
+  "tmdb_id": 242224,
+  "tmdb_updated_at": "2026-12-09T15:01:22Z"
 }

@@ -1,6 +1,7 @@
 package dev.spookcue.ui.screens.settings
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -41,8 +42,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -67,6 +71,7 @@ fun SettingsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val scrollState = rememberScrollState()
+    val uriHandler = LocalUriHandler.current
 
     Scaffold(
         modifier = modifier
@@ -299,22 +304,40 @@ fun SettingsScreen(
                 letterSpacing = 1.sp
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Text(
-                text = "TMDB",
-                color = LunarWhite,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 13.sp
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "This product uses the TMDB API but is not endorsed or certified by TMDB.",
-                color = LunarSlateDim,
-                fontSize = 12.sp
-            )
-
             Spacer(modifier = Modifier.height(12.dp))
+
+            // Official TMDB logo (less prominent than SpookCue branding) + mandatory disclaimer text.
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { uriHandler.openUri("https://www.themoviedb.org/") },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_tmdb_logo),
+                    contentDescription = "TMDB logo",
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.size(width = 52.dp, height = 38.dp)
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "TMDB",
+                        color = LunarWhite,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.sp,
+                        textDecoration = TextDecoration.Underline
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+                        color = LunarSlateDim,
+                        fontSize = 12.sp
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
 
             Text(
                 text = "Jump Scare Timelines",
@@ -324,7 +347,49 @@ fun SettingsScreen(
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Jump scare timestamps and descriptions are sourced from WhenJumpScare and Where's The Jump?.",
+                text = "Jump scare timestamps and descriptions are sourced from WhenJumpScare (whenjumpscare.com).",
+                color = LunarSlateDim,
+                fontSize = 12.sp,
+                textDecoration = TextDecoration.Underline,
+                modifier = Modifier.clickable { uriHandler.openUri("https://www.whenjumpscare.com/") }
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            Text(
+                text = "Open-Source & Algorithm Credits",
+                color = LunarWhite,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 13.sp
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Acoustic landmark hashing is based on Wang (2003) / Shazam & Dejavu. Built with Jetpack Compose, Material 3, Room, Hilt, Coil, OkHttp, Kotlinx Serialization, and a Python pipeline using httpx, BeautifulSoup 4, and orjson.",
+                color = LunarSlateDim,
+                fontSize = 12.sp
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = "MIT License • Full NOTICE on GitHub",
+                color = LunarSlateMuted,
+                fontSize = 12.sp,
+                textDecoration = TextDecoration.Underline,
+                modifier = Modifier.clickable {
+                    uriHandler.openUri("https://github.com/aarav-fred-mehta/SpookCue/blob/main/NOTICE")
+                }
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            Text(
+                text = "Privacy",
+                color = LunarWhite,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 13.sp
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Audio is processed strictly on-device in memory to compute acoustic fingerprints — no microphone audio is recorded, saved, or uploaded.",
                 color = LunarSlateDim,
                 fontSize = 12.sp
             )

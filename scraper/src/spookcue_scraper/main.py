@@ -47,6 +47,8 @@ RE_BROKEN_TITLE_ARTIFACT = re.compile(
 )
 RE_TRAILING_BARE_YEAR = re.compile(r"^(.+?)\s+((?:19|20)\d{2})$")
 _LEGIT_TRAILING_YEAR_TITLES = frozenset({"dracula 2000", "blade runner 2049"})
+# Cap per-run TTL refreshes to spread TMDB traffic smoothly across daily runs while staying
+# comfortably inside TMDB's 6-month (180-day) cache retention limit.
 MAX_TMDB_TTL_REFRESHES_PER_RUN = 60
 TMDB_METADATA_REFRESH_DAYS = 150
 HOT_SCARE_THRESHOLD = 20
@@ -220,7 +222,11 @@ def _preserve_audio_offset(
     source_doc: Optional[Dict[str, Any]] = None,
     source_cat: Optional[Dict[str, Any]] = None,
 ) -> int:
-    """Carry calibrated timing fields (offset, time_scale, sync_segments, sig) across updates."""
+    """Carry calibrated timing fields (offset, time_scale, sync_segments, sig) across updates.
+
+    Re-scraping jump-scare descriptions must not wipe out manually/acoustically calibrated
+    offsets that align regional cuts or studio-logo differences to canonical timestamps.
+    """
     candidates = [c for c in (movie_doc, catalog_entry, source_doc, source_cat) if isinstance(c, dict)]
 
     offset = 0
@@ -354,10 +360,7 @@ async def process_movie(
             "description": s.get("description", ""),
         })
 
-    resolved_source = movie_page_data.get("source") or item.get(
-        "source",
-        "whenjumpscare" if "whenjumpscare.com" in item.get("url", "") else "wheresthejump",
-    )
+    resolved_source = movie_page_data.get("source") or item.get("source") or "whenjumpscare"
     movie_doc: Dict[str, Any] = {
         "tmdb_id": tmdb_id,
         "title": title,
@@ -504,7 +507,7 @@ async def run_pipeline(
             slug = item.get("slug", "")
             item_url = item.get("url", "")
             item_lastmod = item.get("lastmod")
-            item_source = item.get("source", "whenjumpscare" if "whenjumpscare.com" in item_url else "wheresthejump")
+            item_source = item.get("source") or "whenjumpscare"
             lookup_key = f"{title.lower()}::{year}"
 
             sitemap_tmdb_id = (
@@ -523,7 +526,6 @@ async def run_pipeline(
                         old_doc = load_json_bytes(old_file.read_bytes())
                         old_doc["tmdb_id"] = sitemap_tmdb_id
                         old_doc["sync_type"] = "audio_hash"
-                        old_doc.pop("phonetic_index", None)
                         new_file.write_bytes(dump_json_bytes(old_doc))
                         old_file.unlink(missing_ok=True)
 
@@ -578,7 +580,6 @@ async def run_pipeline(
                         )
 
                     if needs_scare_verification:
-                        allow_wtj_fallback = len(existing_scares) == 0 or existing_source != "whenjumpscare"
                         logger.info(
                             "Verifying jump scares from %s for '%s' (%s, TMDB %d)...",
                             item_source,
@@ -586,10 +587,7 @@ async def run_pipeline(
                             year,
                             existing_tmdb_id,
                         )
-                        fresh_page = await scraper.parse_movie_page(
-                            item_url or slug,
-                            allow_wtj_fallback=allow_wtj_fallback,
-                        )
+                        fresh_page = await scraper.parse_movie_page(item_url or slug)
                         fresh_scares = fresh_page.get("scares", [])
                         fresh_runtime = fresh_page.get("runtime_minutes") or movie_doc.get("runtime_minutes", 0)
                         actual_source = fresh_page.get("source") or item_source
@@ -621,7 +619,6 @@ async def run_pipeline(
                             ):
                                 movie_doc["source_lastmod"] = item_lastmod
                             movie_doc["sync_type"] = "audio_hash"
-                            movie_doc.pop("phonetic_index", None)
                             doc_changed = True
 
                             cat_entry["scare_count"] = len(clean_fresh_scares)
@@ -632,9 +629,8 @@ async def run_pipeline(
 
                             if scares_changed:
                                 updated_count += 1
-                        elif "phonetic_index" in movie_doc or movie_doc.get("sync_type") != "audio_hash":
+                        elif movie_doc.get("sync_type") != "audio_hash":
                             movie_doc["sync_type"] = "audio_hash"
-                            movie_doc.pop("phonetic_index", None)
                             doc_changed = True
 
                     # Heal invalid years/titles or refresh TMDB metadata within 6-month cache limit
@@ -754,7 +750,6 @@ async def run_pipeline(
                 source_cat=existing_cat_for_offset or catalog_by_id.get(tmdb_id),
             )
             is_new = not out_file.exists()
-            movie_doc.pop("phonetic_index", None)
             movie_doc["sync_type"] = "audio_hash"
             out_file.write_bytes(dump_json_bytes(movie_doc))
 

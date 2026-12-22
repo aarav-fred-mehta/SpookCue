@@ -52,7 +52,7 @@ class TestMainPipeline(unittest.TestCase):
             item = {
                 "title": "The Conjuring",
                 "year": 2013,
-                "url": "https://wheresthejump.com/jump-scares-in-the-conjuring-2013/",
+                "url": "https://www.whenjumpscare.com/movie/138843-the-conjuring-2013",
             }
 
             scraper = MagicMock()
@@ -369,7 +369,7 @@ class TestMainPipeline(unittest.TestCase):
                         "id": "scare_01",
                         "resolved_time_ms": 2400000,
                         "type": "minor",
-                        "description": "Old WTJ scare",
+                        "description": "Old scare entry",
                     }
                 ]
                 movie_doc = {
@@ -378,7 +378,7 @@ class TestMainPipeline(unittest.TestCase):
                     "release_year": 2013,
                     "runtime_minutes": 112,
                     "scares": old_scares,
-                    "source": "wheresthejump",
+                    "source": "legacy",
                     "source_lastmod": None,
                     "sync_type": "audio_hash",
                 }
@@ -457,7 +457,7 @@ class TestMainPipeline(unittest.TestCase):
                     "release_year": 2004,
                     "runtime_minutes": 103,
                     "scares": [],
-                    "source": "wheresthejump",
+                    "source": "legacy",
                     "sync_type": "audio_hash",
                 }
                 (movies_dir / "999999.json").write_text(dump_json_bytes(legacy_doc).decode("utf-8"))
@@ -562,7 +562,7 @@ class TestMainPipeline(unittest.TestCase):
         asyncio.run(run_test())
 
     def test_pipeline_skips_verification_when_bundled_fallback_or_older_lastmod(self):
-        """Stale bundled fallback or older lastmod never triggers WTJ verification or downgrades source_lastmod."""
+        """Stale bundled fallback or older lastmod never triggers scare re-verification or downgrades source_lastmod."""
         async def run_test():
             with tempfile.TemporaryDirectory() as tmp_dir:
                 data_dir = Path(tmp_dir)
@@ -684,7 +684,6 @@ class TestMainPipeline(unittest.TestCase):
                     result = await run_pipeline(data_dir=data_dir, delay_seconds=0)
                     self.assertEqual(result["updated"], 0)
                     mock_parse.assert_called_once()
-                    self.assertIs(mock_parse.call_args.kwargs.get("allow_wtj_fallback"), False)
 
                     saved = load_json_bytes((movies_dir / "1091.json").read_bytes())
                     self.assertEqual(len(saved["scares"]), 1)

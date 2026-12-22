@@ -8,7 +8,6 @@ import dev.spookcue.util.AppLogger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -19,8 +18,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlin.math.log10
-import kotlin.math.sqrt
 
 @Singleton
 class AudioCaptureManager @Inject constructor(
@@ -85,6 +82,8 @@ class AudioCaptureManager @Inject constructor(
 
     @SuppressLint("MissingPermission")
     private fun createAudioRecord(bufferSize: Int): AudioRecord? {
+        // Prefer VOICE_RECOGNITION first because most OEMs disable aggressive music ducking/echo
+        // cancellation on it; fall back through MIC/UNPROCESSED/DEFAULT for hardware compatibility.
         val sources = listOf(
             MediaRecorder.AudioSource.VOICE_RECOGNITION,
             MediaRecorder.AudioSource.MIC,

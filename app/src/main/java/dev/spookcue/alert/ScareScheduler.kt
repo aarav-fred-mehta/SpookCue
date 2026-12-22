@@ -125,63 +125,60 @@ class ScareScheduler private constructor(
             val remaining = scare.resolvedTimeMs - movieTime
 
             // Dynamic Lead Time Warning (e.g. 5s, 10s, 15s, 20s)
-            val leadTriggerTime = scare.resolvedTimeMs - leadTimeMs
-            if (remaining in (leadTimeMs - 500)..(leadTimeMs + 500)
-                || (leadTriggerTime in scanFrom..movieTime)) {
-                val key = "${scare.id}_lead_${leadTimeSec}"
-                if (firedEvents.add(key)) {
-                    onVibrateLead(isMajor)
-                    AppLogger.i(
-                        TAG,
-                        "WarningLead fired for scare ${scare.id} (type=${scare.type}, lead=${leadTimeSec}s, movieTime=${movieTime / 1000}s)"
-                    )
-                    _alertEvents.emit(AlertEvent.WarningLead(scare, leadTimeSec))
-                }
+            tryEmitAlert(
+                key = "${scare.id}_lead_${leadTimeSec}",
+                shouldFire = remaining in (leadTimeMs - 500)..(leadTimeMs + 500) ||
+                    (scare.resolvedTimeMs - leadTimeMs) in scanFrom..movieTime,
+                logMessage = "WarningLead fired for scare ${scare.id} (type=${scare.type}, lead=${leadTimeSec}s, movieTime=${movieTime / 1000}s)",
+                onVibrate = { onVibrateLead(isMajor) },
+                event = AlertEvent.WarningLead(scare, leadTimeSec)
+            )
+
+            // Major scares escalate with additional 5s and 2s warnings when lead time leaves room.
+            if (isMajor && leadTimeSec > 5) {
+                tryEmitAlert(
+                    key = "${scare.id}_5s",
+                    shouldFire = remaining in 4500..5500 ||
+                        (scare.resolvedTimeMs - 5000L) in scanFrom..movieTime,
+                    logMessage = "Warning5s fired for scare ${scare.id} (movieTime=${movieTime / 1000}s)",
+                    onVibrate = onVibrate5s,
+                    event = AlertEvent.Warning5s(scare)
+                )
             }
 
-            // 5s Warning
-            val warn5sTriggerTime = scare.resolvedTimeMs - 5000L
-            if ((remaining in 4500..5500 && isMajor && leadTimeSec > 5)
-                || (isMajor && leadTimeSec > 5 && warn5sTriggerTime in scanFrom..movieTime)) {
-                val key = "${scare.id}_5s"
-                if (firedEvents.add(key)) {
-                    onVibrate5s()
-                    AppLogger.i(
-                        TAG,
-                        "Warning5s fired for scare ${scare.id} (movieTime=${movieTime / 1000}s)"
-                    )
-                    _alertEvents.emit(AlertEvent.Warning5s(scare))
-                }
+            if (isMajor && leadTimeSec > 2) {
+                tryEmitAlert(
+                    key = "${scare.id}_2s",
+                    shouldFire = remaining in 1500..2500 ||
+                        (scare.resolvedTimeMs - 2000L) in scanFrom..movieTime,
+                    logMessage = "Warning2s fired for scare ${scare.id} (movieTime=${movieTime / 1000}s)",
+                    onVibrate = onVibrate2s,
+                    event = AlertEvent.Warning2s(scare)
+                )
             }
 
-            // 2s Warning
-            val warn2sTriggerTime = scare.resolvedTimeMs - 2000L
-            if ((remaining in 1500..2500 && isMajor && leadTimeSec > 2)
-                || (isMajor && leadTimeSec > 2 && warn2sTriggerTime in scanFrom..movieTime)) {
-                val key = "${scare.id}_2s"
-                if (firedEvents.add(key)) {
-                    onVibrate2s()
-                    AppLogger.i(
-                        TAG,
-                        "Warning2s fired for scare ${scare.id} (movieTime=${movieTime / 1000}s)"
-                    )
-                    _alertEvents.emit(AlertEvent.Warning2s(scare))
-                }
-            }
+            tryEmitAlert(
+                key = "${scare.id}_now",
+                shouldFire = remaining in -200..300 ||
+                    scare.resolvedTimeMs in scanFrom..movieTime,
+                logMessage = "ScareNow fired for scare ${scare.id} (type=${scare.type}, movieTime=${movieTime / 1000}s)",
+                onVibrate = {},
+                event = AlertEvent.ScareNow(scare)
+            )
+        }
+    }
 
-            // Scare Now
-            val scareNowTriggerTime = scare.resolvedTimeMs
-            if (remaining in -200..300
-                || (scareNowTriggerTime in scanFrom..movieTime)) {
-                val key = "${scare.id}_now"
-                if (firedEvents.add(key)) {
-                    AppLogger.i(
-                        TAG,
-                        "ScareNow fired for scare ${scare.id} (type=${scare.type}, movieTime=${movieTime / 1000}s)"
-                    )
-                    _alertEvents.emit(AlertEvent.ScareNow(scare))
-                }
-            }
+    private suspend fun tryEmitAlert(
+        key: String,
+        shouldFire: Boolean,
+        logMessage: String,
+        onVibrate: () -> Unit,
+        event: AlertEvent
+    ) {
+        if (shouldFire && firedEvents.add(key)) {
+            onVibrate()
+            AppLogger.i(TAG, logMessage)
+            _alertEvents.emit(event)
         }
     }
 

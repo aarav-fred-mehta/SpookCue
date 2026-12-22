@@ -21,6 +21,7 @@ scraper/build/
 
 # Gradle files
 .gradle/
+.kotlin/
 buildOutputCleanup/
 !gradle/wrapper/gradle-wrapper.jar
 
@@ -58,12 +59,8 @@ htmlcov/
 Thumbs.db
 desktop.ini
 
-# Local test scratch
-Subtitle test/
-models/*.onnx
-models/tokens.txt
-test_reports/
-test_reports_new/
+# Local test reports & scratch
+test_reports*/
 
 # Acoustic landmark hash JSONs (hosted via GitHub Releases, kept locally only)
 data/sync/*.json

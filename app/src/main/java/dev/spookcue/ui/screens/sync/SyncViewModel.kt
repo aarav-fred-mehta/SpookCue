@@ -126,11 +126,7 @@ class SyncViewModel @Inject constructor(
         _isScreenOff.value = enabled
     }
 
-    fun toggleScreenOff() {
-        _isScreenOff.value = !_isScreenOff.value
-    }
-
-    fun loadMovieAndStartSync(tmdbId: Int, syncModeOverride: String? = null) {
+    fun loadMovieAndStartSync(tmdbId: Int) {
         viewModelScope.launch {
             val result = movieRepository.getMovieDetails(tmdbId)
             result.onSuccess { details ->
@@ -147,7 +143,6 @@ class SyncViewModel @Inject constructor(
                     putExtra(SpookCueService.EXTRA_TMDB_ID, tmdbId)
                     putExtra(SpookCueService.EXTRA_MOVIE_TITLE, details.title)
                     putExtra(SpookCueService.EXTRA_RUNTIME_MS, details.runtimeMinutes * 60_000L)
-                    putExtra(SpookCueService.EXTRA_SYNC_MODE, "audio_hash")
                 }
                 ContextCompat.startForegroundService(context, intent)
             }.onFailure { e ->
@@ -158,10 +153,6 @@ class SyncViewModel @Inject constructor(
 
     fun togglePause() {
         syncEngine.togglePause()
-    }
-
-    fun adjustOffset(deltaMs: Long) {
-        syncEngine.adjustClock(deltaMs)
     }
 
     fun forceResync() {

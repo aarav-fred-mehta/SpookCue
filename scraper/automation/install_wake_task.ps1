@@ -42,7 +42,7 @@ Register-ScheduledTask `
     -Trigger $trigger `
     -Settings $settings `
     -Principal $principal `
-    -Description "Wakes PC from hibernate at 03:00 AM daily, enables Wi-Fi (R Mehta 5G), runs SpookCue whenjumpscare scraper, pushes updates, and returns to hibernate." `
+    -Description "Wakes PC from hibernate at 03:00 AM daily, runs SpookCue whenjumpscare scraper, pushes updates, and returns to hibernate." `
     -Force | Out-Null
 
 Write-Output "Registered Scheduled Task '$TaskName' ($TriggerTime daily, WakeToRun=True, OnBatteries=True)."

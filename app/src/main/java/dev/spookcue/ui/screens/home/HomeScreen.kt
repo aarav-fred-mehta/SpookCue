@@ -68,10 +68,12 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import dev.spookcue.R
+import dev.spookcue.data.model.MovieCatalogItem
 import dev.spookcue.service.ActiveSyncSession
 import dev.spookcue.service.SpookCueService
 import dev.spookcue.sync.SyncState
@@ -309,89 +311,33 @@ fun HomeScreen(
                         ) {
                             // Two Stacked Featured Carousels (Visible when not actively searching)
                             if (uiState.searchQuery.isBlank()) {
-                                // Shelf 1: NEW
                                 if (uiState.theaterMovies.isNotEmpty()) {
                                     item(key = "header_theater") {
-                                        Row(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(top = 4.dp, bottom = 8.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(id = R.drawable.ic_auto_awesome),
-                                                contentDescription = null,
-                                                tint = LunarSlateMuted,
-                                                modifier = Modifier.size(16.dp)
-                                            )
-                                            Spacer(modifier = Modifier.width(8.dp))
-                                            Text(
-                                                text = "NEW",
-                                                style = MaterialTheme.typography.labelLarge.copy(
-                                                    fontWeight = FontWeight.Bold,
-                                                    letterSpacing = 1.sp
-                                                ),
-                                                color = LunarWhite
-                                            )
-                                        }
-
-                                        LazyRow(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(bottom = 16.dp),
-                                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                                        ) {
-                                            items(uiState.theaterMovies, key = { "theater_${it.tmdbId}" }) { featuredMovie ->
-                                                FeaturedMovieCard(
-                                                    movie = featuredMovie,
-                                                    isNew = true,
-                                                    onClick = { viewModel.onMovieClicked(featuredMovie) }
-                                                )
-                                            }
-                                        }
+                                        FeaturedCarouselSection(
+                                            title = "NEW",
+                                            iconRes = R.drawable.ic_auto_awesome,
+                                            movies = uiState.theaterMovies,
+                                            isNew = true,
+                                            keyPrefix = "theater",
+                                            topPadding = 4.dp,
+                                            bottomPadding = 16.dp,
+                                            onMovieClick = { viewModel.onMovieClicked(it) }
+                                        )
                                     }
                                 }
 
-                                // Shelf 2: POPULAR
                                 if (uiState.popularHomeMovies.isNotEmpty()) {
                                     item(key = "header_home") {
-                                        Row(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(top = 2.dp, bottom = 8.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(id = R.drawable.ic_trending_up),
-                                                contentDescription = null,
-                                                tint = LunarSlateMuted,
-                                                modifier = Modifier.size(16.dp)
-                                            )
-                                            Spacer(modifier = Modifier.width(8.dp))
-                                            Text(
-                                                text = "POPULAR",
-                                                style = MaterialTheme.typography.labelLarge.copy(
-                                                    fontWeight = FontWeight.Bold,
-                                                    letterSpacing = 1.sp
-                                                ),
-                                                color = LunarWhite
-                                            )
-                                        }
-
-                                        LazyRow(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(bottom = 18.dp),
-                                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                                        ) {
-                                            items(uiState.popularHomeMovies, key = { "home_${it.tmdbId}" }) { featuredMovie ->
-                                                FeaturedMovieCard(
-                                                    movie = featuredMovie,
-                                                    isNew = false,
-                                                    onClick = { viewModel.onMovieClicked(featuredMovie) }
-                                                )
-                                            }
-                                        }
+                                        FeaturedCarouselSection(
+                                            title = "POPULAR",
+                                            iconRes = R.drawable.ic_trending_up,
+                                            movies = uiState.popularHomeMovies,
+                                            isNew = false,
+                                            keyPrefix = "home",
+                                            topPadding = 2.dp,
+                                            bottomPadding = 18.dp,
+                                            onMovieClick = { viewModel.onMovieClicked(it) }
+                                        )
                                     }
                                 }
 
@@ -508,6 +454,56 @@ fun HomeScreen(
                 viewModel.onDismissBottomSheet()
             }
         )
+    }
+}
+
+@Composable
+private fun FeaturedCarouselSection(
+    title: String,
+    iconRes: Int,
+    movies: List<MovieCatalogItem>,
+    isNew: Boolean,
+    keyPrefix: String,
+    topPadding: Dp,
+    bottomPadding: Dp,
+    onMovieClick: (MovieCatalogItem) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = topPadding, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(id = iconRes),
+            contentDescription = null,
+            tint = LunarSlateMuted,
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelLarge.copy(
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.sp
+            ),
+            color = LunarWhite
+        )
+    }
+
+    LazyRow(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = bottomPadding),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        items(movies, key = { "${keyPrefix}_${it.tmdbId}" }) { featuredMovie ->
+            FeaturedMovieCard(
+                movie = featuredMovie,
+                isNew = isNew,
+                onClick = { onMovieClick(featuredMovie) }
+            )
+        }
     }
 }
 

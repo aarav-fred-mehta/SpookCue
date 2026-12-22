@@ -3,7 +3,6 @@ package dev.spookcue.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,24 +43,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import coil.request.CachePolicy
-import coil.request.ImageRequest
 import dev.spookcue.R
-import dev.spookcue.data.model.JumpScare
 import dev.spookcue.data.model.MovieCatalogItem
 import dev.spookcue.data.model.MovieDetails
 import dev.spookcue.ui.theme.CrimsonDark
 import dev.spookcue.ui.theme.CrimsonLight
 import dev.spookcue.ui.theme.CrimsonPrimary
 import dev.spookcue.ui.theme.LunarBorder
-import dev.spookcue.ui.theme.LunarSlate
 import dev.spookcue.ui.theme.LunarSlateMuted
 import dev.spookcue.ui.theme.LunarSurface
 import dev.spookcue.ui.theme.LunarWhite
@@ -69,7 +63,6 @@ import dev.spookcue.ui.theme.PureBlack
 import dev.spookcue.ui.theme.SurfaceDark
 import dev.spookcue.ui.theme.TextPrimary
 import dev.spookcue.ui.theme.TextSecondary
-import dev.spookcue.util.formatTimeMs
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -82,20 +75,8 @@ fun MovieDetailBottomSheet(
     modifier: Modifier = Modifier
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val context = LocalContext.current
-    val posterUrl = movie.posterPath?.takeIf { it.isNotBlank() }?.let { "https://image.tmdb.org/t/p/w185$it" }
-
-    val imageRequest = remember(posterUrl) {
-        ImageRequest.Builder(context)
-            .data(posterUrl)
-            .size(185, 278)
-            .crossfade(150)
-            .memoryCachePolicy(CachePolicy.ENABLED)
-            .diskCachePolicy(CachePolicy.ENABLED)
-            .placeholder(R.drawable.ic_film_reel_spooky)
-            .error(R.drawable.ic_film_reel_spooky)
-            .build()
-    }
+    val posterUrl = tmdbPosterUrl(movie.posterPath)
+    val imageRequest = rememberPosterImageRequest(posterUrl, crossfadeMs = 150)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -278,7 +259,14 @@ fun MovieDetailBottomSheet(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(scares, key = { it.id }) { scare ->
-                        ScarePreviewRow(scare = scare)
+                        var isRevealed by remember(scare.id) { mutableStateOf(false) }
+                        ScareRow(
+                            scare = scare,
+                            isRevealed = isRevealed,
+                            style = ScareRowStyle.PREVIEW,
+                            onToggleReveal = { isRevealed = !isRevealed },
+                            modifier = Modifier.fillMaxWidth()
+                        )
                     }
                 }
             } else if (!isLoadingDetails) {
@@ -320,79 +308,5 @@ fun MovieDetailBottomSheet(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun ScarePreviewRow(scare: JumpScare) {
-    val isMajor = scare.type.equals("major", ignoreCase = true)
-    var isRevealed by remember { mutableStateOf(false) }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(PureBlack, RoundedCornerShape(6.dp))
-            .border(1.dp, LunarBorder.copy(alpha = 0.5f), RoundedCornerShape(6.dp))
-            .clickable { isRevealed = !isRevealed }
-            .padding(horizontal = 10.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Surface(
-            color = if (isMajor) CrimsonDark.copy(alpha = 0.45f) else LunarSurface,
-            shape = RoundedCornerShape(4.dp),
-            border = BorderStroke(
-                width = 1.dp,
-                color = if (isMajor) CrimsonLight.copy(alpha = 0.35f) else LunarBorder
-            )
-        ) {
-            Text(
-                text = scare.resolvedTimeMs.formatTimeMs(),
-                color = if (isMajor) TextPrimary else LunarSlate,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.width(8.dp))
-
-        Surface(
-            color = if (isMajor) CrimsonDark.copy(alpha = 0.65f) else PureBlack,
-            shape = RoundedCornerShape(3.dp)
-        ) {
-            Text(
-                text = if (isMajor) "MAJOR" else "MINOR",
-                color = if (isMajor) CrimsonLight else TextSecondary,
-                fontSize = 9.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.width(8.dp))
-
-        Text(
-            text = if (isRevealed) {
-                if (scare.description.isNotBlank()) scare.description else "No description"
-            } else {
-                "Tap to reveal description"
-            },
-            style = MaterialTheme.typography.bodySmall,
-            color = if (isRevealed) TextPrimary else LunarSlateMuted,
-            maxLines = if (isRevealed) 3 else 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
-        )
-
-        Spacer(modifier = Modifier.width(4.dp))
-
-        Icon(
-            painter = painterResource(
-                id = if (isRevealed) R.drawable.ic_visibility_off else R.drawable.ic_visibility
-            ),
-            contentDescription = if (isRevealed) "Hide" else "Reveal",
-            tint = LunarSlateMuted,
-            modifier = Modifier.size(16.dp)
-        )
     }
 }

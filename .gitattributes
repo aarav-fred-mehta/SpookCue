@@ -1,6 +1,5 @@
-# Git LFS for ONNX model weights and native AAR binaries
-*.onnx filter=lfs diff=lfs merge=lfs -text
-*.aar filter=lfs diff=lfs merge=lfs -text
-models/*.onnx filter=lfs diff=lfs merge=lfs -text
-app/src/main/assets/models/** filter=lfs diff=lfs merge=lfs -text
-app/libs/*.aar filter=lfs diff=lfs merge=lfs -text
+# Default line-ending normalization across Windows dev machines and Linux CI
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.jar binary

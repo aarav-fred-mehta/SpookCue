@@ -10,6 +10,13 @@ import dev.spookcue.data.local.UserPreferencesManager
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * Generates pocket-distinguishable vibration waveforms so users can tell alert severity
+ * without lighting up their phone screen in a dark room or theater:
+ * - `Standard`: single buzz
+ * - `Heartbeat`: twin buzz
+ * - Escalating amplitude at 5s and 2s before major scares
+ */
 @Singleton
 class HapticManager @Inject constructor(
     @ApplicationContext private val context: Context,

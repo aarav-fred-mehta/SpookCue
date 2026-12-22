@@ -1,22 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Permissions required for acoustic listening and jump scare alerts -->
+    <!-- Permissions required for pocket-mode acoustic listening and jump-scare alerts -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Allows users to exempt SpookCue from Doze throttling during locked-screen playback -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
-    <queries>
-        <intent>
-            <action android:name="android.speech.RecognitionService" />
-        </intent>
-    </queries>
 
     <application
         android:name=".SpookCueApp"
@@ -44,7 +39,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Foreground audio capture service -->
+        <!-- Foreground microphone service; stopWithTask ensures swiping the app away ends listening -->
         <service
             android:name=".service.SpookCueService"
             android:enabled="true"

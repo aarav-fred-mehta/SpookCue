@@ -1,6 +1,3 @@
-import java.io.FileInputStream
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -10,6 +7,8 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// Compile-time switch: release and default debug builds omit the debug console,
+// file logger, and log export code completely (~424 KB saved, zero debug strings).
 val showDebugMenu: Boolean = providers.gradleProperty("showDebugMenu")
     .map { it.equals("true", ignoreCase = true) }
     .getOrElse(false)
@@ -30,10 +29,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
-        }
-
-        ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
         }
     }
 
@@ -57,6 +52,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Fall back to debug signing locally when no release keystore is present
+            // (CI decodes release-key.jks from repository secrets before assembling).
             val releaseSigning = signingConfigs.getByName("release")
             if (releaseSigning.storeFile != null && releaseSigning.storeFile!!.exists()) {
                 signingConfig = releaseSigning
@@ -108,7 +105,8 @@ android {
     }
 
     androidResources {
-        // Keep app/src/main/assets/sync/ on disk for local tooling, never bundle 7+ GB into APKs
+        // Acoustic hash JSONs stay in assets/sync/ for local tooling, but are excluded from APKs
+        // and fetched on demand from sharded GitHub Releases to keep the APK under ~2 MB.
         ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!<dir>sync:!CVS:!thumbs.db:!picasa.ini:!*~"
     }
 }

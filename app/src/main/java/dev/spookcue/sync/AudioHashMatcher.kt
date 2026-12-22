@@ -11,9 +11,15 @@ import kotlin.math.sqrt
 
 /**
  * Matches live acoustic landmark hashes against a movie's precomputed hash index
- * using deduplicated offset histogram voting (Shazam / Dejavu algorithm), adjacent
- * bucket merging (preventing 300ms boundary self-splitting), stop-word pruning, and
- * smooth IDF uniqueness weighting to resist drones and ambient noise.
+ * using deduplicated offset histogram voting (inspired by Wang 2003 / Shazam and Dejavu).
+ *
+ * Key design choices from multi-round pocket testing:
+ * - 300 ms histogram buckets paired with adjacent-bucket merging prevent true peaks straddling
+ *   a bin boundary from splitting their own vote count and becoming their own runner-up.
+ * - Stop-word pruning (`MAX_KEY_OCCURRENCES = 35`) plus smooth IDF weighting suppress repetitive
+ *   drones, air-conditioner hum, and recurring horror score motifs.
+ * - Piecewise `AudioSyncSegment` and `audioTimeScale` map regional/PAL/logo-shifted reference
+ *   audio onto canonical jump-scare timestamps without regenerating the scare database.
  */
 @Singleton
 class AudioHashMatcher @Inject constructor() {
@@ -186,6 +192,32 @@ class AudioHashMatcher @Inject constructor() {
     private fun computeKeyWeight(freq: Int): Float =
         (2.5f / sqrt(freq.toFloat() + 1.0f)).coerceIn(0.4f, 1.8f)
 
+    /**
+     * Populates an offset histogram for [sampleHashes], optionally restricted to [minOffset]..[maxOffset].
+     * Shared by global Stage 1 search and bounded Stage 2/3 verification to avoid duplicated voting logic.
+     */
+    private fun buildOffsetHistogram(
+        sampleHashes: List<AudioHashEntry>,
+        minOffset: Long = Long.MIN_VALUE,
+        maxOffset: Long = Long.MAX_VALUE
+    ): Map<Long, BucketStats> {
+        val histogram = mutableMapOf<Long, BucketStats>()
+        for (sample in sampleHashes) {
+            val movieTimestamps = indexTable[sample.h] ?: continue
+            val freq = keyFrequencyTable[sample.h] ?: 1
+            val weight = computeKeyWeight(freq)
+            for (movieT in movieTimestamps) {
+                val offset = movieT - sample.t
+                if (offset in minOffset..maxOffset) {
+                    val bucketIdx = (offset.toDouble() / BUCKET_SIZE_MS).roundToLong()
+                    val stats = histogram.getOrPut(bucketIdx) { BucketStats() }
+                    stats.addIfAbsent(sample.h, offset, weight)
+                }
+            }
+        }
+        return histogram
+    }
+
     private fun scoreHistogram(histogram: Map<Long, BucketStats>): ScoredHistogram? {
         if (histogram.isEmpty()) return null
 
@@ -276,19 +308,7 @@ class AudioHashMatcher @Inject constructor() {
             return null
         }
 
-        val histogram = mutableMapOf<Long, BucketStats>()
-
-        for (sample in sampleHashes) {
-            val movieTimestamps = indexTable[sample.h] ?: continue
-            val freq = keyFrequencyTable[sample.h] ?: 1
-            val weight = computeKeyWeight(freq)
-            for (movieT in movieTimestamps) {
-                val offset = movieT - sample.t
-                val bucketIdx = (offset.toDouble() / BUCKET_SIZE_MS).roundToLong()
-                val stats = histogram.getOrPut(bucketIdx) { BucketStats() }
-                stats.addIfAbsent(sample.h, offset, weight)
-            }
-        }
+        val histogram = buildOffsetHistogram(sampleHashes)
 
         val scored = scoreHistogram(histogram)
         if (scored == null) {
@@ -354,21 +374,7 @@ class AudioHashMatcher @Inject constructor() {
         val minOffset = expectedOffset - windowMs
         val maxOffset = expectedOffset + windowMs
 
-        val histogram = mutableMapOf<Long, BucketStats>()
-
-        for (sample in sampleHashes) {
-            val movieTimestamps = indexTable[sample.h] ?: continue
-            val freq = keyFrequencyTable[sample.h] ?: 1
-            val weight = computeKeyWeight(freq)
-            for (movieT in movieTimestamps) {
-                val offset = movieT - sample.t
-                if (offset in minOffset..maxOffset) {
-                    val bucketIdx = (offset.toDouble() / BUCKET_SIZE_MS).roundToLong()
-                    val stats = histogram.getOrPut(bucketIdx) { BucketStats() }
-                    stats.addIfAbsent(sample.h, offset, weight)
-                }
-            }
-        }
+        val histogram = buildOffsetHistogram(sampleHashes, minOffset, maxOffset)
 
         val scored = scoreHistogram(histogram)
         if (scored == null) {

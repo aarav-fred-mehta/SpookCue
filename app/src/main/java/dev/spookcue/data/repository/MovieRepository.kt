@@ -171,6 +171,7 @@ class MovieRepositoryImpl @Inject constructor(
                 }
             }.onSuccess { cached ->
                 val dbEntity = movieDao.getMovieById(tmdbId)
+                // Reject cached v1 hashes whenever the on-device fingerprinter version bumps.
                 if ((dbEntity == null || dbEntity.syncType == cached.type)
                     && cached.fpVersion == AcousticFingerprinter.CURRENT_FP_VERSION
                 ) {
@@ -201,7 +202,7 @@ class MovieRepositoryImpl @Inject constructor(
         val marker = if (catalogSig != null) "$bundledVersion:$catalogSig" else null
         val localVersion = deltaSyncManager?.getLocalVersion() ?: 0L
 
-        // Skip parsing catalog.json and running ~1,199 SQL UPDATEs on unchanged cold starts
+        // Skip parsing catalog.json and running ~1,200+ SQL UPDATEs on unchanged cold starts
         if (count > 0 && marker != null && bundledVersion <= localVersion &&
             syncPrefs?.getString(KEY_BUNDLED_CATALOG_MARKER, null) == marker
         ) {

@@ -13,20 +13,69 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.request.CachePolicy
+import coil.request.ImageRequest
+import dev.spookcue.R
+import dev.spookcue.data.model.MovieCatalogItem
 import dev.spookcue.ui.theme.CrimsonLight
 import dev.spookcue.ui.theme.LunarWhite
 import dev.spookcue.ui.theme.PureBlack
 
+const val TMDB_POSTER_BASE_URL = "https://image.tmdb.org/t/p/w185"
+const val TMDB_POSTER_WIDTH_PX = 185
+const val TMDB_POSTER_HEIGHT_PX = 278
+
+fun tmdbPosterUrl(posterPath: String?): String? =
+    posterPath?.takeIf { it.isNotBlank() }?.let { "$TMDB_POSTER_BASE_URL$it" }
+
+/**
+ * Determines whether a movie qualifies for the "NEW" badge and carousel.
+ * Guards against bogus future years (> currentYear + 1) from malformed source slugs.
+ */
+fun isRecentRelease(movie: MovieCatalogItem, currentYear: Int): Boolean {
+    val yr = movie.releaseYear ?: 0
+    return ("NEW" in movie.tags && (yr == 0 || yr <= currentYear + 1)) ||
+        yr in (currentYear - 1)..(currentYear + 1)
+}
+
+/**
+ * Shared Coil poster request sized to TMDB's w185 asset dimensions with RGB_565 decoding
+ * to keep fast-scroll memory usage and GC pressure low across 1,200+ catalog rows.
+ */
+@Composable
+fun rememberPosterImageRequest(
+    posterUrl: String?,
+    crossfadeMs: Int = 0
+): ImageRequest {
+    val context = LocalContext.current
+    return remember(posterUrl, crossfadeMs) {
+        ImageRequest.Builder(context)
+            .data(posterUrl)
+            .size(TMDB_POSTER_WIDTH_PX, TMDB_POSTER_HEIGHT_PX)
+            .apply {
+                if (crossfadeMs > 0) crossfade(crossfadeMs) else crossfade(false)
+            }
+            .allowRgb565(true)
+            .memoryCachePolicy(CachePolicy.ENABLED)
+            .diskCachePolicy(CachePolicy.ENABLED)
+            .placeholder(R.drawable.ic_film_reel_spooky)
+            .error(R.drawable.ic_film_reel_spooky)
+            .build()
+    }
+}
+
 /**
  * Shared GPU-accelerated color filter that subtly dims and desaturates movie posters
- * so bright cover art integrates smoothly with the pure-black OLED theme.
+ * so bright cover art integrates comfortably with the pure-black OLED theater theme.
  */
 val PosterDimColorFilter: ColorFilter = run {
     val sat = ColorMatrix().apply { setToSaturation(0.82f) }

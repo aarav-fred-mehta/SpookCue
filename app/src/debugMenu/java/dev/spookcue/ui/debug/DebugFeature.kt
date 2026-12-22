@@ -58,6 +58,11 @@ import dev.spookcue.ui.theme.TheaterAmber
 import dev.spookcue.util.formatTimeMs
 import java.io.File
 
+/**
+ * Real-time acoustic debug settings, console, and log export actions.
+ * Compiled only when `-PshowDebugMenu=true` is passed; `src/noDebugMenu` provides no-op stubs
+ * so release APKs omit all debug UI, file logging, and export logic completely.
+ */
 @Composable
 fun DebugSettingsSection(
     enabled: Boolean,
@@ -69,9 +74,9 @@ fun DebugSettingsSection(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text("Audio Transcription Debug", color = LunarWhite, fontWeight = FontWeight.SemiBold)
+            Text("Acoustic Sync Debug", color = LunarWhite, fontWeight = FontWeight.SemiBold)
             Text(
-                "Live VU meter, detected speech, and phonetic match inspector on sync screen",
+                "Live VU meter, landmark hash counts, voting ratios, and sync event log inspector",
                 color = LunarSlateDim,
                 fontSize = 12.sp
             )
@@ -262,7 +267,7 @@ private fun AudioDebugConsole(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "LANDMARKS: ${debugInfo.lastText}",
+            text = "LANDMARKS: ${debugInfo.statusSummary}",
             fontSize = 11.sp,
             fontFamily = FontFamily.Monospace,
             color = LunarWhite,

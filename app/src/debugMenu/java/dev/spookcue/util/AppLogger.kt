@@ -66,7 +66,7 @@ object AppLogger {
     }
 
     private fun writeLocked(level: String, tag: String, message: String) {
-        val target = writer ?: return
+        if (writer == null) return
         try {
             if (approxBytesWritten > MAX_LOG_SIZE_BYTES) {
                 closeWriterLocked()

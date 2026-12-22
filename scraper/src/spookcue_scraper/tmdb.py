@@ -16,7 +16,7 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
-# TMDB Terms of Use cap cached API data at 6 months; use 150 days to stay safely under cap.
+# TMDB Terms of Use cap cached API data at 6 months; refresh at 150 days to stay safely under cap.
 CACHE_TTL_SECONDS = 150 * 24 * 3600
 CONFIG_CACHE_TTL_SECONDS = 7 * 24 * 3600
 HORROR_GENRE_ID = 27
@@ -345,6 +345,7 @@ class TmdbClient:
         data = await self._request_json(endpoint)
         if not data:
             if endpoint in self._not_found_endpoints:
+                # Cache 404 misses under the same TTL so daily CI runs don't re-query removed IDs.
                 logger.warning("TMDB ID %d returned HTTP 404 (not found on TMDB); caching miss", tmdb_id)
                 not_found_marker: Dict[str, Any] = {"_not_found": True}
                 self._write_cache(cache_key, not_found_marker)

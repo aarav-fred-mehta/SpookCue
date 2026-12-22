@@ -1,8 +1,9 @@
-"""WhenJumpScare scraper (with Where's The Jump? fallback).
+"""WhenJumpScare scraper.
 
 Scrapes movie listings, jump scare timestamps, major/minor designations,
 and text descriptions from whenjumpscare.com, with per-host robots.txt
-compliance, crawl-delay enforcement, and polite rate limiting.
+compliance, uncapped crawl-delay enforcement, honest bot identification,
+and an HTTP 403 origin circuit breaker.
 """
 
 from __future__ import annotations
@@ -204,9 +205,10 @@ def _extract_title_and_year(raw_title: str) -> tuple[str, Optional[int]]:
 
 
 class WhenJumpScareScraper:
-    """Scrapes movie indices and jump scare timestamps from whenjumpscare.com and wheresthejump.com."""
+    """Scrapes movie indices and jump scare timestamps from whenjumpscare.com."""
 
     DEFAULT_BASE_URL = "https://www.whenjumpscare.com"
+    # Honest bot User-Agent (replaced legacy browser impersonation/header spoofing to honor site terms).
     USER_AGENT = "SpookCueBot/0.1 (+https://github.com/aarav-fred-mehta/SpookCue)"
     DEFAULT_HEADERS = {
         "User-Agent": USER_AGENT,
@@ -368,6 +370,7 @@ class WhenJumpScareScraper:
                 count = self._403_counts.get(origin, 0) + 1
                 self._403_counts[origin] = count
                 logger.info("Access to %s returned 403 Forbidden; skipping without bypass", target_url)
+                # Trip per-origin circuit breaker so datacenter 403s never trigger retry storms.
                 if count >= 2 or target_url.rstrip("/").endswith("/sitemap.xml"):
                     self._blocked_origins.add(origin)
                     logger.warning(
@@ -675,7 +678,7 @@ class WhenJumpScareScraper:
         max_pages: int = 50,
         save_sitemap_to: Optional[Path] = None,
     ) -> List[Dict[str, Any]]:
-        """Fetch all movies from whenjumpscare.com index (sitemap or HTML pagination), with wheresthejump.com fallback."""
+        """Fetch all movies from whenjumpscare.com index (sitemap, bundled fallback, or HTML pagination)."""
         await self.init_robots_parser()
         self.last_index_from_fallback = False
 
@@ -750,16 +753,12 @@ class WhenJumpScareScraper:
             except Exception as exc:
                 logger.warning("Could not parse sitemap.xml (%s); falling back to HTML crawling", exc)
 
-        # Strategy 2: HTML crawling (strictly respecting robots.txt and crawl-delay)
+        # Strategy 2: HTML crawling (strictly respecting robots.txt and crawl-delay; stop cleanly if blocked)
         if got_blocked or self.is_origin_blocked(self.base_url):
-            crawl_base_url = "https://wheresthejump.com"
-            current_url: Optional[str] = f"{crawl_base_url}/full-movie-list/"
-        elif "whenjumpscare.com" in self.base_url:
-            crawl_base_url = self.base_url
-            current_url = f"{crawl_base_url}/all-jumpscares"
-        else:
-            crawl_base_url = self.base_url
-            current_url = f"{crawl_base_url}/full-movie-list/"
+            return all_movies
+
+        crawl_base_url = self.base_url
+        current_url: Optional[str] = f"{crawl_base_url}/all-jumpscares"
 
         visited_urls = set()
         page_num = 1
@@ -769,7 +768,6 @@ class WhenJumpScareScraper:
             logger.info("Fetching movie index (page %d): %s", page_num, current_url)
             html_text = await self._fetch_html(current_url)
             if not html_text:
-                got_blocked = True
                 break
 
             page_movies = self.parse_index_html(html_text, base_url=crawl_base_url)
@@ -793,42 +791,22 @@ class WhenJumpScareScraper:
             else:
                 current_url = None
 
-        # Strategy 3: Fallback to wheresthejump.com respecting its robots.txt & crawl-delay
-        if not all_movies and (got_blocked or "whenjumpscare.com" in self.base_url):
-            fallback_url = "https://wheresthejump.com/full-movie-list/"
-            if fallback_url not in visited_urls:
-                logger.info("No movies fetched from whenjumpscare.com; attempting fallback to %s", fallback_url)
-                fb_html = await self._fetch_html(fallback_url)
-                if fb_html:
-                    fb_movies = self.parse_index_html(fb_html, base_url="https://wheresthejump.com")
-                    for m in fb_movies:
-                        slug = m.get("slug")
-                        if slug not in seen_slugs:
-                            seen_slugs.add(slug)
-                            all_movies.append(m)
-                    logger.info("Fallback to wheresthejump.com yielded %d movies", len(all_movies))
-
         return all_movies
 
     async def parse_movie_page(
         self,
         movie_url_or_slug: str,
-        allow_wtj_fallback: bool = True,
     ) -> Dict[str, Any]:
-        """Fetch and parse an individual movie jump scare page, respecting robots.txt and rate limits."""
+        """Fetch and parse an individual WhenJumpScare movie page, respecting robots.txt and rate limits."""
         if movie_url_or_slug.startswith("http://") or movie_url_or_slug.startswith("https://"):
             url = movie_url_or_slug
         else:
             clean_slug = movie_url_or_slug.strip("/")
-            if "whenjumpscare.com" in self.base_url:
-                if not clean_slug.startswith("movie/"):
-                    url = f"{self.base_url}/movie/{clean_slug}/"
-                else:
-                    url = f"{self.base_url}/{clean_slug}/"
+            if "whenjumpscare.com" in self.base_url and not clean_slug.startswith("movie/"):
+                url = f"{self.base_url}/movie/{clean_slug}/"
             else:
                 url = f"{self.base_url}/{clean_slug}/"
 
-        fetched_source = "wheresthejump" if "wheresthejump.com" in url else "whenjumpscare"
         empty_result: Dict[str, Any] = {
             "title": "",
             "year": None,
@@ -836,27 +814,18 @@ class WhenJumpScareScraper:
             "tmdb_id": None,
             "scares": [],
             "scare_count": 0,
-            "source": fetched_source,
+            "source": "whenjumpscare",
             "fetch_failed": True,
         }
 
         try:
             html_text = await self._fetch_html(url)
-            if not html_text and allow_wtj_fallback and "whenjumpscare.com" in url:
-                clean_slug = url.rstrip("/").split("/")[-1]
-                slug_no_id = re.sub(r"^\d+-", "", clean_slug)
-                wtj_url = f"https://wheresthejump.com/jump-scares-in-{slug_no_id}/"
-                logger.info("whenjumpscare unavailable for %s; attempting WTJ fallback: %s", url, wtj_url)
-                html_text = await self._fetch_html(wtj_url)
-                if html_text:
-                    fetched_source = "wheresthejump"
-
             if not html_text:
                 logger.warning("Could not fetch movie page: %s", url)
                 return empty_result
 
             parsed = self.parse_movie_html(html_text)
-            parsed["source"] = fetched_source
+            parsed["source"] = "whenjumpscare"
             parsed["fetch_failed"] = False
             return parsed
         except Exception as exc:

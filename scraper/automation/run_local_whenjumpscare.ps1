@@ -1,17 +1,20 @@
 <#
 .SYNOPSIS
-    Wakes unattended from hibernate, enables Wi-Fi and connects to "R Mehta 5G",
+    Wakes unattended from hibernate, optionally connects to a configured Wi-Fi SSID,
     runs SpookCue's whenjumpscare.com scraper in an isolated clone, pushes any
     new/updated movie files to GitHub, and returns to hibernate if unattended.
+
+    Runs locally because GitHub Actions datacenter IPs receive HTTP 403 from
+    whenjumpscare.com, while daily TMDB enrichment runs in GitHub Actions.
 #>
 [CmdletBinding()]
 param(
     [switch]$SkipHibernate,
-    [string]$WifiName = "R Mehta 5G",
+    [string]$WifiName = $env:SPOOKCUE_WIFI_SSID,
     [string]$WifiInterface = "Wi-Fi",
     [string]$RepoUrl = "https://github.com/aarav-fred-mehta/SpookCue.git",
     [string]$BaseDir = "$env:LOCALAPPDATA\SpookCueScraper",
-    [string]$PythonExe = "C:\Users\aarav\AppData\Local\Programs\Python\Python311\python.exe"
+    [string]$PythonExe = $env:SPOOKCUE_PYTHON_EXE
 )
 
 Set-StrictMode -Version Latest
@@ -248,7 +251,21 @@ function Enable-WifiAndConnect {
         Write-Log "WinRT Wi-Fi radio check note: $($_.Exception.Message)"
     }
 
-    # Ensure auto-connect is enabled on the saved profile and connect to target SSID
+    # Ensure auto-connect is enabled on the saved profile when a target SSID is configured.
+    if ([string]::IsNullOrWhiteSpace($Ssid)) {
+        Write-Log "No WifiName / SPOOKCUE_WIFI_SSID configured; waiting for active network connectivity..."
+        $deadline = (Get-Date).AddSeconds(45)
+        while ((Get-Date) -lt $deadline) {
+            if ((Test-TcpHost -HostName "github.com") -and (Test-TcpHost -HostName "www.whenjumpscare.com")) {
+                Write-Log "Active network connection verified and HTTPS hosts are reachable."
+                return $true
+            }
+            Start-Sleep -Seconds 2
+        }
+        Write-Log "ERROR: Network unreachable after 45s wait."
+        return $false
+    }
+
     $null = Capture-NativeOutput -FilePath "netsh.exe" -ArgumentList @("wlan", "set", "profileparameter", "name=$Ssid", "connectionmode=auto")
 
     $deadline = (Get-Date).AddSeconds(45)
@@ -321,7 +338,7 @@ try {
         if ($rc -ne 0) { throw "git clean failed ($rc)" }
     }
 
-    if (-not (Test-Path $PythonExe)) {
+    if ([string]::IsNullOrWhiteSpace($PythonExe) -or -not (Test-Path $PythonExe)) {
         $cmdPy = Get-Command python -ErrorAction Stop
         $PythonExe = $cmdPy.Source
     }

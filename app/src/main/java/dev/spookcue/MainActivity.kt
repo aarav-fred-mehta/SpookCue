@@ -34,7 +34,6 @@ class MainActivity : ComponentActivity() {
     }
 
     private var initialTmdbId by mutableStateOf<Int?>(null)
-    private var initialSyncMode by mutableStateOf<String?>(null)
     private var pendingSyncNav by mutableStateOf<Pair<Int, Long>?>(null)
     private var navTokenCounter by mutableLongStateOf(0L)
 
@@ -58,7 +57,6 @@ class MainActivity : ComponentActivity() {
                     NavGraph(
                         navController = navController,
                         initialTmdbId = initialTmdbId,
-                        initialSyncMode = initialSyncMode,
                         pendingSyncNav = pendingSyncNav,
                         onSyncNavHandled = { pendingSyncNav = null }
                     )
@@ -76,10 +74,6 @@ class MainActivity : ComponentActivity() {
     private fun handleIntent(intent: Intent?, isNewIntent: Boolean) {
         val tmdbExtra = intent?.getIntExtra("tmdb_id", -1)?.takeIf { it > 0 }
             ?: intent?.data?.lastPathSegment?.toIntOrNull()
-        val modeExtra = intent?.getStringExtra("sync_mode") ?: intent?.data?.getQueryParameter("mode")
-        if (modeExtra != null) {
-            initialSyncMode = modeExtra
-        }
         if (tmdbExtra != null) {
             if (isNewIntent) {
                 navTokenCounter += 1L

@@ -1,4 +1,4 @@
-"""Unit tests for WhenJumpScare / Where's The Jump? HTML parser and polite crawler."""
+"""Unit tests for the WhenJumpScare HTML parser and polite crawler."""
 
 import asyncio
 import unittest
@@ -144,9 +144,9 @@ class TestWhenJumpScare(unittest.TestCase):
 
     def test_parse_pagination_next_url(self):
         next_url = WhenJumpScareScraper.parse_pagination_next_url(
-            SAMPLE_INDEX_HTML, "https://wheresthejump.com/movies/"
+            SAMPLE_INDEX_HTML, "https://www.whenjumpscare.com/movies/"
         )
-        self.assertEqual(next_url, "https://wheresthejump.com/movies/page/2/")
+        self.assertEqual(next_url, "https://www.whenjumpscare.com/movies/page/2/")
 
     def test_parse_movie_html(self):
         data = WhenJumpScareScraper.parse_movie_html(SAMPLE_MOVIE_HTML)
@@ -262,10 +262,10 @@ class TestWhenJumpScare(unittest.TestCase):
         parser.parse(SAMPLE_ROBOTS_TXT.splitlines())
         scraper._robot_parser = parser
 
-        self.assertTrue(scraper.can_fetch("https://wheresthejump.com/movies/"))
-        self.assertTrue(scraper.can_fetch("https://wheresthejump.com/full-movie-list/"))
-        self.assertFalse(scraper.can_fetch("https://wheresthejump.com/private/secret"))
-        self.assertFalse(scraper.can_fetch("https://wheresthejump.com/wp-admin/edit.php"))
+        self.assertTrue(scraper.can_fetch("https://www.whenjumpscare.com/movies/"))
+        self.assertTrue(scraper.can_fetch("https://www.whenjumpscare.com/all-jumpscares/"))
+        self.assertFalse(scraper.can_fetch("https://www.whenjumpscare.com/private/secret"))
+        self.assertFalse(scraper.can_fetch("https://www.whenjumpscare.com/wp-admin/edit.php"))
 
     def test_robots_txt_honors_crawl_delay_without_capping(self):
         async def run_test():
@@ -276,12 +276,12 @@ class TestWhenJumpScare(unittest.TestCase):
             client.get = AsyncMock(return_value=mock_resp)
             client.is_closed = False
 
-            scraper = WhenJumpScareScraper(base_url="https://wheresthejump.com", delay_seconds=2.0, client=client)
+            scraper = WhenJumpScareScraper(base_url="https://www.whenjumpscare.com", delay_seconds=2.0, client=client)
             await scraper.init_robots_parser()
             self.assertEqual(scraper.delay_seconds, 20.0)
-            self.assertEqual(scraper._host_delays["https://wheresthejump.com"], 20.0)
-            self.assertFalse(scraper.can_fetch("https://wheresthejump.com/admin/panel"))
-            self.assertTrue(scraper.can_fetch("https://wheresthejump.com/full-movie-list/"))
+            self.assertEqual(scraper._host_delays["https://www.whenjumpscare.com"], 20.0)
+            self.assertFalse(scraper.can_fetch("https://www.whenjumpscare.com/admin/panel"))
+            self.assertTrue(scraper.can_fetch("https://www.whenjumpscare.com/all-jumpscares/"))
 
         asyncio.run(run_test())
 
@@ -374,7 +374,7 @@ class TestWhenJumpScare(unittest.TestCase):
 
         asyncio.run(run_test())
 
-    def test_parse_movie_page_respects_allow_wtj_fallback_and_fetch_failed(self):
+    def test_parse_movie_page_returns_fetch_failed_without_external_fallback(self):
         async def run_test():
             scraper = WhenJumpScareScraper(delay_seconds=0.0)
             fetched_urls = []
@@ -385,13 +385,12 @@ class TestWhenJumpScare(unittest.TestCase):
 
             scraper._fetch_html = mock_fetch_html
 
-            res_no_fallback = await scraper.parse_movie_page(
+            result = await scraper.parse_movie_page(
                 "https://www.whenjumpscare.com/movie/1091-the-thing-1982",
-                allow_wtj_fallback=False,
             )
-            self.assertTrue(res_no_fallback["fetch_failed"])
-            self.assertEqual(res_no_fallback["source"], "whenjumpscare")
-            self.assertEqual(res_no_fallback["scares"], [])
+            self.assertTrue(result["fetch_failed"])
+            self.assertEqual(result["source"], "whenjumpscare")
+            self.assertEqual(result["scares"], [])
             self.assertEqual(fetched_urls, ["https://www.whenjumpscare.com/movie/1091-the-thing-1982"])
 
         asyncio.run(run_test())

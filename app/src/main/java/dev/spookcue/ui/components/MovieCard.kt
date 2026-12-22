@@ -26,15 +26,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import coil.request.CachePolicy
-import coil.request.ImageRequest
 import dev.spookcue.R
 import dev.spookcue.data.model.MovieCatalogItem
 import dev.spookcue.ui.theme.CrimsonDark
@@ -51,26 +48,12 @@ fun MovieCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
-    val posterUrl = movie.posterPath?.takeIf { it.isNotBlank() }?.let { "https://image.tmdb.org/t/p/w185$it" }
+    val posterUrl = tmdbPosterUrl(movie.posterPath)
     val currentYear = remember { java.util.Calendar.getInstance().get(java.util.Calendar.YEAR) }
     val isMovieNew = remember(movie.tags, movie.releaseYear, currentYear) {
-        val yr = movie.releaseYear ?: 0
-        ("NEW" in movie.tags && (yr == 0 || yr <= currentYear + 1)) || yr in (currentYear - 1)..(currentYear + 1)
+        isRecentRelease(movie, currentYear)
     }
-
-    val imageRequest = remember(posterUrl) {
-        ImageRequest.Builder(context)
-            .data(posterUrl)
-            .size(185, 278)
-            .crossfade(false)
-            .allowRgb565(true)
-            .memoryCachePolicy(CachePolicy.ENABLED)
-            .diskCachePolicy(CachePolicy.ENABLED)
-            .placeholder(R.drawable.ic_film_reel_spooky)
-            .error(R.drawable.ic_film_reel_spooky)
-            .build()
-    }
+    val imageRequest = rememberPosterImageRequest(posterUrl)
 
     Card(
         modifier = modifier

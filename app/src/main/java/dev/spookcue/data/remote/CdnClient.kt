@@ -35,9 +35,13 @@ class CdnClientImpl @Inject constructor(
 ) : CdnClient {
 
     companion object {
-        private const val JSDELIVR_BASE = "https://cdn.jsdelivr.net/gh/aarav-fred-mehta/SpookCue@main/data"
+        // Prefer Raw GitHub first so daily catalog/calibration pushes show up immediately without CDN lag,
+        // then fall back to jsDelivr and GitHub Pages.
         private const val RAW_GITHUB_BASE = "https://raw.githubusercontent.com/aarav-fred-mehta/SpookCue/main/data"
+        private const val JSDELIVR_BASE = "https://cdn.jsdelivr.net/gh/aarav-fred-mehta/SpookCue@main/data"
         private const val GITHUB_PAGES_BASE = "https://aarav-fred-mehta.github.io/SpookCue/data"
+        // Acoustic hash JSONs are sharded across 10 GitHub Releases (sync-0..sync-9) by `tmdbId % 10`
+        // to stay well under per-release asset limits and keep the APK/repo lightweight at $0 cost.
         private const val RELEASES_BASE = "https://github.com/aarav-fred-mehta/SpookCue/releases/download"
         private const val SYNC_RELEASE_SHARDS = 10
     }

@@ -12,6 +12,10 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.spookcue.data.model.MovieCatalogItem
 import dev.spookcue.data.model.MovieDetails
 import dev.spookcue.data.repository.MovieRepository
+import dev.spookcue.ui.components.TMDB_POSTER_HEIGHT_PX
+import dev.spookcue.ui.components.TMDB_POSTER_WIDTH_PX
+import dev.spookcue.ui.components.isRecentRelease
+import dev.spookcue.ui.components.tmdbPosterUrl
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -32,11 +36,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Calendar
 import javax.inject.Inject
 
-enum class FeaturedCategory {
-    THEATER_NEW,
-    POPULAR_HOME
-}
-
 data class HomeUiState(
     val searchQuery: String = "",
     val isSyncing: Boolean = false,
@@ -45,7 +44,6 @@ data class HomeUiState(
     val selectedMovie: MovieCatalogItem? = null,
     val selectedMovieDetails: MovieDetails? = null,
     val isLoadingDetails: Boolean = false,
-    val selectedCategory: FeaturedCategory = FeaturedCategory.THEATER_NEW,
     val theaterMovies: List<MovieCatalogItem> = emptyList(),
     val popularHomeMovies: List<MovieCatalogItem> = emptyList(),
     val totalMovieCount: Int = 0
@@ -74,13 +72,9 @@ class HomeViewModel @Inject constructor(
         val currentYear = Calendar.getInstance().get(Calendar.YEAR)
         val acousticCatalog = catalog.filter { it.hasAcousticSync }
 
-        // 1. New Releases (dynamically tagged "NEW" or released in current/previous calendar year, guarding invalid future years)
+        // 1. New Releases (dynamically tagged "NEW" or released recently, guarding malformed future years)
         val theater = acousticCatalog
-            .filter {
-                val yr = it.releaseYear ?: 0
-                val isRecentYear = yr in (currentYear - 1)..(currentYear + 1)
-                ("NEW" in it.tags && (yr == 0 || yr <= currentYear + 1)) || isRecentYear
-            }
+            .filter { isRecentRelease(it, currentYear) }
             .sortedWith(
                 compareByDescending<MovieCatalogItem> { if ("NEW" in it.tags) 1 else 0 }
                     .thenByDescending { (it.releaseYear ?: 0).coerceAtMost(currentYear + 1) }
@@ -88,7 +82,8 @@ class HomeViewModel @Inject constructor(
             )
             .take(16)
 
-        // 2. Popular (TMDB popular/trending "HOT", iconic classics, high scare counts)
+        // 2. Popular: boost well-known horror staples alongside TMDB popular/trending ("HOT") tags
+        // so the shelf stays useful even when offline or before daily tag refreshes run.
         val popularTitlesLower = setOf(
             "the conjuring", "the conjuring 2", "insidious", "sinister", "hereditary",
             "it follows", "[rec]", "a quiet place", "a quiet place part ii", "the ring",
@@ -166,7 +161,7 @@ class HomeViewModel @Inject constructor(
             } catch (e: Exception) {
                 Log.e("SpookCue", "Catalog initialization notice: ${e.message}", e)
             } finally {
-                // Minimum loading display limit: 150ms (0.15s) on device, 0ms in tests
+                // Brief 150ms floor avoids an abrupt single-frame splash flash on fast devices; 0ms in tests.
                 val minDisplayDuration = if (context != null) 150L else 0L
                 val elapsed = System.currentTimeMillis() - startTime
                 val remaining = (minDisplayDuration - elapsed).coerceAtLeast(0L)
@@ -181,22 +176,25 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    private fun buildPrefetchRequest(appContext: Context, posterPath: String?): ImageRequest? {
+        val url = tmdbPosterUrl(posterPath) ?: return null
+        return ImageRequest.Builder(appContext)
+            .data(url)
+            .size(TMDB_POSTER_WIDTH_PX, TMDB_POSTER_HEIGHT_PX)
+            .crossfade(false)
+            .allowRgb565(true)
+            .memoryCachePolicy(CachePolicy.ENABLED)
+            .diskCachePolicy(CachePolicy.ENABLED)
+            .build()
+    }
+
     private suspend fun awaitPrefetchFeatured(items: List<MovieCatalogItem>) {
         val appContext = context ?: return
         withTimeoutOrNull(2000L) {
             coroutineScope {
                 items.map { movie ->
                     async(Dispatchers.IO) {
-                        val posterPath = movie.posterPath?.takeIf { it.isNotBlank() } ?: return@async
-                        val url = "https://image.tmdb.org/t/p/w185$posterPath"
-                        val request = ImageRequest.Builder(appContext)
-                            .data(url)
-                            .size(185, 278)
-                            .crossfade(false)
-                            .allowRgb565(true)
-                            .memoryCachePolicy(CachePolicy.ENABLED)
-                            .diskCachePolicy(CachePolicy.ENABLED)
-                            .build()
+                        val request = buildPrefetchRequest(appContext, movie.posterPath) ?: return@async
                         runCatching {
                             appContext.imageLoader.execute(request)
                         }
@@ -206,25 +204,12 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    fun onCategorySelected(category: FeaturedCategory) {
-        _uiState.update { it.copy(selectedCategory = category) }
-    }
-
     fun prefetchMovies(items: List<MovieCatalogItem>) {
         val appContext = context ?: return
         prefetchJob?.cancel()
         prefetchJob = viewModelScope.launch(Dispatchers.IO) {
             items.take(8).forEach { movie ->
-                val posterPath = movie.posterPath?.takeIf { it.isNotBlank() } ?: return@forEach
-                val url = "https://image.tmdb.org/t/p/w185$posterPath"
-                val request = ImageRequest.Builder(appContext)
-                    .data(url)
-                    .size(185, 278)
-                    .crossfade(false)
-                    .allowRgb565(true)
-                    .memoryCachePolicy(CachePolicy.ENABLED)
-                    .diskCachePolicy(CachePolicy.ENABLED)
-                    .build()
+                val request = buildPrefetchRequest(appContext, movie.posterPath) ?: return@forEach
                 appContext.imageLoader.enqueue(request)
             }
         }

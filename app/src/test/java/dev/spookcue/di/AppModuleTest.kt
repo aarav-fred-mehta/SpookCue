@@ -23,7 +23,7 @@ class AppModuleTest {
                 "runtime_minutes": 112,
                 "scare_count": 12,
                 "poster_path": "/conjuring.jpg",
-                "has_subtitles": true,
+                "legacy_removed_field": true,
                 "extra_field_from_future_version": "ignored_value",
                 "another_unused_field": 12345
             }

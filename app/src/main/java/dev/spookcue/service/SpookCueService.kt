@@ -133,6 +133,7 @@ class SpookCueService : Service() {
         )
 
         val powerManager = getSystemService(POWER_SERVICE) as? PowerManager
+        // Hold partial wake lock for the movie runtime plus a 30-min buffer for credits/pauses.
         val wakeTimeout = runtimeMs + 30 * 60 * 1000L
         wakeLock?.apply { if (isHeld) release() }
         wakeLock = powerManager?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SpookCue::ListeningWakeLock")?.apply {
@@ -251,11 +252,10 @@ class SpookCueService : Service() {
         const val EXTRA_TMDB_ID = "extra_tmdb_id"
         const val EXTRA_MOVIE_TITLE = "extra_movie_title"
         const val EXTRA_RUNTIME_MS = "extra_runtime_ms"
-        const val EXTRA_SYNC_MODE = "extra_sync_mode"
 
-        private const val HASH_WINDOW_SAMPLES = 56000
-        private const val FINDING_HOP_SAMPLES = 8000
-        private const val TRACKING_HOP_SAMPLES = 16000
+        private const val HASH_WINDOW_SAMPLES = 56000 // 3.5 s @ 16 kHz
+        private const val FINDING_HOP_SAMPLES = 8000  // 0.5 s hop for faster Stage 1 lock acquisition
+        private const val TRACKING_HOP_SAMPLES = 16000 // 1.0 s hop once locked to reduce battery/CPU use
         private const val INITIAL_BUFFER_CAPACITY = 65536
 
         private val _activeSession = MutableStateFlow<ActiveSyncSession?>(null)

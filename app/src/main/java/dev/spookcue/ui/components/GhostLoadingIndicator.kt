@@ -142,7 +142,7 @@ fun GhostLoadingIndicator(
 }
 
 /**
- * Draws the exact Option A tapered ghost vector path from ic_launcher_foreground.xml:
+ * Draws the exact tapered ghost vector path from ic_launcher_foreground.xml:
  *   M54,26.5 C39.5,26.5 33,36.5 33.2,48
  *   C33.5,60 36.8,72.5 40.5,78.6
  *   C43.5,83.2 48,71.8 54,71.8

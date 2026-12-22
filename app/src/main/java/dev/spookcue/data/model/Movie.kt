@@ -46,6 +46,7 @@ data class MovieDetails(
 data class MovieSyncData(
     @SerialName("tmdb_id") val tmdbId: Int,
     val type: String = "audio_hash",
+    @SerialName("fp_version") val fpVersion: Int = 1,
     @SerialName("audio_hashes") val audioHashes: List<AudioHashEntry> = emptyList()
 )
 

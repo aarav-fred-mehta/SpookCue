@@ -1,7 +1,9 @@
 package dev.spookcue.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,10 +22,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccessTime
-import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -37,7 +36,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,28 +51,24 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import coil.request.CachePolicy
 import coil.request.ImageRequest
 import dev.spookcue.R
 import dev.spookcue.data.model.JumpScare
 import dev.spookcue.data.model.MovieCatalogItem
 import dev.spookcue.data.model.MovieDetails
-import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import coil.request.CachePolicy
-import dev.spookcue.ui.theme.LunarBorder
-import dev.spookcue.ui.theme.LunarSlateMuted
 import dev.spookcue.ui.theme.CrimsonDark
 import dev.spookcue.ui.theme.CrimsonLight
 import dev.spookcue.ui.theme.CrimsonPrimary
+import dev.spookcue.ui.theme.LunarBorder
+import dev.spookcue.ui.theme.LunarSlate
+import dev.spookcue.ui.theme.LunarSlateMuted
+import dev.spookcue.ui.theme.LunarSurface
+import dev.spookcue.ui.theme.LunarWhite
 import dev.spookcue.ui.theme.PureBlack
 import dev.spookcue.ui.theme.SurfaceDark
 import dev.spookcue.ui.theme.TextPrimary
 import dev.spookcue.ui.theme.TextSecondary
-import dev.spookcue.util.formatLastSynced
 import dev.spookcue.util.formatTimeMs
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -90,6 +88,7 @@ fun MovieDetailBottomSheet(
     val imageRequest = remember(posterUrl) {
         ImageRequest.Builder(context)
             .data(posterUrl)
+            .size(185, 278)
             .crossfade(150)
             .memoryCachePolicy(CachePolicy.ENABLED)
             .diskCachePolicy(CachePolicy.ENABLED)
@@ -135,6 +134,7 @@ fun MovieDetailBottomSheet(
                             model = imageRequest,
                             contentDescription = movie.title,
                             contentScale = ContentScale.Crop,
+                            colorFilter = PosterDimColorFilter,
                             modifier = Modifier.fillMaxSize()
                         )
                     } else {
@@ -153,12 +153,12 @@ fun MovieDetailBottomSheet(
                     Text(
                         text = movie.title,
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = CrimsonPrimary,
+                        color = LunarWhite,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
 
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
 
                     val metaText = listOfNotNull(
                         movie.releaseYear?.takeIf { it > 0 }?.toString(),
@@ -170,7 +170,7 @@ fun MovieDetailBottomSheet(
                         color = TextSecondary
                     )
 
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(10.dp))
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -188,47 +188,6 @@ fun MovieDetailBottomSheet(
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                             )
                         }
-                    }
-
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    // Sync capability status
-                    val hasAcoustic = movie.hasAcousticSync
-                    val syncLabel = if (hasAcoustic) "Acoustic Landmark Sync" else "Manual Clock Sync"
-                    val syncIcon = if (hasAcoustic) Icons.Default.GraphicEq else Icons.Default.AccessTime
-                    val syncColor = if (hasAcoustic) CrimsonLight else TextSecondary
-
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = syncIcon,
-                            contentDescription = null,
-                            tint = syncColor,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = syncLabel,
-                            fontSize = 11.sp,
-                            color = syncColor
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(4.dp))
-
-                    // Last Synced Info
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.Schedule,
-                            contentDescription = null,
-                            tint = TextSecondary,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "Last synced: ${formatLastSynced(movie.lastSyncedAt)}",
-                            fontSize = 11.sp,
-                            color = TextSecondary
-                        )
                     }
                 }
             }
@@ -250,7 +209,7 @@ fun MovieDetailBottomSheet(
                     letterSpacing = 1.sp
                 )
 
-                // Legend
+                // Major / Minor Legend Key
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -285,7 +244,7 @@ fun MovieDetailBottomSheet(
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator(
-                        color = CrimsonPrimary,
+                        color = LunarSlateMuted,
                         modifier = Modifier.size(20.dp),
                         strokeWidth = 2.dp
                     )
@@ -333,28 +292,29 @@ fun MovieDetailBottomSheet(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Primary Action: Start Sync
-            val buttonText = if (movie.hasAcousticSync) "START ACOUSTIC SYNC" else "START MANUAL SYNC"
+            // Primary Action: Start Scare Alerts (neutral dark slate with subtle muted crimson accent)
             Button(
                 onClick = onStartSync,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
                 shape = RoundedCornerShape(8.dp),
+                border = BorderStroke(1.dp, CrimsonLight.copy(alpha = 0.55f)),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = CrimsonPrimary,
-                    contentColor = TextPrimary
+                    containerColor = LunarSurface,
+                    contentColor = LunarWhite
                 )
             ) {
                 Icon(
                     imageVector = Icons.Default.PlayArrow,
                     contentDescription = null,
+                    tint = CrimsonLight,
                     modifier = Modifier.size(22.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = buttonText,
-                    fontSize = 15.sp,
+                    text = "START SCARE ALERTS",
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp
                 )
@@ -378,12 +338,16 @@ private fun ScarePreviewRow(scare: JumpScare) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
-            color = if (isMajor) CrimsonLight else CrimsonDark,
-            shape = RoundedCornerShape(4.dp)
+            color = if (isMajor) CrimsonDark.copy(alpha = 0.45f) else LunarSurface,
+            shape = RoundedCornerShape(4.dp),
+            border = BorderStroke(
+                width = 1.dp,
+                color = if (isMajor) CrimsonLight.copy(alpha = 0.35f) else LunarBorder
+            )
         ) {
             Text(
                 text = scare.resolvedTimeMs.formatTimeMs(),
-                color = TextPrimary,
+                color = if (isMajor) TextPrimary else LunarSlate,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -393,7 +357,7 @@ private fun ScarePreviewRow(scare: JumpScare) {
         Spacer(modifier = Modifier.width(8.dp))
 
         Surface(
-            color = if (isMajor) CrimsonDark else PureBlack,
+            color = if (isMajor) CrimsonDark.copy(alpha = 0.65f) else PureBlack,
             shape = RoundedCornerShape(3.dp)
         ) {
             Text(
@@ -423,7 +387,9 @@ private fun ScarePreviewRow(scare: JumpScare) {
         Spacer(modifier = Modifier.width(4.dp))
 
         Icon(
-            imageVector = if (isRevealed) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+            painter = painterResource(
+                id = if (isRevealed) R.drawable.ic_visibility_off else R.drawable.ic_visibility
+            ),
             contentDescription = if (isRevealed) "Hide" else "Reveal",
             tint = LunarSlateMuted,
             modifier = Modifier.size(16.dp)

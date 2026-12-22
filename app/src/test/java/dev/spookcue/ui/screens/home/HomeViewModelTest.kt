@@ -150,6 +150,8 @@ class HomeViewModelTest {
         val state = vm.uiState.value
 
         assertFalse(state.theaterMovies.any { it.tmdbId == 2082 })
+        assertFalse(state.popularHomeMovies.any { it.tmdbId == 999002 })
+        assertEquals(2, state.totalMovieCount)
         assertTrue(state.theaterMovies.any { it.tmdbId == testNewItem.tmdbId })
         assertTrue(state.popularHomeMovies.any { it.tmdbId == 8329 })
         assertEquals(8329, state.popularHomeMovies.first().tmdbId)
@@ -236,6 +238,6 @@ class HomeViewModelTest {
             syncedTimestamps[tmdbId] = timestamp
         }
 
-        override suspend fun getMovieCount(): Int = moviesFlow.value.size
+        override suspend fun getMovieCount(): Int = moviesFlow.value.count { it.hasAcousticSync }
     }
 }

@@ -10,6 +10,10 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val showDebugMenu: Boolean = providers.gradleProperty("showDebugMenu")
+    .map { it.equals("true", ignoreCase = true) }
+    .getOrElse(false)
+
 android {
     namespace = "dev.spookcue"
     compileSdk = 35
@@ -20,6 +24,8 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+
+        buildConfigField("boolean", "SHOW_DEBUG_MENU", showDebugMenu.toString())
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -79,6 +85,16 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+
+    sourceSets {
+        getByName("main") {
+            java.srcDir(if (showDebugMenu) "src/debugMenu/java" else "src/noDebugMenu/java")
+            if (showDebugMenu) {
+                res.srcDir("src/debugMenu/res")
+            }
+        }
     }
 
     testOptions {
@@ -112,7 +128,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons)
+    implementation(libs.androidx.compose.material.icons.core)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
@@ -128,7 +144,6 @@ dependencies {
 
     // Networking & Serialization
     implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
 

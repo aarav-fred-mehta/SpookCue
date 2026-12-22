@@ -3,6 +3,7 @@ package dev.spookcue.ui.screens.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.spookcue.alert.HapticManager
 import dev.spookcue.data.local.UserPreferencesManager
 import dev.spookcue.data.remote.DeltaSyncManager
 import dev.spookcue.data.repository.MovieRepository
@@ -29,7 +30,8 @@ data class SettingsUiState(
 class SettingsViewModel @Inject constructor(
     private val deltaSyncManager: DeltaSyncManager,
     private val movieRepository: MovieRepository,
-    private val preferencesManager: UserPreferencesManager
+    private val preferencesManager: UserPreferencesManager,
+    private val hapticManager: HapticManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -73,6 +75,7 @@ class SettingsViewModel @Inject constructor(
     fun setHapticPattern(pattern: String) {
         preferencesManager.setHapticPattern(pattern)
         _uiState.update { it.copy(hapticPattern = pattern) }
+        hapticManager.previewPattern(pattern)
     }
 
     fun syncCatalogNow() {

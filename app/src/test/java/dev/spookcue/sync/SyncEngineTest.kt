@@ -137,7 +137,7 @@ class SyncEngineTest {
         syncEngine.start(sampleMovie, syncData)
         assertTrue(syncEngine.state.value is SyncState.FindingProgress)
 
-        // Window 1 at system time 1000L — 10 primary matches, 2 runner-up (ratio = 5.0, votes = 10)
+        // Window 1 at system time 1000L — 10 primary matches, 2 runner-up (weighted ratio >= 3.5, votes = 10)
         val window1 = listOf(
             AudioHashEntry(h = 2001, t = 0L),
             AudioHashEntry(h = 2002, t = 500L),
@@ -155,12 +155,11 @@ class SyncEngineTest {
         syncEngine.onAudioHashesExtracted(window1, bufferDurationMs = 2500L)
 
         // Candidate 1 registered — should still be in FindingProgress awaiting confirmation
-        // (ratio >= 3.0 && votes >= 10 -> requiredHits = 2)
         val stateAfterWindow1 = syncEngine.state.value
         assertTrue("Expected FindingProgress pending consensus confirmation but was $stateAfterWindow1", stateAfterWindow1 is SyncState.FindingProgress)
 
-        // Window 2 at system time 1500L (+500ms), movie advanced by +500ms
-        val window2 = listOf(
+        // Window 2 only 500ms later — must NOT lock yet (overlapping hop < 2000ms span)
+        val windowOverlap = listOf(
             AudioHashEntry(h = 2002, t = 0L),
             AudioHashEntry(h = 2003, t = 500L),
             AudioHashEntry(h = 2004, t = 1000L),
@@ -172,13 +171,66 @@ class SyncEngineTest {
             AudioHashEntry(h = 2010, t = 4000L),
             AudioHashEntry(h = 2011, t = 4500L)
         )
-
         simulatedTime = 1500L
-        syncEngine.onAudioHashesExtracted(window2, bufferDurationMs = 2500L)
+        syncEngine.onAudioHashesExtracted(windowOverlap, bufferDurationMs = 2500L)
+        assertTrue("Should NOT lock on overlapping 500ms hop before >= 2000ms span",
+            syncEngine.state.value is SyncState.FindingProgress)
 
-        // Consensus confirmed with 2 hits (ratio >= 3.0 && votes >= 10)
-        val stateAfterWindow2 = syncEngine.state.value
-        assertTrue("Expected MoviePlaying after consensus confirmation but was $stateAfterWindow2", stateAfterWindow2 is SyncState.MoviePlaying)
+        // Window 3 at system time 3000L (+2000ms span from first hit), movie advanced by +2000ms
+        val windowSpanMet = listOf(
+            AudioHashEntry(h = 2001, t = 0L),
+            AudioHashEntry(h = 2002, t = 500L),
+            AudioHashEntry(h = 2003, t = 1000L),
+            AudioHashEntry(h = 2004, t = 1500L),
+            AudioHashEntry(h = 2005, t = 2000L),
+            AudioHashEntry(h = 2006, t = 2500L),
+            AudioHashEntry(h = 2007, t = 3000L),
+            AudioHashEntry(h = 2008, t = 3500L),
+            AudioHashEntry(h = 2009, t = 4000L),
+            AudioHashEntry(h = 2010, t = 4500L)
+        ).map { AudioHashEntry(h = it.h, t = it.t - 2000L) }
+
+        simulatedTime = 3000L
+        syncEngine.onAudioHashesExtracted(windowSpanMet, bufferDurationMs = 2500L)
+
+        // Consensus confirmed once real span >= 2000ms (ratio >= 3.5 && votes >= 10)
+        val stateAfterSpan = syncEngine.state.value
+        assertTrue("Expected MoviePlaying after >= 2000ms consensus span but was $stateAfterSpan", stateAfterSpan is SyncState.MoviePlaying)
+    }
+
+    @Test
+    fun testMultiHypothesisTrackerSurvivesSpuriousCandidate() {
+        val syncData = MovieSyncData(
+            tmdbId = 202,
+            type = "audio_hash",
+            audioHashes = (0..11).map { i -> AudioHashEntry(h = 3100 + i, t = 20_000L + i * 500L) } +
+                listOf(AudioHashEntry(h = 3100, t = 90_000L), AudioHashEntry(h = 3101, t = 90_500L)) +
+                (0..11).map { i -> AudioHashEntry(h = 4100 + i, t = 300_000L + i * 500L) } +
+                listOf(AudioHashEntry(h = 4100, t = 400_000L), AudioHashEntry(h = 4101, t = 400_500L))
+        )
+        syncEngine.start(sampleMovie, syncData)
+
+        // Real candidate at t=1000ms (20s offset)
+        val realW1 = (0..9).map { i -> AudioHashEntry(h = 3100 + i, t = i * 500L) }
+        simulatedTime = 1000L
+        syncEngine.onAudioHashesExtracted(realW1, bufferDurationMs = 2500L)
+        assertTrue(syncEngine.state.value is SyncState.FindingProgress)
+
+        // Spurious unrelated candidate arrives at t=2000ms (300s offset) — must NOT clobber real track!
+        val spuriousW = (0..9).map { i -> AudioHashEntry(h = 4100 + i, t = i * 500L) }
+        simulatedTime = 2000L
+        syncEngine.onAudioHashesExtracted(spuriousW, bufferDurationMs = 2500L)
+        assertTrue(syncEngine.state.value is SyncState.FindingProgress)
+
+        // Real candidate returns at t=3000ms (+2000ms from first hit) and confirms lock at ~24.5s!
+        val realW2 = (0..9).map { i -> AudioHashEntry(h = 3100 + i, t = i * 500L - 2000L) }
+        simulatedTime = 3000L
+        syncEngine.onAudioHashesExtracted(realW2, bufferDurationMs = 2500L)
+        assertTrue("Multi-hypothesis tracker should preserve real track across spurious hit",
+            syncEngine.state.value is SyncState.MoviePlaying)
+        val playing = syncEngine.state.value as SyncState.MoviePlaying
+        assertTrue("Expected lock near 24.5s but was ${playing.currentMovieTimeMs}ms",
+            playing.currentMovieTimeMs in 23_000L..26_000L)
     }
 
     @Test
@@ -244,8 +296,41 @@ class SyncEngineTest {
         )
         syncEngine.onAudioHashesExtracted(correctionHashes, bufferDurationMs = 3000L)
         // Bounded match finds offset ~25_000 + 3000 = 28_000ms, drift = 28_000 - 36_000 = -8000ms
-        // -8000ms exceeds DRIFT_CORRECTION_MAX_MS so no correction
+        // -8000ms exceeds DRIFT_CORRECTION_MAX_MS (2500ms) so no correction
         assertEquals(36_000L, movieClock.getCurrentMovieTimeMs())
+    }
+
+    @Test
+    fun testDriftCorrectionRejectsLargeOffsetAndWeakMatchesAndAppliesStrongTightDrift() {
+        // 24 unique hashes spread over 10s so we can test 10-vote strong vs 5-vote weak vs 4s offset drift
+        val richSyncData = MovieSyncData(
+            tmdbId = 202,
+            type = "audio_hash",
+            audioHashes = (0 until 24).map { i -> AudioHashEntry(h = 8001 + i, t = 20_000L + i * 500L) }
+        )
+        syncEngine.start(sampleMovie, richSyncData)
+
+        // Fast-lock at 20_000 + 3_000 = 23_000ms (simulatedTime = 5_000ms)
+        val lockHashes = (0 until 12).map { i -> AudioHashEntry(h = 8001 + i, t = i * 500L) }
+        simulatedTime = 5_000L
+        syncEngine.onAudioHashesExtracted(lockHashes, bufferDurationMs = 3000L)
+        assertEquals(23_000L, movieClock.getCurrentMovieTimeMs())
+
+        // 1. Advance 6s -> clock at 29_000ms; match at 25_000ms (drift = -4000ms > 2500ms max) -> must NOT steer clock
+        simulatedTime = 11_000L
+        val largeDriftHashes = (4 until 16).map { i -> AudioHashEntry(h = 8001 + i, t = (i - 4) * 500L) } // offset 22_000 + 3_000 = 25_000
+        syncEngine.onAudioHashesExtracted(largeDriftHashes, bufferDurationMs = 3000L)
+        assertEquals(29_000L, movieClock.getCurrentMovieTimeMs())
+
+        // 2. Weak 5-vote match at 27_500ms (drift = -1500ms, within max, but votes=5 < DRIFT_MIN_VOTES=10) -> must NOT steer clock
+        val weakTightHashes = (9 until 14).map { i -> AudioHashEntry(h = 8001 + i, t = (i - 9) * 500L) } // offset 24_500 + 3_000 = 27_500
+        syncEngine.onAudioHashesExtracted(weakTightHashes, bufferDurationMs = 3000L)
+        assertEquals(29_000L, movieClock.getCurrentMovieTimeMs())
+
+        // 3. Strong 12-vote match at 27_500ms (drift = -1500ms, votes=12 >= 10, ratio >> 2.0) -> applies 0.15 * -1500 = -225ms
+        val strongTightHashes = (9 until 21).map { i -> AudioHashEntry(h = 8001 + i, t = (i - 9) * 500L) } // offset 24_500 + 3_000 = 27_500
+        syncEngine.onAudioHashesExtracted(strongTightHashes, bufferDurationMs = 3000L)
+        assertEquals(28_775L, movieClock.getCurrentMovieTimeMs())
     }
 
     @Test
@@ -274,7 +359,7 @@ class SyncEngineTest {
         syncEngine.togglePause()
         assertTrue(syncEngine.state.value is SyncState.MoviePaused)
 
-        // Provide hashes near paused position (22_000L)
+        // Provide 6 hashes near paused position (22_000L) — matchBounded requires minVotes = 5, minScore = 4.0f
         val resumeHashes = listOf(
             AudioHashEntry(h = 1005, t = 0L),
             AudioHashEntry(h = 1006, t = 500L),
@@ -297,83 +382,82 @@ class SyncEngineTest {
         // Lock the engine to position 20_000ms via fast-lock
         syncEngine.start(sampleMovie, sampleHashSyncData)
 
-        val lockHashes = listOf(
-            AudioHashEntry(h = 1001, t = 0L),
-            AudioHashEntry(h = 1002, t = 500L),
-            AudioHashEntry(h = 1003, t = 1000L),
-            AudioHashEntry(h = 1004, t = 1500L),
-            AudioHashEntry(h = 1005, t = 2000L),
-            AudioHashEntry(h = 1006, t = 2500L),
-            AudioHashEntry(h = 1007, t = 3000L),
-            AudioHashEntry(h = 1008, t = 3500L),
-            AudioHashEntry(h = 1009, t = 4000L),
-            AudioHashEntry(h = 1010, t = 4500L),
-            AudioHashEntry(h = 1011, t = 5000L),
-            AudioHashEntry(h = 1012, t = 5500L)
-        )
+        val lockHashes = (0..11).map { AudioHashEntry(h = 1001 + it, t = it * 500L) }
         simulatedTime = 5000L
         syncEngine.onAudioHashesExtracted(lockHashes, bufferDurationMs = 3000L)
         assertTrue("Should be MoviePlaying after lock", syncEngine.state.value is SyncState.MoviePlaying)
 
-        // Now simulate 8 consecutive bounded misses within the 15s validation window.
-        // Send garbage hashes that won't match anything in the index.
         val garbageHashes = listOf(
             AudioHashEntry(h = 999001, t = 0L),
             AudioHashEntry(h = 999002, t = 500L),
             AudioHashEntry(h = 999003, t = 1000L)
         )
 
-        // Send 7 misses — still within threshold, should stay MoviePlaying
-        for (i in 1..7) {
-            simulatedTime = 5000L + (i * 1500L)  // advance ~1.5s each, still within 15s window
+        // 21 active misses within 30s window — still below threshold (22), stay MoviePlaying
+        for (i in 1..21) {
+            simulatedTime = 5000L + (i * 1200L)
             syncEngine.onAudioHashesExtracted(garbageHashes, bufferDurationMs = 3000L)
         }
-        assertTrue("Should still be MoviePlaying after 7 misses", syncEngine.state.value is SyncState.MoviePlaying)
+        assertTrue("Should still be MoviePlaying after 21 misses", syncEngine.state.value is SyncState.MoviePlaying)
 
-        // 8th miss — crosses threshold → should force resync back to FindingProgress
-        simulatedTime = 5000L + (8 * 1500L)  // = 17_000ms, which is 12_000ms after lock (within 15s window)
+        // 22nd active miss within 30s window — crosses POST_LOCK_MISS_THRESHOLD (22) -> forceResync
+        simulatedTime = 5000L + (22 * 1200L)
         syncEngine.onAudioHashesExtracted(garbageHashes, bufferDurationMs = 3000L)
         assertTrue("Should be FindingProgress after post-lock validation failure",
             syncEngine.state.value is SyncState.FindingProgress)
     }
 
     @Test
-    fun testPostLockValidationNotTriggeredAfterWindow() {
-        // Lock the engine
+    fun testPostLockValidationNotTriggeredImmediatelyAfterWindowAndRecoversOnSustainedLoss() {
         syncEngine.start(sampleMovie, sampleHashSyncData)
 
-        val lockHashes = listOf(
-            AudioHashEntry(h = 1001, t = 0L),
-            AudioHashEntry(h = 1002, t = 500L),
-            AudioHashEntry(h = 1003, t = 1000L),
-            AudioHashEntry(h = 1004, t = 1500L),
-            AudioHashEntry(h = 1005, t = 2000L),
-            AudioHashEntry(h = 1006, t = 2500L),
-            AudioHashEntry(h = 1007, t = 3000L),
-            AudioHashEntry(h = 1008, t = 3500L),
-            AudioHashEntry(h = 1009, t = 4000L),
-            AudioHashEntry(h = 1010, t = 4500L),
-            AudioHashEntry(h = 1011, t = 5000L),
-            AudioHashEntry(h = 1012, t = 5500L)
-        )
+        val lockHashes = (0..11).map { AudioHashEntry(h = 1001 + it, t = it * 500L) }
         simulatedTime = 5000L
         syncEngine.onAudioHashesExtracted(lockHashes, bufferDurationMs = 3000L)
         assertTrue("Should be MoviePlaying after lock", syncEngine.state.value is SyncState.MoviePlaying)
 
-        // Jump system time to well beyond the 15s validation window
-        simulatedTime = 25_000L  // 20s after lock
-
-        // Send 10 consecutive misses — but outside validation window, so no resync
+        // Jump past the 30s post-lock validation window
         val garbageHashes = listOf(
             AudioHashEntry(h = 999001, t = 0L),
             AudioHashEntry(h = 999002, t = 500L)
         )
 
-        for (i in 1..10) {
-            simulatedTime = 25_000L + (i * 1000L)
+        // 22 misses after 30s window — below SUSTAINED_LOSS_MISS_THRESHOLD (28), stay MoviePlaying
+        for (i in 1..22) {
+            simulatedTime = 40_000L + (i * 1000L)
             syncEngine.onAudioHashesExtracted(garbageHashes, bufferDurationMs = 3000L)
         }
-        assertTrue("Should still be MoviePlaying — misses are outside validation window",
+        assertTrue("Should still be MoviePlaying below sustained loss threshold",
+            syncEngine.state.value is SyncState.MoviePlaying)
+
+        // Reach 28 consecutive active misses -> sustained sync loss triggers resync
+        for (i in 23..28) {
+            simulatedTime = 40_000L + (i * 1000L)
+            syncEngine.onAudioHashesExtracted(garbageHashes, bufferDurationMs = 3000L)
+        }
+        assertTrue("Should resync after 28 consecutive active misses",
+            syncEngine.state.value is SyncState.FindingProgress)
+    }
+
+    @Test
+    fun testQuietAudioEnergySkipsMissCounting() {
+        syncEngine.start(sampleMovie, sampleHashSyncData)
+        val lockHashes = (0..11).map { AudioHashEntry(h = 1001 + it, t = it * 500L) }
+        simulatedTime = 5000L
+        syncEngine.onAudioHashesExtracted(lockHashes, bufferDurationMs = 3000L)
+        assertTrue(syncEngine.state.value is SyncState.MoviePlaying)
+
+        // Feed quiet room audio (~18-25 dB, below PAUSE_SILENCE_MAX_DB = 36f)
+        val quietSamples = ShortArray(512) { 10 }
+        repeat(10) { audioEnergyMeter.processFrame(quietSamples) }
+        assertTrue(audioEnergyMeter.getInstantEnergyDb() > 0f && audioEnergyMeter.isEnergyDropped())
+
+        val garbageHashes = listOf(AudioHashEntry(h = 999001, t = 0L))
+        for (i in 1..10) {
+            simulatedTime = 5000L + (i * 1000L)
+            syncEngine.onAudioHashesExtracted(garbageHashes, bufferDurationMs = 3000L)
+        }
+        assertTrue("Quiet scenes must not count toward post-lock resync misses",
             syncEngine.state.value is SyncState.MoviePlaying)
     }
 

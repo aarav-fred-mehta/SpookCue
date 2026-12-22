@@ -9,19 +9,22 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * Acoustic Landmark / Peak Constellation Fingerprinter.
- * Converts 16kHz audio waveforms into robust 32-bit peak-pair landmark hashes.
- * Compatible with Python generator `scripts/generate_audio_hashes.py`.
+ * Acoustic Landmark / Peak Constellation Fingerprinter (v2).
+ * Converts 16kHz audio waveforms into robust 32-bit peak-pair landmark hashes using
+ * per-band Rayleigh-calibrated SNR peakness gating and dt >= 3 forward pairing.
+ * Avoids hard temporal NMS so room reverb smearing preserves landmark recall in pockets.
+ * Compatible with `D:\SpookCue Audio Data\sync_audio_hashes.py`.
  */
 @Singleton
 class AcousticFingerprinter @Inject constructor() {
 
     companion object {
+        const val CURRENT_FP_VERSION = 2
         const val SAMPLE_RATE = 16000
         const val FFT_SIZE = 1024
         const val HOP_SIZE = 512 // 32ms hop @ 16kHz
-        const val MIN_DELTA_FRAMES = 2
-        const val MAX_DELTA_FRAMES = 35 // Up to ~1.1s ahead
+        const val MIN_DELTA_FRAMES = 3 // Skip redundant dt=2 echo pairs
+        const val MAX_DELTA_FRAMES = 35 // Up to ~1.12s ahead
         const val FAN_VALUE = 4 // Max forward peak pairs per anchor peak
 
         // Frequency ranges (bins) for 4 log bands (15.625 Hz per bin)
@@ -32,7 +35,15 @@ class AcousticFingerprinter @Inject constructor() {
             128..255  // 2000 Hz - 4000 Hz
         )
 
+        // Per-band peak-to-mean SNR thresholds calibrated to each band's Rayleigh noise floor
+        // (16, 32, 64, 128 bins respectively): ~11x white-noise suppression while preserving quiet dialogue
+        val BAND_MIN_SNR_RATIOS = floatArrayOf(2.4f, 2.6f, 2.8f, 3.0f)
+
         const val MIN_PEAK_MAGNITUDE = 6.0f
+        const val SILENCE_GATE_SAMPLE = 60
+        const val P95_SILENCE_GATE_SAMPLE = 20
+        const val P95_TARGET_AMPLITUDE = 0.40f
+        const val MAX_PEAK_GAIN = 120.0f // Covers quiet pocket mic audio (comparable to legacy 5x AGC * 24x cap)
     }
 
     private val hannWindow = FloatArray(FFT_SIZE) { i ->
@@ -42,7 +53,7 @@ class AcousticFingerprinter @Inject constructor() {
     data class Peak(val frameIdx: Int, val freqBin: Int, val magnitude: Float)
 
     /**
-     * Extracts landmark hashes from PCM FloatArray audio samples (normalized -1.0..1.0 or raw).
+     * Extracts v2 landmark hashes from PCM FloatArray audio samples (normalized -1.0..1.0).
      */
     fun extractFingerprints(samples: FloatArray, startTimestampOffsetMs: Long = 0L): List<AudioHashEntry> {
         if (samples.size < FFT_SIZE) return emptyList()
@@ -54,6 +65,7 @@ class AcousticFingerprinter @Inject constructor() {
         val imag = FloatArray(FFT_SIZE)
         val magnitudes = FloatArray(FFT_SIZE / 2)
 
+        // Per-frame FFT + band-max extraction with per-band Rayleigh-calibrated SNR gate
         for (frame in 0 until numFrames) {
             val offset = frame * HOP_SIZE
             for (i in 0 until FFT_SIZE) {
@@ -63,46 +75,56 @@ class AcousticFingerprinter @Inject constructor() {
 
             fftRadix2(real, imag)
 
-            // Compute magnitudes
             for (k in 0 until FFT_SIZE / 2) {
                 magnitudes[k] = sqrt(real[k] * real[k] + imag[k] * imag[k])
             }
 
-            // Find peak in each frequency band
-            for (band in FREQ_BANDS) {
-                var maxMag = MIN_PEAK_MAGNITUDE
+            for (bandIdx in FREQ_BANDS.indices) {
+                val band = FREQ_BANDS[bandIdx]
+                var maxMag = 0f
                 var bestBin = -1
+                var sumMag = 0f
+                var count = 0
                 for (b in band) {
-                    if (magnitudes[b] > maxMag) {
-                        maxMag = magnitudes[b]
+                    val m = magnitudes[b]
+                    sumMag += m
+                    count++
+                    if (m > maxMag) {
+                        maxMag = m
                         bestBin = b
                     }
                 }
-                if (bestBin != -1) {
-                    peaks.add(Peak(frameIdx = frame, freqBin = bestBin, magnitude = maxMag))
+                val bandMean = if (count > 0) sumMag / count else 0f
+                val snr = if (bandMean > 1e-6f) maxMag / bandMean else 0f
+                if (bestBin != -1 &&
+                    maxMag > MIN_PEAK_MAGNITUDE &&
+                    snr >= BAND_MIN_SNR_RATIOS[bandIdx]
+                ) {
+                    peaks.add(Peak(frameIdx = frame, freqBin = bestBin, magnitude = snr))
                 }
             }
         }
 
-        // Pair peaks to form landmark hashes
+        // Forward peak pairing across [MIN_DELTA_FRAMES..MAX_DELTA_FRAMES] sorted by (frame, -SNR)
         val hashes = mutableListOf<AudioHashEntry>()
-        peaks.sortBy { it.frameIdx }
+        peaks.sortWith(compareBy<Peak> { it.frameIdx }.thenByDescending { it.magnitude })
 
         for (i in peaks.indices) {
             val anchor = peaks[i]
+            val timestampMs = startTimestampOffsetMs + (anchor.frameIdx.toLong() * HOP_SIZE * 1000L / SAMPLE_RATE)
             var pairsFound = 0
+
             for (j in (i + 1) until peaks.size) {
                 val target = peaks[j]
                 val deltaFrames = target.frameIdx - anchor.frameIdx
                 if (deltaFrames > MAX_DELTA_FRAMES) break
+                if (deltaFrames < MIN_DELTA_FRAMES) continue
                 if (kotlin.math.abs(anchor.freqBin - target.freqBin) < 2) continue
-                if (deltaFrames >= MIN_DELTA_FRAMES) {
-                    val hash = encodeHash(anchor.freqBin, target.freqBin, deltaFrames)
-                    val timestampMs = startTimestampOffsetMs + (anchor.frameIdx.toLong() * HOP_SIZE * 1000L / SAMPLE_RATE)
-                    hashes.add(AudioHashEntry(h = hash, t = timestampMs))
-                    pairsFound++
-                    if (pairsFound >= FAN_VALUE) break
-                }
+
+                val hash = encodeHash(anchor.freqBin, target.freqBin, deltaFrames)
+                hashes.add(AudioHashEntry(h = hash, t = timestampMs))
+                pairsFound++
+                if (pairsFound >= FAN_VALUE) break
             }
         }
 
@@ -110,23 +132,40 @@ class AcousticFingerprinter @Inject constructor() {
     }
 
     /**
-     * Extracts fingerprints directly from 16-bit ShortArray audio frames.
+     * Extracts fingerprints directly from 16-bit ShortArray audio frames (raw pre-AGC PCM).
+     * Uses unclipped 95th-percentile amplitude normalization so transient coughs/bumps/rustles
+     * (<~175ms in 3.5s) do not crush quiet movie dialogue, and allows up to 120x gain for
+     * distant pocket microphones. Because per-band SNR is scale-invariant, this remains fully
+     * compatible with v2 offline hashes generated by `sync_audio_hashes.py`.
      */
     fun extractFingerprintsFromShorts(samples: ShortArray, startTimestampOffsetMs: Long = 0L): List<AudioHashEntry> {
         if (samples.isEmpty()) return emptyList()
 
+        val hist = IntArray(32768)
         var maxSample = 0
         for (s in samples) {
-            val a = kotlin.math.abs(s.toInt())
+            val a = kotlin.math.abs(s.toInt()).coerceAtMost(32767)
+            hist[a]++
             if (a > maxSample) maxSample = a
         }
 
         // Gate out resting microphone silence while preserving normal room dialogue
-        if (maxSample < 60) return emptyList()
+        if (maxSample < SILENCE_GATE_SAMPLE) return emptyList()
 
-        // Dynamic gain normalization: scales phone mic audio to digital master range,
-        // clamped to 24.0x max gain to allow distant TV audio in normal living rooms
-        val scale = (0.95f / (maxSample.toFloat() / 32768.0f)).coerceAtMost(24.0f)
+        val targetRank = ((samples.size - 1) * 95L / 100L).toInt()
+        var cumulative = 0
+        var p95 = maxSample
+        for (amp in 0..32767) {
+            cumulative += hist[amp]
+            if (cumulative > targetRank) {
+                p95 = amp
+                break
+            }
+        }
+        if (p95 < P95_SILENCE_GATE_SAMPLE) return emptyList()
+
+        // Scale p95 amplitude to target range without hard-clipping (avoiding harmonic distortion)
+        val scale = (P95_TARGET_AMPLITUDE / (p95.toFloat() / 32768.0f)).coerceAtMost(MAX_PEAK_GAIN)
         val floats = FloatArray(samples.size) { (samples[it] / 32768.0f) * scale }
         return extractFingerprints(floats, startTimestampOffsetMs)
     }

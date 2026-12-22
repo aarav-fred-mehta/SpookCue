@@ -7,11 +7,13 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.abs
 import kotlin.math.roundToLong
+import kotlin.math.sqrt
 
 /**
  * Matches live acoustic landmark hashes against a movie's precomputed hash index
- * using offset histogram voting (Shazam / Dejavu algorithm) with stop-word frequency
- * pruning and TF-IDF uniqueness weighting to prevent false locks on drone/ambient noise.
+ * using deduplicated offset histogram voting (Shazam / Dejavu algorithm), adjacent
+ * bucket merging (preventing 300ms boundary self-splitting), stop-word pruning, and
+ * smooth IDF uniqueness weighting to resist drones and ambient noise.
  */
 @Singleton
 class AudioHashMatcher @Inject constructor() {
@@ -19,17 +21,19 @@ class AudioHashMatcher @Inject constructor() {
     companion object {
         private const val TAG = "AudioHashMatcher"
         const val BUCKET_SIZE_MS = 300L // 300ms histogram resolution
-        const val MIN_CONSENSUS_VOTES = 8 // Minimum peak pair alignments required for full search
+        const val MIN_CONSENSUS_VOTES = 8 // Minimum unique peak pair alignments required for full search
         const val MIN_WEIGHTED_SCORE = 10.0f // Minimum uniqueness score required
-        const val CONFIDENCE_RATIO_THRESHOLD = 2.0f // Primary bucket score vs runner-up score
-        const val MAX_KEY_OCCURRENCES = 15 // Stop-word threshold to prune repetitive drone/noise frequencies
+        const val CONFIDENCE_RATIO_THRESHOLD = 2.0f // Primary merged window score vs runner-up score
+        const val MAX_KEY_OCCURRENCES = 35 // Softer stop-word cap paired with smooth IDF decay
     }
 
     data class HashMatchResult(
         val movieTimeMs: Long,
         val confidence: Float,
         val votes: Int,
-        val runnerUpVotes: Int = 0
+        val runnerUpVotes: Int = 0,
+        val score: Float = 0f,
+        val runnerUpScore: Float = 0f
     )
 
     data class HashMatchDiagnostics(
@@ -41,20 +45,31 @@ class AudioHashMatcher @Inject constructor() {
     )
 
     private class BucketStats {
-        var votes: Int = 0
+        // Deduplicates sample hashes per bucket: each unique hash casts at most 1 vote per bucket
+        val offsetByHash = mutableMapOf<Int, Long>()
         var score: Float = 0f
         var sumOffset: Long = 0L
 
-        fun add(offset: Long, weight: Float) {
-            votes++
-            score += weight
-            sumOffset += offset
-        }
+        val votes: Int get() = offsetByHash.size
 
-        fun averageOffset(): Long = if (votes > 0) sumOffset / votes else 0L
+        fun addIfAbsent(hash: Int, offset: Long, weight: Float) {
+            if (!offsetByHash.containsKey(hash)) {
+                offsetByHash[hash] = offset
+                score += weight
+                sumOffset += offset
+            }
+        }
     }
 
-    private val indexTable = mutableMapOf<Int, MutableList<Long>>()
+    private data class ScoredHistogram(
+        val votes: Int,
+        val score: Float,
+        val averageOffsetMs: Long,
+        val runnerUpVotes: Int,
+        val runnerUpScore: Float
+    )
+
+    private val indexTable = mutableMapOf<Int, LongArray>()
     private val keyFrequencyTable = mutableMapOf<Int, Int>()
     private var totalIndexedEntries = 0
 
@@ -124,6 +139,18 @@ class AudioHashMatcher @Inject constructor() {
         var prunedKeys = 0
         var prunedHashes = 0
         var skippedOutOfRange = 0
+
+        // Pre-allocate exact primitive LongArray buckets to avoid boxed Long / ArrayList churn
+        val writeCursors = HashMap<Int, Int>(keyFrequencyTable.size)
+        for ((h, freq) in keyFrequencyTable) {
+            if (freq > MAX_KEY_OCCURRENCES) {
+                prunedKeys++
+            } else {
+                indexTable[h] = LongArray(freq)
+                writeCursors[h] = 0
+            }
+        }
+
         for (i in entries.indices) {
             val canonicalT = resolvedTimes[i]
             if (canonicalT < 0L) {
@@ -131,17 +158,14 @@ class AudioHashMatcher @Inject constructor() {
                 continue
             }
             val h = entries[i].h
-            val freq = keyFrequencyTable[h] ?: 1
-            if (freq > MAX_KEY_OCCURRENCES) {
+            val bucket = indexTable[h]
+            if (bucket == null) {
                 prunedHashes++
                 continue
             }
-            val list = indexTable.getOrPut(h) { mutableListOf() }
-            list.add(canonicalT)
-        }
-
-        for ((_, freq) in keyFrequencyTable) {
-            if (freq > MAX_KEY_OCCURRENCES) prunedKeys++
+            val cursor = writeCursors[h] ?: 0
+            bucket[cursor] = canonicalT
+            writeCursors[h] = cursor + 1
         }
 
         val retained = totalIndexedEntries - prunedHashes - skippedOutOfRange
@@ -159,11 +183,85 @@ class AudioHashMatcher @Inject constructor() {
         lastDiagnostics = HashMatchDiagnostics()
     }
 
-    private fun computeKeyWeight(freq: Int): Float = when {
-        freq <= 2 -> 3.0f
-        freq <= 8 -> 2.0f
-        freq <= 20 -> 1.0f
-        else -> 0.5f
+    private fun computeKeyWeight(freq: Int): Float =
+        (2.5f / sqrt(freq.toFloat() + 1.0f)).coerceIn(0.4f, 1.8f)
+
+    private fun scoreHistogram(histogram: Map<Long, BucketStats>): ScoredHistogram? {
+        if (histogram.isEmpty()) return null
+
+        var bestBucketIdx = 0L
+        var bestNeighborIdx: Long? = null
+        var bestVotes = 0
+        var bestScore = -1f
+        var bestAvgOffset = 0L
+
+        // Merge each populated bucket with its stronger immediate neighbor (+/-1 bin),
+        // deduplicating any hash that appeared in both bins to avoid boundary self-splitting.
+        for ((bucketIdx, stats) in histogram) {
+            val left = histogram[bucketIdx - 1L]
+            val right = histogram[bucketIdx + 1L]
+            val neighborIdx: Long?
+            val neighbor: BucketStats?
+            when {
+                left == null && right == null -> {
+                    neighborIdx = null
+                    neighbor = null
+                }
+                right == null || (left != null && left.score >= right.score) -> {
+                    neighborIdx = bucketIdx - 1L
+                    neighbor = left
+                }
+                else -> {
+                    neighborIdx = bucketIdx + 1L
+                    neighbor = right
+                }
+            }
+
+            var mergedVotes = stats.votes
+            var mergedScore = stats.score
+            var mergedSumOffset = stats.sumOffset
+
+            if (neighbor != null) {
+                for ((h, off) in neighbor.offsetByHash) {
+                    if (!stats.offsetByHash.containsKey(h)) {
+                        val freq = keyFrequencyTable[h] ?: 1
+                        mergedVotes++
+                        mergedScore += computeKeyWeight(freq)
+                        mergedSumOffset += off
+                    }
+                }
+            }
+
+            if (mergedScore > bestScore || (mergedScore == bestScore && mergedVotes > bestVotes)) {
+                bestScore = mergedScore
+                bestVotes = mergedVotes
+                bestBucketIdx = bucketIdx
+                bestNeighborIdx = neighborIdx
+                bestAvgOffset = if (mergedVotes > 0) mergedSumOffset / mergedVotes else 0L
+            }
+        }
+
+        // Compute runner-up strictly outside the immediate neighborhood of the winning window
+        // so a split true peak cannot become its own runner-up.
+        var runnerUpScore = 0f
+        var runnerUpVotes = 0
+        for ((bucketIdx, stats) in histogram) {
+            val nearPrimary = abs(bucketIdx - bestBucketIdx) <= 1L
+            val nearNeighbor = bestNeighborIdx != null && abs(bucketIdx - bestNeighborIdx) <= 1L
+            if (nearPrimary || nearNeighbor) continue
+            if (stats.score > runnerUpScore || (stats.score == runnerUpScore && stats.votes > runnerUpVotes)) {
+                runnerUpScore = stats.score
+                runnerUpVotes = stats.votes
+            }
+        }
+
+        return ScoredHistogram(
+            votes = bestVotes,
+            score = bestScore,
+            averageOffsetMs = bestAvgOffset,
+            runnerUpVotes = runnerUpVotes,
+            runnerUpScore = runnerUpScore
+        )
     }
 
     /**
@@ -186,27 +284,24 @@ class AudioHashMatcher @Inject constructor() {
             val weight = computeKeyWeight(freq)
             for (movieT in movieTimestamps) {
                 val offset = movieT - sample.t
-                val bucketKey = ((offset.toDouble() / BUCKET_SIZE_MS).roundToLong()) * BUCKET_SIZE_MS
-                val stats = histogram.getOrPut(bucketKey) { BucketStats() }
-                stats.add(offset, weight)
+                val bucketIdx = (offset.toDouble() / BUCKET_SIZE_MS).roundToLong()
+                val stats = histogram.getOrPut(bucketIdx) { BucketStats() }
+                stats.addIfAbsent(sample.h, offset, weight)
             }
         }
 
-        if (histogram.isEmpty()) {
+        val scored = scoreHistogram(histogram)
+        if (scored == null) {
             lastDiagnostics = HashMatchDiagnostics(totalHashes = sampleHashes.size)
             return null
         }
 
-        val sortedBuckets = histogram.entries.sortedByDescending { it.value.score }
-        val best = sortedBuckets.first()
-        val runnerUpScore = sortedBuckets.getOrNull(1)?.value?.score ?: 0f
-        val runnerUpVotes = sortedBuckets.getOrNull(1)?.value?.votes ?: 0
-
-        val score = best.value.score
-        val votes = best.value.votes
+        val votes = scored.votes
+        val score = scored.score
+        val runnerUpScore = scored.runnerUpScore
+        val runnerUpVotes = scored.runnerUpVotes
         val ratio = if (runnerUpScore > 0f) score / runnerUpScore else score
-        val actualOffset = best.value.averageOffset()
-        val estimatedMovieTimeMs = (actualOffset + bufferDurationMs).coerceAtLeast(0L)
+        val estimatedMovieTimeMs = (scored.averageOffsetMs + bufferDurationMs).coerceAtLeast(0L)
 
         val isLocked = votes >= MIN_CONSENSUS_VOTES && score >= MIN_WEIGHTED_SCORE &&
             (runnerUpScore == 0f || ratio >= CONFIDENCE_RATIO_THRESHOLD)
@@ -226,7 +321,9 @@ class AudioHashMatcher @Inject constructor() {
                 movieTimeMs = estimatedMovieTimeMs,
                 confidence = confidence,
                 votes = votes,
-                runnerUpVotes = runnerUpVotes
+                runnerUpVotes = runnerUpVotes,
+                score = score,
+                runnerUpScore = runnerUpScore
             )
         } else {
             AppLogger.d(TAG, "Acoustic candidate rejected: Votes=$votes (score=%.1f), runnerUpVotes=$runnerUpVotes (runnerScore=%.1f, ratio=%.1f), estTime=${estimatedMovieTimeMs / 1000}s".format(score, runnerUpScore, ratio))
@@ -243,7 +340,10 @@ class AudioHashMatcher @Inject constructor() {
         sampleHashes: List<AudioHashEntry>,
         expectedMovieTimeMs: Long,
         bufferDurationMs: Long = 3500L,
-        windowMs: Long = 15_000L
+        windowMs: Long = 8_000L,
+        minVotes: Int = 5,
+        minScore: Float = 4.0f,
+        minRunnerUpRatio: Float = 1.4f
     ): HashMatchResult? {
         if (indexTable.isEmpty() || sampleHashes.isEmpty()) {
             lastDiagnostics = HashMatchDiagnostics(totalHashes = sampleHashes.size)
@@ -263,29 +363,34 @@ class AudioHashMatcher @Inject constructor() {
             for (movieT in movieTimestamps) {
                 val offset = movieT - sample.t
                 if (offset in minOffset..maxOffset) {
-                    val bucketKey = ((offset.toDouble() / BUCKET_SIZE_MS).roundToLong()) * BUCKET_SIZE_MS
-                    val stats = histogram.getOrPut(bucketKey) { BucketStats() }
-                    stats.add(offset, weight)
+                    val bucketIdx = (offset.toDouble() / BUCKET_SIZE_MS).roundToLong()
+                    val stats = histogram.getOrPut(bucketIdx) { BucketStats() }
+                    stats.addIfAbsent(sample.h, offset, weight)
                 }
             }
         }
 
-        if (histogram.isEmpty()) {
+        val scored = scoreHistogram(histogram)
+        if (scored == null) {
             lastDiagnostics = HashMatchDiagnostics(totalHashes = sampleHashes.size)
             return null
         }
 
-        val best = histogram.maxByOrNull { it.value.score } ?: return null
-        val votes = best.value.votes
-        val score = best.value.score
-        val actualOffset = best.value.averageOffset()
-        val estimatedMovieTimeMs = (actualOffset + bufferDurationMs).coerceAtLeast(0L)
+        val votes = scored.votes
+        val score = scored.score
+        val runnerUpScore = scored.runnerUpScore
+        val runnerUpVotes = scored.runnerUpVotes
+        val ratio = if (runnerUpScore > 0f) score / runnerUpScore else score
+        val estimatedMovieTimeMs = (scored.averageOffsetMs + bufferDurationMs).coerceAtLeast(0L)
 
-        val isLocked = votes >= 5
+        val isLocked = votes >= minVotes &&
+            score >= minScore &&
+            (runnerUpScore == 0f || ratio >= minRunnerUpRatio)
+
         lastDiagnostics = HashMatchDiagnostics(
             totalHashes = sampleHashes.size,
             bestVotes = votes,
-            runnerUpVotes = 0,
+            runnerUpVotes = runnerUpVotes,
             bestEstimatedMovieTimeMs = estimatedMovieTimeMs,
             isMatch = isLocked
         )
@@ -295,7 +400,9 @@ class AudioHashMatcher @Inject constructor() {
                 movieTimeMs = estimatedMovieTimeMs,
                 confidence = (score / (score + 4f)).coerceIn(0.6f, 1.0f),
                 votes = votes,
-                runnerUpVotes = 0
+                runnerUpVotes = runnerUpVotes,
+                score = score,
+                runnerUpScore = runnerUpScore
             )
         }
 

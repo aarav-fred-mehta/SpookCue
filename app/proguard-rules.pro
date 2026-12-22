@@ -2,9 +2,6 @@
 -keepattributes *Annotation*
 -keepattributes SourceFile,LineNumberTable
 
-# ONNX Runtime JNI bindings
--keep class ai.onnxruntime.** { *; }
-
 # Kotlinx Serialization
 -keepclassmembers class * {
     *** Companion;

@@ -23,8 +23,6 @@ class NotificationManager @Inject constructor(
 ) {
     companion object {
         const val NOTIFICATION_ID = 1001
-        const val ACTION_OFFSET_MINUS_5S = "dev.spookcue.action.OFFSET_MINUS_5S"
-        const val ACTION_OFFSET_PLUS_5S = "dev.spookcue.action.OFFSET_PLUS_5S"
         const val ACTION_TOGGLE_PAUSE = "dev.spookcue.action.TOGGLE_PAUSE"
         const val ACTION_FORCE_RESYNC = "dev.spookcue.action.FORCE_RESYNC"
         const val ACTION_STOP_SERVICE = "dev.spookcue.action.STOP_SERVICE"
@@ -33,11 +31,15 @@ class NotificationManager @Inject constructor(
     private val notificationManager = NotificationManagerCompat.from(context)
 
     fun buildNotification(
+        tmdbId: Int,
         movieTitle: String,
         state: SyncState
     ): Notification {
         val openAppIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            if (tmdbId > 0) {
+                putExtra("tmdb_id", tmdbId)
+            }
         }
         val openAppPendingIntent = PendingIntent.getActivity(
             context,
@@ -46,8 +48,6 @@ class NotificationManager @Inject constructor(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val minus5PendingIntent = createServicePendingIntent(ACTION_OFFSET_MINUS_5S, 1)
-        val plus5PendingIntent = createServicePendingIntent(ACTION_OFFSET_PLUS_5S, 2)
         val togglePausePendingIntent = createServicePendingIntent(ACTION_TOGGLE_PAUSE, 3)
         val resyncPendingIntent = createServicePendingIntent(ACTION_FORCE_RESYNC, 4)
         val stopPendingIntent = createServicePendingIntent(ACTION_STOP_SERVICE, 5)
@@ -57,7 +57,7 @@ class NotificationManager @Inject constructor(
 
         val contentText = when (state) {
             is SyncState.Idle -> "Idle"
-            is SyncState.FindingProgress -> "Listening to find movie progress..."
+            is SyncState.FindingProgress -> "Listening to the movie..."
             is SyncState.MoviePlaying -> {
                 val timeStr = state.currentMovieTimeMs.formatTimeMs()
                 val scareStr = state.nextScareCountdownMs?.let { " • Next scare in ${it.formatCountdownMs()}" } ?: ""
@@ -78,8 +78,6 @@ class NotificationManager @Inject constructor(
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .addAction(0, "-5s", minus5PendingIntent)
-            .addAction(0, "+5s", plus5PendingIntent)
             .addAction(0, pauseActionLabel, togglePausePendingIntent)
             .addAction(0, "Resync", resyncPendingIntent)
             .addAction(0, "Stop", stopPendingIntent)
@@ -98,9 +96,9 @@ class NotificationManager @Inject constructor(
         )
     }
 
-    fun updateNotification(movieTitle: String, state: SyncState) {
+    fun updateNotification(tmdbId: Int, movieTitle: String, state: SyncState) {
         try {
-            notificationManager.notify(NOTIFICATION_ID, buildNotification(movieTitle, state))
+            notificationManager.notify(NOTIFICATION_ID, buildNotification(tmdbId, movieTitle, state))
         } catch (_: SecurityException) {
         }
     }

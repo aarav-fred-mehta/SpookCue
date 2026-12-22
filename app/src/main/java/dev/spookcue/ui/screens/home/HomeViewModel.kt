@@ -72,9 +72,10 @@ class HomeViewModel @Inject constructor(
 
     private fun categorizeCatalog(catalog: List<MovieCatalogItem>): Pair<List<MovieCatalogItem>, List<MovieCatalogItem>> {
         val currentYear = Calendar.getInstance().get(Calendar.YEAR)
+        val acousticCatalog = catalog.filter { it.hasAcousticSync }
 
-        // 1. Theater / New Releases (dynamically tagged "NEW" or released in current/previous calendar year, guarding invalid future years)
-        val theater = catalog
+        // 1. New Releases (dynamically tagged "NEW" or released in current/previous calendar year, guarding invalid future years)
+        val theater = acousticCatalog
             .filter {
                 val yr = it.releaseYear ?: 0
                 val isRecentYear = yr in (currentYear - 1)..(currentYear + 1)
@@ -83,12 +84,11 @@ class HomeViewModel @Inject constructor(
             .sortedWith(
                 compareByDescending<MovieCatalogItem> { if ("NEW" in it.tags) 1 else 0 }
                     .thenByDescending { (it.releaseYear ?: 0).coerceAtMost(currentYear + 1) }
-                    .thenByDescending { if (it.hasAcousticSync) 1 else 0 }
                     .thenByDescending { it.scareCount }
             )
             .take(16)
 
-        // 2. Popular Home Watch (TMDB popular/trending "HOT", iconic classics, acoustic-sync ready, high scare counts)
+        // 2. Popular (TMDB popular/trending "HOT", iconic classics, high scare counts)
         val popularTitlesLower = setOf(
             "the conjuring", "the conjuring 2", "insidious", "sinister", "hereditary",
             "it follows", "[rec]", "a quiet place", "a quiet place part ii", "the ring",
@@ -98,7 +98,7 @@ class HomeViewModel @Inject constructor(
             "scream vi", "get out", "talk to me", "longlegs"
         )
         val theaterIds = theater.map { it.tmdbId }.toSet()
-        val homeCandidates = catalog
+        val homeCandidates = acousticCatalog
             .filter { "HOT" in it.tags || it.title.lowercase() in popularTitlesLower || it.scareCount >= 14 }
             .distinctBy { it.tmdbId }
         val nonTheaterCandidates = homeCandidates.filter { it.tmdbId !in theaterIds }
@@ -109,7 +109,6 @@ class HomeViewModel @Inject constructor(
                 var score = it.scareCount.coerceAtMost(25)
                 if (it.title.lowercase() in popularTitlesLower) score += 400
                 if ("HOT" in it.tags) score += 200
-                if (it.hasAcousticSync) score += 150
                 score
             }
             .take(16)
@@ -121,13 +120,14 @@ class HomeViewModel @Inject constructor(
         // Continuous observation of catalog stream so UI state reactively reflects Room DB updates
         viewModelScope.launch {
             movieRepository.getCatalogStream().collect { catalog ->
-                if (catalog.isNotEmpty()) {
-                    val (theater, home) = categorizeCatalog(catalog)
+                val acousticCatalog = catalog.filter { it.hasAcousticSync }
+                if (acousticCatalog.isNotEmpty()) {
+                    val (theater, home) = categorizeCatalog(acousticCatalog)
                     _uiState.update { current ->
                         current.copy(
                             theaterMovies = theater,
                             popularHomeMovies = home,
-                            totalMovieCount = catalog.size
+                            totalMovieCount = acousticCatalog.size
                         )
                     }
                 }
@@ -144,13 +144,14 @@ class HomeViewModel @Inject constructor(
                     movieRepository.getCatalogStream().first { it.isNotEmpty() }
                 } ?: emptyList()
 
-                if (catalogSnapshot.isNotEmpty()) {
-                    val (theater, home) = categorizeCatalog(catalogSnapshot)
+                val acousticSnapshot = catalogSnapshot.filter { it.hasAcousticSync }
+                if (acousticSnapshot.isNotEmpty()) {
+                    val (theater, home) = categorizeCatalog(acousticSnapshot)
                     _uiState.update {
                         it.copy(
                             theaterMovies = theater,
                             popularHomeMovies = home,
-                            totalMovieCount = catalogSnapshot.size
+                            totalMovieCount = acousticSnapshot.size
                         )
                     }
 
@@ -158,8 +159,8 @@ class HomeViewModel @Inject constructor(
                     val featuredBatch = (theater + home).distinctBy { it.tmdbId }
                     awaitPrefetchFeatured(featuredBatch)
 
-                    // Background prefetch first 16 catalog movies
-                    val nextBatch = catalogSnapshot.take(16).distinctBy { it.tmdbId }
+                    // Background prefetch first 16 acoustic catalog movies
+                    val nextBatch = acousticSnapshot.take(16).distinctBy { it.tmdbId }
                     prefetchMovies(nextBatch)
                 }
             } catch (e: Exception) {
@@ -190,6 +191,7 @@ class HomeViewModel @Inject constructor(
                         val url = "https://image.tmdb.org/t/p/w185$posterPath"
                         val request = ImageRequest.Builder(appContext)
                             .data(url)
+                            .size(185, 278)
                             .crossfade(false)
                             .allowRgb565(true)
                             .memoryCachePolicy(CachePolicy.ENABLED)
@@ -217,6 +219,7 @@ class HomeViewModel @Inject constructor(
                 val url = "https://image.tmdb.org/t/p/w185$posterPath"
                 val request = ImageRequest.Builder(appContext)
                     .data(url)
+                    .size(185, 278)
                     .crossfade(false)
                     .allowRgb565(true)
                     .memoryCachePolicy(CachePolicy.ENABLED)
@@ -230,6 +233,36 @@ class HomeViewModel @Inject constructor(
     fun onSearchQueryChanged(query: String) {
         _searchQuery.value = query
         _uiState.update { it.copy(searchQuery = query) }
+    }
+
+    fun openMovieById(tmdbId: Int) {
+        viewModelScope.launch {
+            val existing = movies.value.firstOrNull { it.tmdbId == tmdbId }
+                ?: withTimeoutOrNull(2000L) {
+                    movieRepository.getCatalogStream().first { list -> list.any { it.tmdbId == tmdbId } }
+                }?.firstOrNull { it.tmdbId == tmdbId }
+            if (existing != null) {
+                onMovieClicked(existing)
+            } else {
+                val details = movieRepository.getMovieDetails(tmdbId).getOrNull() ?: return@launch
+                val fallbackItem = MovieCatalogItem(
+                    tmdbId = details.tmdbId,
+                    title = details.title,
+                    releaseYear = details.releaseYear,
+                    runtimeMinutes = details.runtimeMinutes,
+                    scareCount = details.scares.size,
+                    hasAcousticSync = true,
+                    syncType = details.syncType
+                )
+                _uiState.update {
+                    it.copy(
+                        selectedMovie = fallbackItem,
+                        selectedMovieDetails = details,
+                        isLoadingDetails = false
+                    )
+                }
+            }
+        }
     }
 
     fun onMovieClicked(movie: MovieCatalogItem) {

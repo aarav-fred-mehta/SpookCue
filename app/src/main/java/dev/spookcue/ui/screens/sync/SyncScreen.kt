@@ -1,8 +1,5 @@
 package dev.spookcue.ui.screens.sync
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,7 +14,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,25 +21,17 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -56,19 +44,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import dev.spookcue.R
 import dev.spookcue.data.model.JumpScare
-import dev.spookcue.sync.SyncHistoryRecord
 import dev.spookcue.sync.SyncState
 import dev.spookcue.ui.components.PulseOverlay
 import dev.spookcue.ui.components.ScareTimeline
-import dev.spookcue.ui.theme.CrimsonLight
+import dev.spookcue.ui.debug.DebugSyncConsole
+import dev.spookcue.ui.debug.DebugSyncTopBarButton
 import dev.spookcue.ui.theme.LunarBorder
 import dev.spookcue.ui.theme.LunarSlate
 import dev.spookcue.ui.theme.LunarSlateDim
@@ -77,7 +66,6 @@ import dev.spookcue.ui.theme.LunarSurface
 import dev.spookcue.ui.theme.LunarWhite
 import dev.spookcue.ui.theme.PureBlack
 import dev.spookcue.ui.theme.TheaterAmber
-import dev.spookcue.ui.theme.TheaterAmberDim
 import dev.spookcue.util.formatCountdownMs
 import dev.spookcue.util.formatTimeMs
 
@@ -95,7 +83,7 @@ fun SyncScreen(
     val isScreenOff by viewModel.isScreenOff.collectAsState()
     val revealedScareIds by viewModel.revealedScareIds.collectAsState()
 
-    // Acoustic Debug State Observers
+    // Acoustic Debug State Observers (no-op unless -PshowDebugMenu=true)
     val rmsDb by viewModel.rmsDb.collectAsState()
     val isListening by viewModel.isListening.collectAsState()
     val debugInfo by viewModel.debugInfo.collectAsState()
@@ -165,7 +153,7 @@ fun SyncScreen(
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // TOP ROW: Back + Top-Left Movie Details + DEBUG & SCREEN OFF buttons
+                    // TOP ROW: Back + Top-Left Movie Details + optional DEBUG & SCREEN OFF buttons
                     Column(modifier = Modifier.fillMaxWidth()) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -189,7 +177,6 @@ fun SyncScreen(
 
                                 Spacer(modifier = Modifier.width(4.dp))
 
-                                // Movie Details: Top left, smaller, dim grey
                                 Column {
                                     Text(
                                         text = movie?.title?.uppercase() ?: "LOADING...",
@@ -211,32 +198,11 @@ fun SyncScreen(
 
                             Spacer(modifier = Modifier.width(6.dp))
 
-                            // Debug Toggle Button
-                            OutlinedButton(
-                                onClick = { viewModel.toggleDebugVisible() },
-                                border = BorderStroke(1.dp, if (isDebugVisible) TheaterAmber else LunarBorder),
-                                shape = RoundedCornerShape(8.dp),
-                                colors = ButtonDefaults.outlinedButtonColors(
-                                    containerColor = LunarSurface,
-                                    contentColor = if (isDebugVisible) TheaterAmber else LunarSlateDim
-                                ),
-                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 5.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.GraphicEq,
-                                    contentDescription = null,
-                                    tint = if (isDebugVisible) TheaterAmber else LunarSlateDim,
-                                    modifier = Modifier.size(13.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = "DEBUG",
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.width(6.dp))
+                            // Compiled out completely unless -PshowDebugMenu=true
+                            DebugSyncTopBarButton(
+                                isDebugVisible = isDebugVisible,
+                                onToggle = { viewModel.toggleDebugVisible() }
+                            )
 
                             // Boxed Screen Off button
                             OutlinedButton(
@@ -250,7 +216,7 @@ fun SyncScreen(
                                 contentPadding = PaddingValues(horizontal = 9.dp, vertical = 5.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.VisibilityOff,
+                                    painter = painterResource(id = R.drawable.ic_visibility_off),
                                     contentDescription = null,
                                     tint = LunarSlateMuted,
                                     modifier = Modifier.size(13.dp)
@@ -265,27 +231,22 @@ fun SyncScreen(
                             }
                         }
 
-                        // Real-Time Acoustic Debug Console
-                        AnimatedVisibility(
-                            visible = isDebugVisible,
-                            enter = expandVertically(),
-                            exit = shrinkVertically()
-                        ) {
-                            AudioDebugConsole(
-                                rmsDb = rmsDb,
-                                isListening = isListening,
-                                debugInfo = debugInfo,
-                                onSimulateHashLock = { viewModel.simulateAcousticLock() },
-                                onSimulateDrift = { viewModel.simulateDrift(it) },
-                                onTogglePause = { viewModel.togglePause() },
-                                syncHistory = syncHistory,
-                                onExportHistory = { viewModel.exportSyncHistory(context) },
-                                onClearHistory = { viewModel.clearSyncHistory() },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 10.dp)
-                            )
-                        }
+                        // Real-Time Acoustic Debug Console (compiled out completely unless -PshowDebugMenu=true)
+                        DebugSyncConsole(
+                            isDebugVisible = isDebugVisible,
+                            rmsDb = rmsDb,
+                            isListening = isListening,
+                            debugInfo = debugInfo,
+                            syncHistory = syncHistory,
+                            onSimulateHashLock = { viewModel.simulateAcousticLock() },
+                            onSimulateDrift = { viewModel.simulateDrift(it) },
+                            onTogglePause = { viewModel.togglePause() },
+                            onExportHistory = { viewModel.exportSyncHistory(context) },
+                            onClearHistory = { viewModel.clearSyncHistory() },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 10.dp)
+                        )
                     }
 
                     // CENTER: Next Scare Countdown & Subtle Controls
@@ -318,13 +279,13 @@ fun SyncScreen(
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 val statusText = if (state.candidatesFound == 0) {
-                                    "Sampling audio for acoustic landmarks..."
+                                    "Listening to the movie..."
                                 } else {
-                                    "Landmark cluster found — locking position..."
+                                    "Almost locked..."
                                 }
                                 Text(
                                     text = statusText,
-                                    color = if (state.candidatesFound > 0) TheaterAmber else LunarSlateDim,
+                                    color = if (state.candidatesFound > 0) LunarSlate else LunarSlateDim,
                                     fontSize = 12.sp,
                                     textAlign = TextAlign.Center
                                 )
@@ -359,7 +320,7 @@ fun SyncScreen(
 
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    text = "Movie Clock: ${state.currentMovieTimeMs.formatTimeMs()} • Acoustic Landmarks",
+                                    text = "Movie Clock: ${state.currentMovieTimeMs.formatTimeMs()}",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = LunarSlateDim
                                 )
@@ -418,12 +379,21 @@ fun SyncScreen(
                                     ),
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                                 ) {
-                                    Icon(
-                                        imageVector = if (isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
-                                        contentDescription = null,
-                                        tint = if (isPaused) TheaterAmber else LunarSlateMuted,
-                                        modifier = Modifier.size(14.dp)
-                                    )
+                                    if (isPaused) {
+                                        Icon(
+                                            imageVector = Icons.Default.PlayArrow,
+                                            contentDescription = null,
+                                            tint = TheaterAmber,
+                                            modifier = Modifier.size(14.dp)
+                                        )
+                                    } else {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.ic_pause),
+                                            contentDescription = null,
+                                            tint = LunarSlateMuted,
+                                            modifier = Modifier.size(14.dp)
+                                        )
+                                    }
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(
                                         text = if (isPaused) "Resume" else "Pause",
@@ -455,8 +425,7 @@ fun SyncScreen(
 
                             OutlinedButton(
                                 onClick = {
-                                    viewModel.stop()
-                                    onNavigateBack()
+                                    viewModel.stop(tmdbId)
                                 },
                                 border = BorderStroke(1.dp, LunarBorder),
                                 shape = RoundedCornerShape(8.dp),
@@ -506,7 +475,6 @@ fun SyncScreen(
 
                         Spacer(modifier = Modifier.height(10.dp))
 
-                        // ONLY the next jump scare tab is shown at the bottom
                         if (nextScare != null) {
                             val isRevealed = revealedScareIds.contains(nextScare.id)
                             NextScareTab(
@@ -517,13 +485,12 @@ fun SyncScreen(
                             )
                         }
 
-                        // Scroll indicator cue if more scares exist
                         if (remainingScares.isNotEmpty()) {
                             Spacer(modifier = Modifier.height(6.dp))
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.Center
-                             ) {
+                            ) {
                                 Text(
                                     text = "Scroll for all scares",
                                     fontSize = 10.sp,
@@ -541,7 +508,7 @@ fun SyncScreen(
                 }
             }
 
-            // Below the Fold: The rest of the scares (scroll to see)
+            // Below the Fold: The rest of the scares
             if (remainingScares.isNotEmpty()) {
                 item {
                     Column(
@@ -590,311 +557,6 @@ fun SyncScreen(
     }
 }
 
-/**
- * Real-time acoustic landmark fingerprinting debug inspector.
- */
-@Composable
-private fun AudioDebugConsole(
-    rmsDb: Float,
-    isListening: Boolean,
-    debugInfo: dev.spookcue.sync.SyncDebugInfo,
-    onSimulateHashLock: () -> Unit = {},
-    onSimulateDrift: (Long) -> Unit = {},
-    onTogglePause: () -> Unit = {},
-    syncHistory: List<SyncHistoryRecord> = emptyList(),
-    onExportHistory: () -> Unit = {},
-    onClearHistory: () -> Unit = {},
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier
-            .background(LunarSurface, RoundedCornerShape(10.dp))
-            .border(1.dp, LunarBorder, RoundedCornerShape(10.dp))
-            .padding(12.dp)
-    ) {
-        // Top Mode & Stage Banner
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = "MODE: ACOUSTIC LANDMARK",
-                fontSize = 10.sp,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold,
-                color = CrimsonLight
-            )
-            Text(
-                text = debugInfo.stageName.uppercase(),
-                fontSize = 9.sp,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold,
-                color = TheaterAmber
-            )
-        }
-
-        Spacer(modifier = Modifier.height(4.dp))
-
-        // VU Audio Level Meter
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = "AUDIO INPUT: ${rmsDb.toInt()} dB",
-                fontSize = 10.sp,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold,
-                color = if (rmsDb > 35f) TheaterAmber else LunarSlateMuted
-            )
-            Text(
-                text = if (rmsDb > 38f) "SOUNDSCAPE ACTIVE" else if (isListening) "LISTENING" else "MIC READY",
-                fontSize = 9.sp,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold,
-                color = if (rmsDb > 38f) TheaterAmber else LunarSlateDim
-            )
-        }
-
-        Spacer(modifier = Modifier.height(4.dp))
-
-        // Level bar
-        val progress = (rmsDb / 90f).coerceIn(0f, 1f)
-        LinearProgressIndicator(
-            progress = { progress },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(4.dp),
-            color = if (rmsDb > 38f) TheaterAmber else LunarSlateMuted,
-            trackColor = PureBlack
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        // ACOUSTIC HASH STATUS
-        Text(
-            text = "LANDMARKS: ${debugInfo.lastText}",
-            fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace,
-            color = LunarWhite,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
-        )
-
-        Spacer(modifier = Modifier.height(4.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            val ratio = if (debugInfo.hashRunnerUpVotes > 0) {
-                "%.1f".format(debugInfo.hashVotes.toFloat() / debugInfo.hashRunnerUpVotes)
-            } else if (debugInfo.hashVotes > 0) {
-                "∞"
-            } else {
-                "0.0"
-            }
-            Text(
-                text = "VOTES: ${debugInfo.hashVotes} (Runner-up: ${debugInfo.hashRunnerUpVotes}, Ratio: $ratio)",
-                fontSize = 9.sp,
-                fontFamily = FontFamily.Monospace,
-                color = if (debugInfo.hashVotes >= 5) TheaterAmber else LunarSlateDim,
-                fontWeight = FontWeight.Bold
-            )
-            val timeLabel = debugInfo.matchedTimeMs?.let { "at " + it.formatTimeMs() } ?: "Scanning..."
-            Text(
-                text = "CANDIDATE: $timeLabel",
-                fontSize = 9.sp,
-                fontFamily = FontFamily.Monospace,
-                color = LunarSlateDim
-            )
-        }
-
-        Spacer(modifier = Modifier.height(2.dp))
-
-        val offsetNote = if (debugInfo.audioOffsetMs != 0L) {
-            " | Offset: ${"%+.1fs".format(debugInfo.audioOffsetMs / 1000.0)}"
-        } else {
-            ""
-        }
-        Text(
-            text = "Energy Dropped: ${debugInfo.isEnergyDropped} | Misses: ${debugInfo.consecutiveMisses}$offsetNote",
-            fontSize = 9.sp,
-            fontFamily = FontFamily.Monospace,
-            color = LunarSlateDim
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = "ACOUSTIC TEST SIMULATION:",
-            fontSize = 9.sp,
-            fontFamily = FontFamily.Monospace,
-            color = LunarSlateMuted,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            OutlinedButton(
-                onClick = onSimulateHashLock,
-                border = BorderStroke(1.dp, TheaterAmber.copy(alpha = 0.5f)),
-                shape = RoundedCornerShape(6.dp),
-                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
-                modifier = Modifier.weight(1f)
-            ) {
-                Text("Lock 10m", fontSize = 9.sp, color = TheaterAmber)
-            }
-
-            OutlinedButton(
-                onClick = { onSimulateDrift(1500L) },
-                border = BorderStroke(1.dp, LunarBorder),
-                shape = RoundedCornerShape(6.dp),
-                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
-                modifier = Modifier.weight(1f)
-            ) {
-                Text("Drift +1.5s", fontSize = 9.sp, color = LunarSlate)
-            }
-
-            OutlinedButton(
-                onClick = onTogglePause,
-                border = BorderStroke(1.dp, LunarBorder),
-                shape = RoundedCornerShape(6.dp),
-                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
-                modifier = Modifier.weight(1f)
-            ) {
-                Text("Toggle Pause", fontSize = 9.sp, color = LunarSlate)
-            }
-        }
-
-        Spacer(modifier = Modifier.height(10.dp))
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(LunarBorder)
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = "PREVIOUS SYNCS (${syncHistory.size})",
-                fontSize = 10.sp,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold,
-                color = LunarWhite
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (syncHistory.isNotEmpty()) {
-                    OutlinedButton(
-                        onClick = onClearHistory,
-                        border = BorderStroke(1.dp, LunarBorder),
-                        shape = RoundedCornerShape(6.dp),
-                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)
-                    ) {
-                        Text("Clear", fontSize = 9.sp, color = LunarSlateDim)
-                    }
-                }
-                OutlinedButton(
-                    onClick = onExportHistory,
-                    border = BorderStroke(1.dp, TheaterAmber),
-                    shape = RoundedCornerShape(6.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = TheaterAmber.copy(alpha = 0.12f)
-                    ),
-                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Share,
-                        contentDescription = "Export Sync Log",
-                        tint = TheaterAmber,
-                        modifier = Modifier.size(11.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("Export", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = TheaterAmber)
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(6.dp))
-
-        if (syncHistory.isEmpty()) {
-            Text(
-                text = "No sync events recorded yet.",
-                fontSize = 9.sp,
-                fontFamily = FontFamily.Monospace,
-                color = LunarSlateDim
-            )
-        } else {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 140.dp)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                syncHistory.reversed().forEach { event ->
-                    val badgeColor = when (event.eventType) {
-                        "LOCK" -> TheaterAmber
-                        "DRIFT" -> CrimsonLight
-                        "RESUME" -> TheaterAmber
-                        "PAUSE" -> LunarSlate
-                        else -> LunarSlateDim
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(PureBlack.copy(alpha = 0.6f), RoundedCornerShape(4.dp))
-                            .padding(horizontal = 6.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Surface(
-                            color = badgeColor.copy(alpha = 0.2f),
-                            shape = RoundedCornerShape(3.dp),
-                            border = BorderStroke(1.dp, badgeColor.copy(alpha = 0.5f))
-                        ) {
-                            Text(
-                                text = event.eventType,
-                                color = badgeColor,
-                                fontSize = 8.sp,
-                                fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = if (event.movieTimeMs > 0) event.movieTimeMs.formatTimeMs() else "--:--",
-                            fontSize = 9.sp,
-                            fontFamily = FontFamily.Monospace,
-                            fontWeight = FontWeight.Bold,
-                            color = LunarWhite
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = event.details,
-                            fontSize = 8.sp,
-                            fontFamily = FontFamily.Monospace,
-                            color = LunarSlateDim,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
 @Composable
 private fun NextScareTab(
     scare: JumpScare,
@@ -913,7 +575,7 @@ private fun NextScareTab(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
-            color = if (isMajor) TheaterAmberDim else LunarBorder,
+            color = if (isMajor) LunarBorder else LunarBorder,
             shape = RoundedCornerShape(4.dp)
         ) {
             Text(
@@ -959,7 +621,9 @@ private fun NextScareTab(
         Spacer(modifier = Modifier.width(8.dp))
 
         Icon(
-            imageVector = if (isRevealed) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+            painter = painterResource(
+                id = if (isRevealed) R.drawable.ic_visibility_off else R.drawable.ic_visibility
+            ),
             contentDescription = if (isRevealed) "Hide" else "Reveal",
             tint = if (isRevealed) LunarSlate else LunarSlateDim,
             modifier = Modifier.size(18.dp)
@@ -985,7 +649,7 @@ private fun SyncScareRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
-            color = if (isMajor) TheaterAmberDim else LunarBorder,
+            color = LunarBorder,
             shape = RoundedCornerShape(4.dp)
         ) {
             Text(
@@ -1031,7 +695,9 @@ private fun SyncScareRow(
         Spacer(modifier = Modifier.width(6.dp))
 
         Icon(
-            imageVector = if (isRevealed) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+            painter = painterResource(
+                id = if (isRevealed) R.drawable.ic_visibility_off else R.drawable.ic_visibility
+            ),
             contentDescription = if (isRevealed) "Hide" else "Reveal",
             tint = if (isRevealed) LunarSlate else LunarSlateDim,
             modifier = Modifier.size(16.dp)

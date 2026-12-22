@@ -14,14 +14,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -34,13 +32,11 @@ import coil.request.CachePolicy
 import coil.request.ImageRequest
 import dev.spookcue.R
 import dev.spookcue.data.model.MovieCatalogItem
-import dev.spookcue.ui.theme.CrimsonPrimary
 import dev.spookcue.ui.theme.LunarBorder
 import dev.spookcue.ui.theme.LunarSlateDim
 import dev.spookcue.ui.theme.LunarSlateMuted
 import dev.spookcue.ui.theme.LunarWhite
 import dev.spookcue.ui.theme.PureBlack
-import dev.spookcue.ui.theme.TheaterAmber
 
 @Composable
 fun FeaturedMovieCard(
@@ -55,6 +51,7 @@ fun FeaturedMovieCard(
     val imageRequest = remember(posterUrl) {
         ImageRequest.Builder(context)
             .data(posterUrl)
+            .size(185, 278)
             .crossfade(false)
             .allowRgb565(true)
             .memoryCachePolicy(CachePolicy.ENABLED)
@@ -82,6 +79,7 @@ fun FeaturedMovieCard(
                     model = imageRequest,
                     contentDescription = movie.title,
                     contentScale = ContentScale.Crop,
+                    colorFilter = PosterDimColorFilter,
                     modifier = Modifier.fillMaxSize()
                 )
             } else {
@@ -98,24 +96,12 @@ fun FeaturedMovieCard(
                 }
             }
 
-            // Tag Badge on Top Corner (NEW only, HOT removed)
             if (isNew) {
-                Surface(
-                    color = CrimsonPrimary,
-                    shape = RoundedCornerShape(topStart = 8.dp, bottomEnd = 8.dp),
+                NewBadge(
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .shadow(4.dp, RoundedCornerShape(topStart = 8.dp, bottomEnd = 8.dp))
-                ) {
-                    Text(
-                        text = "NEW",
-                        color = LunarWhite,
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = 0.5.sp,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                    )
-                }
+                        .padding(6.dp)
+                )
             }
         }
 

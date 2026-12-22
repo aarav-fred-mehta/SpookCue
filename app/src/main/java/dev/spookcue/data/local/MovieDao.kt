@@ -15,20 +15,20 @@ data class SyncedMovieTimestamp(
 @Dao
 interface MovieDao {
 
-    @Query("SELECT * FROM movies ORDER BY title ASC")
+    @Query("SELECT * FROM movies WHERE hasAcousticSync = 1 ORDER BY title ASC")
     fun getAllMovies(): Flow<List<MovieEntity>>
 
     @Query(
         """
         SELECT movies.* FROM movies
         JOIN movies_fts ON movies.rowid = movies_fts.rowid
-        WHERE movies_fts MATCH :matchQuery
+        WHERE movies_fts MATCH :matchQuery AND movies.hasAcousticSync = 1
         ORDER BY movies.title ASC
         """
     )
     fun searchMoviesFts(matchQuery: String): Flow<List<MovieEntity>>
 
-    @Query("SELECT * FROM movies WHERE title LIKE '%' || :query || '%' ORDER BY title ASC")
+    @Query("SELECT * FROM movies WHERE title LIKE '%' || :query || '%' AND hasAcousticSync = 1 ORDER BY title ASC")
     fun searchMoviesLike(query: String): Flow<List<MovieEntity>>
 
     @Query("SELECT * FROM movies WHERE tmdbId = :tmdbId LIMIT 1")
@@ -36,6 +36,9 @@ interface MovieDao {
 
     @Query("SELECT COUNT(*) FROM movies")
     suspend fun getMovieCount(): Int
+
+    @Query("SELECT COUNT(*) FROM movies WHERE hasAcousticSync = 1")
+    suspend fun getAcousticMovieCount(): Int
 
     @Query("SELECT tmdbId FROM movies")
     suspend fun getAllMovieIds(): List<Int>

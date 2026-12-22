@@ -2,6 +2,7 @@ package dev.spookcue.data.repository
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.spookcue.audio.AcousticFingerprinter
 import dev.spookcue.data.local.AssetLoader
 import dev.spookcue.data.local.MovieDao
 import dev.spookcue.data.local.MovieEntity
@@ -15,7 +16,10 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromStream
+import java.io.BufferedInputStream
 import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -32,6 +36,7 @@ interface MovieRepository {
     suspend fun getMovieCount(): Int
 }
 
+@OptIn(ExperimentalSerializationApi::class)
 @Singleton
 class MovieRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context?,
@@ -45,6 +50,10 @@ class MovieRepositoryImpl @Inject constructor(
 
     internal var storageDir: File? = null
     private val baseFilesDir: File get() = storageDir ?: context?.filesDir ?: File(".")
+
+    private val syncPrefs by lazy {
+        context?.getSharedPreferences("spookcue_sync_prefs", Context.MODE_PRIVATE)
+    }
 
     override fun getCatalogStream(): Flow<List<MovieCatalogItem>> {
         return movieDao.getAllMovies().map { entities ->
@@ -76,11 +85,13 @@ class MovieRepositoryImpl @Inject constructor(
     override suspend fun getMovieDetails(tmdbId: Int): Result<MovieDetails> = withContext(ioDispatcher) {
         val dbEntity = movieDao.getMovieById(tmdbId)
 
-        // 1. Check local disk cache if fresh against DB catalog metadata
+        // 1. Check local disk cache if fresh against DB catalog metadata (streamed decode)
         val diskFile = File(baseFilesDir, "movies/$tmdbId.json")
         val diskDetails = if (diskFile.exists()) {
             runCatching {
-                json.decodeFromString<MovieDetails>(diskFile.readText())
+                BufferedInputStream(diskFile.inputStream(), 8192).use { buffered ->
+                    json.decodeFromStream<MovieDetails>(buffered)
+                }
             }.getOrNull()
         } else {
             null
@@ -151,15 +162,18 @@ class MovieRepositoryImpl @Inject constructor(
             return@withContext Result.success(bundled)
         }
 
-        // 2. Check local disk cache (downloaded from CDN for unbundled movies)
+        // 2. Check local disk cache via streamed JSON decode (avoids multi-MB intermediate String)
         val diskFile = File(baseFilesDir, "sync/$tmdbId.json")
         if (diskFile.exists()) {
             runCatching {
-                val text = diskFile.readText()
-                json.decodeFromString<MovieSyncData>(text)
+                BufferedInputStream(diskFile.inputStream(), 16384).use { buffered ->
+                    json.decodeFromStream<MovieSyncData>(buffered)
+                }
             }.onSuccess { cached ->
                 val dbEntity = movieDao.getMovieById(tmdbId)
-                if (dbEntity == null || dbEntity.syncType == cached.type) {
+                if ((dbEntity == null || dbEntity.syncType == cached.type)
+                    && cached.fpVersion == AcousticFingerprinter.CURRENT_FP_VERSION
+                ) {
                     return@withContext Result.success(cached)
                 }
             }
@@ -182,9 +196,20 @@ class MovieRepositoryImpl @Inject constructor(
 
     override suspend fun initializeCatalogIfNeeded(): Unit = withContext(ioDispatcher) {
         val count = movieDao.getMovieCount()
+        val bundledVersion = assetLoader.loadVersion()?.v ?: 0L
+        val catalogSig = assetLoader.getCatalogSignature()
+        val marker = if (catalogSig != null) "$bundledVersion:$catalogSig" else null
+        val localVersion = deltaSyncManager?.getLocalVersion() ?: 0L
+
+        // Skip parsing catalog.json and running ~1,199 SQL UPDATEs on unchanged cold starts
+        if (count > 0 && marker != null && bundledVersion <= localVersion &&
+            syncPrefs?.getString(KEY_BUNDLED_CATALOG_MARKER, null) == marker
+        ) {
+            return@withContext
+        }
+
         val bundledCatalog = assetLoader.loadCatalog()
         val bundledSyncIds = assetLoader.getBundledSyncTmdbIds()
-        val bundledVersion = assetLoader.loadVersion()?.v ?: 0L
 
         if (bundledCatalog.isNotEmpty()) {
             val entities = bundledCatalog.map { item ->
@@ -197,7 +222,7 @@ class MovieRepositoryImpl @Inject constructor(
                 if (bundledVersion > 0L) {
                     deltaSyncManager?.syncBundledVersionIfHigher(bundledVersion)
                 }
-            } else if (bundledVersion > 0L && bundledVersion > (deltaSyncManager?.getLocalVersion() ?: 0L)) {
+            } else if (bundledVersion > 0L && bundledVersion > localVersion) {
                 // Bundled assets in APK update are newer than local DB: replace catalog while preserving sync history
                 movieDao.replaceCatalogPreservingSync(entities)
                 deltaSyncManager?.syncBundledVersionIfHigher(bundledVersion)
@@ -208,11 +233,17 @@ class MovieRepositoryImpl @Inject constructor(
         }
 
         // Ensure any bundled sync IDs not yet flagged are marked acoustic-ready
-        val existingIds = movieDao.getAllMovieIds().toSet()
-        for (tmdbId in bundledSyncIds) {
-            if (tmdbId in existingIds) {
-                movieDao.updateHasAcousticSync(tmdbId, true)
+        if (bundledSyncIds.isNotEmpty()) {
+            val existingIds = movieDao.getAllMovieIds().toSet()
+            for (tmdbId in bundledSyncIds) {
+                if (tmdbId in existingIds) {
+                    movieDao.updateHasAcousticSync(tmdbId, true)
+                }
             }
+        }
+
+        if (marker != null && bundledCatalog.isNotEmpty()) {
+            syncPrefs?.edit()?.putString(KEY_BUNDLED_CATALOG_MARKER, marker)?.apply()
         }
     }
 
@@ -221,6 +252,10 @@ class MovieRepositoryImpl @Inject constructor(
     }
 
     override suspend fun getMovieCount(): Int = withContext(ioDispatcher) {
-        movieDao.getMovieCount()
+        movieDao.getAcousticMovieCount()
+    }
+
+    companion object {
+        private const val KEY_BUNDLED_CATALOG_MARKER = "bundled_catalog_marker"
     }
 }

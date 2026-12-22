@@ -1,6 +1,7 @@
 package dev.spookcue.sync
 
 import android.os.SystemClock
+import dev.spookcue.BuildConfig
 import dev.spookcue.audio.AcousticFingerprinter
 import dev.spookcue.audio.AudioEnergyMeter
 import dev.spookcue.data.model.AudioHashEntry
@@ -48,19 +49,29 @@ class SyncEngine @Inject constructor(
     companion object {
         private const val TAG = "SyncEngine"
 
+        // Stage 1 Multi-Hypothesis Consensus & Span Thresholds
+        private const val CANDIDATE_HISTORY_WINDOW_MS = 10_000L
+        private const val TRAJECTORY_TOLERANCE_MS = 800L
+        private const val MIN_CONFIRM_SPAN_STRONG_MS = 2_000L
+        private const val MIN_CONFIRM_SPAN_MODERATE_MS = 3_000L
+        private const val MAX_CANDIDATE_TRACKS = 16
+
         // Stage 2 Checkpoint & Drift Thresholds
+        private const val PLAYING_BOUNDED_WINDOW_MS = 10_000L
         private const val DRIFT_CORRECTION_MIN_MS = 500L
-        private const val DRIFT_CORRECTION_MAX_MS = 6_000L
+        private const val DRIFT_CORRECTION_MAX_MS = 2_500L
+        private const val DRIFT_MIN_VOTES = 10
+        private const val DRIFT_MIN_RATIO = 2.0f
         private const val DRIFT_DAMPING_FACTOR = 0.15f
         private const val DRIFT_COOLDOWN_MS = 5_000L
 
         // Stage 3 Re-acquisition
         private const val PAUSE_LOCAL_WINDOW_MS = 30_000L
 
-        // Post-lock validation: detect wrong locks by tracking bounded misses
-        // in the first POST_LOCK_VALIDATION_WINDOW_MS after locking.
-        private const val POST_LOCK_VALIDATION_WINDOW_MS = 15_000L
-        private const val POST_LOCK_MISS_THRESHOLD = 8
+        // Post-lock validation & continuous active-audio sync-loss recovery
+        private const val POST_LOCK_VALIDATION_WINDOW_MS = 30_000L
+        private const val POST_LOCK_MISS_THRESHOLD = 22
+        private const val SUSTAINED_LOSS_MISS_THRESHOLD = 28
     }
 
     internal var timeProvider: () -> Long = { SystemClock.elapsedRealtime() }
@@ -77,9 +88,10 @@ class SyncEngine @Inject constructor(
     private val _syncHistory = MutableStateFlow<List<SyncHistoryRecord>>(emptyList())
     val syncHistory: StateFlow<List<SyncHistoryRecord>> = _syncHistory.asStateFlow()
 
-    private val jsonSerializer = Json { prettyPrint = true }
+    private val jsonSerializer by lazy { Json { prettyPrint = true } }
 
     fun recordSyncEvent(eventType: String, movieTimeMs: Long, confidence: Float = 1.0f, details: String = "") {
+        if (!BuildConfig.SHOW_DEBUG_MENU) return
         val record = SyncHistoryRecord(
             timestampMs = System.currentTimeMillis(),
             eventType = eventType,
@@ -94,6 +106,7 @@ class SyncEngine @Inject constructor(
     }
 
     fun getSyncHistoryJson(): String {
+        if (!BuildConfig.SHOW_DEBUG_MENU) return "[]"
         return jsonSerializer.encodeToString(_syncHistory.value)
     }
 
@@ -111,10 +124,11 @@ class SyncEngine @Inject constructor(
     data class AcousticCandidate(
         val movieTimeMs: Long,
         val systemTimeMs: Long,
+        val firstHitSystemTimeMs: Long,
         val votes: Int,
         val consensusHits: Int = 1
     )
-    private var pendingAcousticCandidate: AcousticCandidate? = null
+    private val candidateTracks = mutableListOf<AcousticCandidate>()
 
     fun start(movie: MovieDetails, syncData: MovieSyncData) {
         AppLogger.i(
@@ -134,7 +148,7 @@ class SyncEngine @Inject constructor(
         activeSoundscapeSustainedMs = 0L
         lastDriftCorrectionMs = 0L
         lockTimestampMs = 0L
-        pendingAcousticCandidate = null
+        candidateTracks.clear()
 
         audioHashMatcher.initIndex(
             entries = syncData.audioHashes,
@@ -161,7 +175,7 @@ class SyncEngine @Inject constructor(
         currentMovie = null
         currentSyncData = null
         audioHashMatcher.clear()
-        pendingAcousticCandidate = null
+        candidateTracks.clear()
         movieClock.reset()
         consecutiveMissedCheckpoints = 0
         activeSoundscapeSustainedMs = 0L
@@ -172,7 +186,7 @@ class SyncEngine @Inject constructor(
     fun forceResync() {
         AppLogger.i(TAG, "Force resync requested")
         recordSyncEvent("RESYNC", 0L, 0f, "Force resync requested")
-        pendingAcousticCandidate = null
+        candidateTracks.clear()
         movieClock.reset()
         consecutiveMissedCheckpoints = 0
         activeSoundscapeSustainedMs = 0L
@@ -232,100 +246,162 @@ class SyncEngine @Inject constructor(
     fun onAudioHashesExtracted(hashes: List<AudioHashEntry>, bufferDurationMs: Long = 3500L) {
         when (val currentState = _state.value) {
             is SyncState.FindingProgress -> {
+                val now = timeProvider()
+                // Prune expired candidate tracks outside the history window
+                candidateTracks.removeAll { (now - it.systemTimeMs) > CANDIDATE_HISTORY_WINDOW_MS }
+
                 val result = audioHashMatcher.match(hashes, bufferDurationMs)
                 if (result != null) {
-                    val now = timeProvider()
-                    val prev = pendingAcousticCandidate
-                    val ratio = if (result.runnerUpVotes > 0) result.votes.toFloat() / result.runnerUpVotes else 999f
+                    val ratio = when {
+                        result.runnerUpScore > 0f -> result.score / result.runnerUpScore
+                        result.runnerUpVotes > 0 -> result.votes.toFloat() / result.runnerUpVotes
+                        else -> 999f
+                    }
 
                     // Fast lock strictly for isolated clean match with zero runner-up votes (e.g. tests or pristine quiet audio).
                     val isFastLock = (result.runnerUpVotes == 0 && result.votes >= 12)
 
                     var consensusConfirmed = isFastLock
                     var newHits = 1
+                    var spanMs = 0L
 
-                    if (!consensusConfirmed && prev != null && (now - prev.systemTimeMs) <= 2500L) {
-                        val deltaMovie = result.movieTimeMs - prev.movieTimeMs
-                        val deltaSystem = now - prev.systemTimeMs
-                        // Forward trajectory agreement: movie must advance in sync with wall clock
-                        if (deltaMovie >= 0L && abs(deltaMovie - deltaSystem) <= 800L) {
-                            newHits = prev.consensusHits + 1
-                            val requiredHits = when {
-                                ratio >= 3.0f && result.votes >= 10 -> 2
-                                ratio >= 2.0f && result.votes >= 8 -> 3
-                                else -> 4
-                            }
-                            if (newHits >= requiredHits) {
-                                consensusConfirmed = true
+                    // Find the best existing track agreeing with forward playback trajectory
+                    var matchedIdx = -1
+                    var bestTrackHits = -1
+                    var bestTrackError = Long.MAX_VALUE
+                    for (idx in candidateTracks.indices) {
+                        val track = candidateTracks[idx]
+                        val deltaSystem = now - track.systemTimeMs
+                        if (deltaSystem !in 0L..CANDIDATE_HISTORY_WINDOW_MS) continue
+                        val deltaMovie = result.movieTimeMs - track.movieTimeMs
+                        val error = abs(deltaMovie - deltaSystem)
+                        if (deltaMovie >= 0L && error <= TRAJECTORY_TOLERANCE_MS) {
+                            if (track.consensusHits > bestTrackHits ||
+                                (track.consensusHits == bestTrackHits && error < bestTrackError)
+                            ) {
+                                matchedIdx = idx
+                                bestTrackHits = track.consensusHits
+                                bestTrackError = error
                             }
                         }
                     }
 
+                    if (!consensusConfirmed && matchedIdx >= 0) {
+                        val track = candidateTracks[matchedIdx]
+                        newHits = track.consensusHits + 1
+                        spanMs = now - track.firstHitSystemTimeMs
+                        val meetsStrong = ratio >= 3.5f && result.votes >= 10 &&
+                            newHits >= 2 && spanMs >= MIN_CONFIRM_SPAN_STRONG_MS
+                        val meetsModerate = ratio >= 2.0f && result.votes >= 8 &&
+                            newHits >= 3 && spanMs >= MIN_CONFIRM_SPAN_MODERATE_MS
+                        if (meetsStrong || meetsModerate) {
+                            consensusConfirmed = true
+                        }
+                    }
+
                     if (consensusConfirmed) {
-                        pendingAcousticCandidate = null
+                        candidateTracks.clear()
                         movieClock.snap(result.movieTimeMs)
                         consecutiveMissedCheckpoints = 0
-                        lockTimestampMs = timeProvider()
-                        AppLogger.i(TAG, ">>> ACOUSTIC HASH LOCKED! Snapped to movie time: ${result.movieTimeMs / 1000}s (votes: ${result.votes}, ratio=%.1f, hits=$newHits) <<<".format(ratio))
-                        recordSyncEvent("LOCK", result.movieTimeMs, result.confidence, "Acoustic hash locked (votes: ${result.votes}, hits: $newHits)")
+                        lockTimestampMs = now
+                        AppLogger.i(TAG, ">>> ACOUSTIC HASH LOCKED! Snapped to movie time: ${result.movieTimeMs / 1000}s (votes: ${result.votes}, ratio=%.1f, hits=$newHits, span=${spanMs}ms) <<<".format(ratio))
+                        recordSyncEvent("LOCK", result.movieTimeMs, result.confidence, "Acoustic hash locked (votes: ${result.votes}, hits: $newHits, span: ${spanMs}ms)")
                         _state.value = SyncState.MoviePlaying(
                             currentMovieTimeMs = result.movieTimeMs,
                             confidence = result.confidence,
                             nextScareCountdownMs = calculateNextScareCountdown()
                         )
                     } else {
-                        if (newHits > 1) {
-                            pendingAcousticCandidate = AcousticCandidate(result.movieTimeMs, now, result.votes, consensusHits = newHits)
-                            AppLogger.d(TAG, "Acoustic candidate @ ${result.movieTimeMs / 1000}s (votes: ${result.votes}, hits: $newHits) confirmed trajectory — awaiting lock")
-                            recordSyncEvent("CANDIDATE", result.movieTimeMs, result.confidence, "Acoustic candidate (votes: ${result.votes}, hits: $newHits)")
-                        } else if (prev == null || (now - prev.systemTimeMs) > 1500L || prev.consensusHits == 1 || result.votes >= prev.votes) {
-                            pendingAcousticCandidate = AcousticCandidate(result.movieTimeMs, now, result.votes, consensusHits = 1)
-                            AppLogger.d(TAG, "Acoustic candidate @ ${result.movieTimeMs / 1000}s (votes: ${result.votes}) registered — awaiting trajectory confirmation")
+                        if (matchedIdx >= 0) {
+                            val existing = candidateTracks[matchedIdx]
+                            candidateTracks[matchedIdx] = AcousticCandidate(
+                                movieTimeMs = result.movieTimeMs,
+                                systemTimeMs = now,
+                                firstHitSystemTimeMs = existing.firstHitSystemTimeMs,
+                                votes = result.votes,
+                                consensusHits = newHits
+                            )
+                            AppLogger.d(TAG, "Acoustic candidate @ ${result.movieTimeMs / 1000}s (votes: ${result.votes}, hits: $newHits, span: ${spanMs}ms) confirmed trajectory — awaiting lock")
+                            recordSyncEvent("CANDIDATE", result.movieTimeMs, result.confidence, "Acoustic candidate (votes: ${result.votes}, hits: $newHits, span: ${spanMs}ms)")
                         } else {
-                            AppLogger.d(TAG, "Ignoring candidate @ ${result.movieTimeMs / 1000}s (${result.votes} vs ${prev.votes} votes)")
+                            // Keep independent tracks so a transient collision cannot clobber a real candidate
+                            if (candidateTracks.size >= MAX_CANDIDATE_TRACKS) {
+                                val oldestIdx = candidateTracks.indices.minByOrNull { candidateTracks[it].systemTimeMs }
+                                if (oldestIdx != null) candidateTracks.removeAt(oldestIdx)
+                            }
+                            candidateTracks.add(
+                                AcousticCandidate(
+                                    movieTimeMs = result.movieTimeMs,
+                                    systemTimeMs = now,
+                                    firstHitSystemTimeMs = now,
+                                    votes = result.votes,
+                                    consensusHits = 1
+                                )
+                            )
+                            AppLogger.d(TAG, "Acoustic candidate @ ${result.movieTimeMs / 1000}s (votes: ${result.votes}, tracks: ${candidateTracks.size}) registered — awaiting trajectory confirmation")
                         }
+                        val bestHits = candidateTracks.maxOfOrNull { it.consensusHits } ?: newHits
                         _state.value = SyncState.FindingProgress(
-                            candidatesFound = newHits,
+                            candidatesFound = bestHits,
                             startedAtMs = currentState.startedAtMs
                         )
-                    }
-                } else {
-                    if (pendingAcousticCandidate != null && (timeProvider() - pendingAcousticCandidate!!.systemTimeMs) > 8000L) {
-                        pendingAcousticCandidate = null
                     }
                 }
             }
 
             is SyncState.MoviePlaying -> {
                 val currentMovieTime = movieClock.getCurrentMovieTimeMs()
-                val bounded = audioHashMatcher.matchBounded(hashes, currentMovieTime, bufferDurationMs, windowMs = 15_000L)
+                val bounded = audioHashMatcher.matchBounded(
+                    hashes,
+                    currentMovieTime,
+                    bufferDurationMs,
+                    windowMs = PLAYING_BOUNDED_WINDOW_MS
+                )
                 if (bounded != null) {
                     consecutiveMissedCheckpoints = 0
                     val drift = bounded.movieTimeMs - currentMovieTime
+                    val boundedRatio = when {
+                        bounded.runnerUpScore > 0f -> bounded.score / bounded.runnerUpScore
+                        bounded.runnerUpVotes > 0 -> bounded.votes.toFloat() / bounded.runnerUpVotes
+                        else -> 999f
+                    }
                     val now = timeProvider()
                     if (abs(drift) in DRIFT_CORRECTION_MIN_MS..DRIFT_CORRECTION_MAX_MS
+                        && bounded.votes >= DRIFT_MIN_VOTES
+                        && boundedRatio >= DRIFT_MIN_RATIO
                         && (now - lastDriftCorrectionMs) >= DRIFT_COOLDOWN_MS) {
                         val correction = (DRIFT_DAMPING_FACTOR * drift).toLong()
                         movieClock.adjustOffset(correction)
                         lastDriftCorrectionMs = now
-                        AppLogger.d(TAG, "Applied acoustic hash drift correction: ${correction}ms")
-                        recordSyncEvent("DRIFT", currentMovieTime, 1.0f, "Acoustic drift correction applied: ${correction}ms")
+                        AppLogger.d(TAG, "Applied acoustic hash drift correction: ${correction}ms (rawDrift=${drift}ms, votes=${bounded.votes}, ratio=%.1f)".format(boundedRatio))
+                        recordSyncEvent("DRIFT", currentMovieTime, 1.0f, "Acoustic drift correction applied: ${correction}ms (rawDrift=${drift}ms, votes=${bounded.votes})")
                     }
                 } else {
-                    consecutiveMissedCheckpoints++
-                    AppLogger.d(TAG, "Acoustic bounded checkpoint missed ($consecutiveMissedCheckpoints in a row)")
+                    val isQuietScene = audioEnergyMeter.getInstantEnergyDb() > 0f && audioEnergyMeter.isEnergyDropped()
+                    if (isQuietScene) {
+                        AppLogger.d(TAG, "Skipping missed checkpoint during quiet/dropped audio energy")
+                    } else {
+                        consecutiveMissedCheckpoints++
+                        val missDiag = audioHashMatcher.lastDiagnostics
+                        AppLogger.d(TAG, "Acoustic bounded checkpoint missed ($consecutiveMissedCheckpoints active misses in a row; hashes=${hashes.size}, votes=${missDiag.bestVotes}, runnerUp=${missDiag.runnerUpVotes}, db=${"%.1f".format(audioEnergyMeter.getInstantEnergyDb())})")
 
-                    // Post-lock validation: if we're still within the validation window
-                    // after the initial lock and have too many consecutive misses,
-                    // the lock was likely wrong — force a resync.
-                    val timeSinceLock = timeProvider() - lockTimestampMs
-                    if (lockTimestampMs > 0L
-                        && timeSinceLock <= POST_LOCK_VALIDATION_WINDOW_MS
-                        && consecutiveMissedCheckpoints >= POST_LOCK_MISS_THRESHOLD) {
-                        AppLogger.w(TAG, "Post-lock validation FAILED: $consecutiveMissedCheckpoints consecutive misses within ${timeSinceLock}ms of lock — forcing resync")
-                        recordSyncEvent("RESYNC", movieClock.getCurrentMovieTimeMs(), 0f,
-                            "Post-lock validation failed ($consecutiveMissedCheckpoints misses in ${timeSinceLock}ms)")
-                        forceResync()
+                        val timeSinceLock = timeProvider() - lockTimestampMs
+                        val failedPostLock = lockTimestampMs > 0L
+                            && timeSinceLock <= POST_LOCK_VALIDATION_WINDOW_MS
+                            && consecutiveMissedCheckpoints >= POST_LOCK_MISS_THRESHOLD
+                        val sustainedLoss = consecutiveMissedCheckpoints >= SUSTAINED_LOSS_MISS_THRESHOLD
+
+                        if (failedPostLock) {
+                            AppLogger.w(TAG, "Post-lock validation FAILED: $consecutiveMissedCheckpoints consecutive misses within ${timeSinceLock}ms of lock — forcing resync")
+                            recordSyncEvent("RESYNC", movieClock.getCurrentMovieTimeMs(), 0f,
+                                "Post-lock validation failed ($consecutiveMissedCheckpoints misses in ${timeSinceLock}ms)")
+                            forceResync()
+                        } else if (sustainedLoss) {
+                            AppLogger.w(TAG, "Sustained sync loss detected: $consecutiveMissedCheckpoints active misses in a row — forcing resync")
+                            recordSyncEvent("RESYNC", movieClock.getCurrentMovieTimeMs(), 0f,
+                                "Sustained sync loss ($consecutiveMissedCheckpoints active misses)")
+                            forceResync()
+                        }
                     }
                 }
             }
@@ -348,34 +424,36 @@ class SyncEngine @Inject constructor(
             else -> Unit
         }
 
-        // Update debug state with live acoustic statistics
-        val diag = audioHashMatcher.lastDiagnostics
-        val stageStr = when (_state.value) {
-            is SyncState.FindingProgress -> "Stage 1: Finding Progress"
-            is SyncState.MoviePlaying -> "Stage 2: Movie Playing"
-            is SyncState.MoviePaused -> "Stage 3: Movie Paused"
-            else -> "Idle"
+        // Update debug state with live acoustic statistics only when debug menu is compiled in
+        if (BuildConfig.SHOW_DEBUG_MENU) {
+            val diag = audioHashMatcher.lastDiagnostics
+            val stageStr = when (_state.value) {
+                is SyncState.FindingProgress -> "Stage 1: Finding Progress"
+                is SyncState.MoviePlaying -> "Stage 2: Movie Playing"
+                is SyncState.MoviePaused -> "Stage 3: Movie Paused"
+                else -> "Idle"
+            }
+            val instantDb = audioEnergyMeter.getInstantEnergyDb()
+            val energyDropped = audioEnergyMeter.isEnergyDropped()
+            _debugInfo.value = _debugInfo.value.copy(
+                syncMode = "audio_hash",
+                stageName = stageStr,
+                hashCount = hashes.size,
+                hashVotes = diag.bestVotes,
+                hashRunnerUpVotes = diag.runnerUpVotes,
+                matchedTimeMs = if (diag.bestEstimatedMovieTimeMs > 0) diag.bestEstimatedMovieTimeMs else null,
+                instantDb = instantDb,
+                isEnergyDropped = energyDropped,
+                consecutiveMisses = consecutiveMissedCheckpoints,
+                lastText = "Acoustic hashes: ${hashes.size} | Best votes: ${diag.bestVotes} (runner-up: ${diag.runnerUpVotes})"
+            )
         }
-        val instantDb = audioEnergyMeter.getInstantEnergyDb()
-        val energyDropped = audioEnergyMeter.isEnergyDropped()
-        _debugInfo.value = _debugInfo.value.copy(
-            syncMode = "audio_hash",
-            stageName = stageStr,
-            hashCount = hashes.size,
-            hashVotes = diag.bestVotes,
-            hashRunnerUpVotes = diag.runnerUpVotes,
-            matchedTimeMs = if (diag.bestEstimatedMovieTimeMs > 0) diag.bestEstimatedMovieTimeMs else null,
-            instantDb = instantDb,
-            isEnergyDropped = energyDropped,
-            consecutiveMisses = consecutiveMissedCheckpoints,
-            lastText = "Acoustic hashes: ${hashes.size} | Best votes: ${diag.bestVotes} (runner-up: ${diag.runnerUpVotes})"
-        )
     }
 
     fun simulateAcousticLock(movieTimeMs: Long = 600_000L) {
         recordSyncEvent("LOCK", movieTimeMs, 0.95f, "Simulated acoustic lock")
         movieClock.snap(movieTimeMs)
-        pendingAcousticCandidate = null
+        candidateTracks.clear()
         consecutiveMissedCheckpoints = 0
         lockTimestampMs = timeProvider()
         _state.value = SyncState.MoviePlaying(

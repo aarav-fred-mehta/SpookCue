@@ -25,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -38,18 +37,13 @@ import coil.request.CachePolicy
 import coil.request.ImageRequest
 import dev.spookcue.R
 import dev.spookcue.data.model.MovieCatalogItem
-import dev.spookcue.ui.theme.CrimsonBorder
 import dev.spookcue.ui.theme.CrimsonDark
-import dev.spookcue.ui.theme.CrimsonPrimary
-import dev.spookcue.ui.theme.CrimsonLight
 import dev.spookcue.ui.theme.LunarBorder
-import dev.spookcue.ui.theme.LunarWhite
 import dev.spookcue.ui.theme.LunarSlateMuted
 import dev.spookcue.ui.theme.PureBlack
 import dev.spookcue.ui.theme.SurfaceDark
 import dev.spookcue.ui.theme.TextPrimary
 import dev.spookcue.ui.theme.TextSecondary
-import dev.spookcue.util.formatLastSynced
 
 @Composable
 fun MovieCard(
@@ -68,6 +62,7 @@ fun MovieCard(
     val imageRequest = remember(posterUrl) {
         ImageRequest.Builder(context)
             .data(posterUrl)
+            .size(185, 278)
             .crossfade(false)
             .allowRgb565(true)
             .memoryCachePolicy(CachePolicy.ENABLED)
@@ -103,6 +98,7 @@ fun MovieCard(
                         model = imageRequest,
                         contentDescription = movie.title,
                         contentScale = ContentScale.Crop,
+                        colorFilter = PosterDimColorFilter,
                         modifier = Modifier.fillMaxSize()
                     )
                 } else {
@@ -115,22 +111,12 @@ fun MovieCard(
                 }
 
                 if (isMovieNew) {
-                    Surface(
-                        color = CrimsonPrimary,
-                        shape = RoundedCornerShape(topStart = 7.dp, bottomEnd = 7.dp),
+                    NewBadge(
+                        compact = true,
                         modifier = Modifier
                             .align(Alignment.TopStart)
-                            .shadow(3.dp, RoundedCornerShape(topStart = 7.dp, bottomEnd = 7.dp))
-                    ) {
-                        Text(
-                            text = "NEW",
-                            color = LunarWhite,
-                            fontSize = 8.sp,
-                            fontWeight = FontWeight.Black,
-                            letterSpacing = 0.5.sp,
-                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.5.dp)
-                        )
-                    }
+                            .padding(4.dp)
+                    )
                 }
             }
 
@@ -161,49 +147,17 @@ fun MovieCard(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Surface(
-                        color = CrimsonDark,
-                        shape = RoundedCornerShape(4.dp)
-                    ) {
-                        Text(
-                            text = "${movie.scareCount} scares",
-                            color = TextPrimary,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.width(8.dp))
-
-                    if (movie.hasAcousticSync) {
-                        Surface(
-                            color = PureBlack,
-                            shape = RoundedCornerShape(4.dp),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, CrimsonBorder)
-                        ) {
-                            Text(
-                                text = "Acoustic sync",
-                                color = CrimsonLight,
-                                fontSize = 10.sp,
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                            )
-                        }
-                    } else {
-                        Surface(
-                            color = PureBlack,
-                            shape = RoundedCornerShape(4.dp),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, LunarBorder)
-                        ) {
-                            Text(
-                                text = "Manual clock",
-                                color = TextSecondary,
-                                fontSize = 10.sp,
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                            )
-                        }
-                    }
+                Surface(
+                    color = CrimsonDark,
+                    shape = RoundedCornerShape(4.dp)
+                ) {
+                    Text(
+                        text = "${movie.scareCount} scares",
+                        color = TextPrimary,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    )
                 }
             }
         }

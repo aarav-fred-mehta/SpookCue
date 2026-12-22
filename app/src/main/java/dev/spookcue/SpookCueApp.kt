@@ -38,7 +38,7 @@ class SpookCueApp : Application(), ImageLoaderFactory {
             .diskCache {
                 DiskCache.Builder()
                     .directory(File(cacheDir, "image_cache"))
-                    .maxSizeBytes(150L * 1024 * 1024)
+                    .maxSizeBytes(40L * 1024 * 1024)
                     .build()
             }
             .crossfade(150)

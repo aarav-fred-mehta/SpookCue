@@ -1,20 +1,21 @@
 package dev.spookcue.ui.screens.settings
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -29,6 +30,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -39,11 +41,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import dev.spookcue.R
 import dev.spookcue.data.local.UserPreferencesManager
+import dev.spookcue.ui.debug.DebugSettingsSection
 import dev.spookcue.ui.theme.LunarBorder
 import dev.spookcue.ui.theme.LunarSlate
 import dev.spookcue.ui.theme.LunarSlateDim
@@ -53,7 +58,7 @@ import dev.spookcue.ui.theme.LunarWhite
 import dev.spookcue.ui.theme.PureBlack
 import dev.spookcue.ui.theme.TheaterAmber
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     onNavigateBack: () -> Unit,
@@ -182,31 +187,28 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(14.dp))
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text("Haptic Vibration Style", color = LunarWhite, fontWeight = FontWeight.SemiBold)
-                    Text("Select your preferred vibration pattern", color = LunarSlateDim, fontSize = 12.sp)
-                    Spacer(modifier = Modifier.height(8.dp))
-                    FlowRow(
+                    Text("Tap a style to select and feel it", color = LunarSlateDim, fontSize = 12.sp)
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        val patterns = listOf(
-                            UserPreferencesManager.PATTERN_HEARTBEAT,
-                            UserPreferencesManager.PATTERN_STANDARD
+                        HapticStyleCard(
+                            title = UserPreferencesManager.PATTERN_STANDARD,
+                            subtitle = "Single buzz",
+                            iconRes = R.drawable.ic_vibration,
+                            isSelected = uiState.hapticPattern == UserPreferencesManager.PATTERN_STANDARD,
+                            onClick = { viewModel.setHapticPattern(UserPreferencesManager.PATTERN_STANDARD) },
+                            modifier = Modifier.weight(1f)
                         )
-                        for (pat in patterns) {
-                            val isSelected = uiState.hapticPattern == pat
-                            FilterChip(
-                                selected = isSelected,
-                                onClick = { viewModel.setHapticPattern(pat) },
-                                label = { Text(pat, fontSize = 12.sp) },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = LunarSurface,
-                                    selectedLabelColor = LunarWhite,
-                                    containerColor = PureBlack,
-                                    labelColor = LunarSlateMuted
-                                ),
-                                border = BorderStroke(1.dp, if (isSelected) LunarSlateMuted else LunarBorder)
-                            )
-                        }
+                        HapticStyleCard(
+                            title = UserPreferencesManager.PATTERN_HEARTBEAT,
+                            subtitle = "Twin buzz",
+                            iconRes = R.drawable.ic_heartbeat,
+                            isSelected = uiState.hapticPattern == UserPreferencesManager.PATTERN_HEARTBEAT,
+                            onClick = { viewModel.setHapticPattern(UserPreferencesManager.PATTERN_HEARTBEAT) },
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
             }
@@ -232,26 +234,11 @@ fun SettingsScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
-
-            // Audio Transcription Debug Switch
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Audio Transcription Debug", color = LunarWhite, fontWeight = FontWeight.SemiBold)
-                    Text("Live VU meter, detected speech, and phonetic match inspector on sync screen", color = LunarSlateDim, fontSize = 12.sp)
-                }
-                Switch(
-                    checked = uiState.audioDebugEnabled,
-                    onCheckedChange = { viewModel.toggleAudioDebug(it) },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = TheaterAmber,
-                        checkedTrackColor = LunarSurface
-                    )
-                )
-            }
+            // Debug section is compiled out completely unless -PshowDebugMenu=true
+            DebugSettingsSection(
+                enabled = uiState.audioDebugEnabled,
+                onToggle = { viewModel.toggleAudioDebug(it) }
+            )
 
             Spacer(modifier = Modifier.height(24.dp))
             HorizontalDivider(color = LunarBorder)
@@ -340,6 +327,90 @@ fun SettingsScreen(
                 text = "Jump scare timestamps and descriptions are sourced from WhenJumpScare and Where's The Jump?.",
                 color = LunarSlateDim,
                 fontSize = 12.sp
+            )
+
+            Spacer(modifier = Modifier.height(20.dp))
+            HorizontalDivider(color = LunarBorder)
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                text = "Merry Christmas! -Fred",
+                color = LunarSlateMuted,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Medium
+            )
+        }
+    }
+}
+
+@Composable
+private fun HapticStyleCard(
+    title: String,
+    subtitle: String,
+    iconRes: Int,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier
+            .heightIn(min = 104.dp)
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(12.dp),
+        color = if (isSelected) LunarSurface else PureBlack,
+        border = BorderStroke(
+            width = if (isSelected) 1.5.dp else 1.dp,
+            color = if (isSelected) LunarWhite else LunarBorder
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    painter = painterResource(id = iconRes),
+                    contentDescription = title,
+                    tint = if (isSelected) LunarWhite else LunarSlateMuted,
+                    modifier = Modifier.size(22.dp)
+                )
+                if (isSelected) {
+                    Text(
+                        text = "ACTIVE",
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = LunarSlate,
+                        letterSpacing = 0.6.sp
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = title,
+                color = if (isSelected) LunarWhite else LunarSlate,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                color = LunarSlateDim,
+                fontSize = 11.sp
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = "Tap to feel",
+                color = if (isSelected) LunarSlateMuted else LunarSlateDim,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.SemiBold
             )
         }
     }

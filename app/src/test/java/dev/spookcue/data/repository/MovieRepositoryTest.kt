@@ -141,7 +141,29 @@ class MovieRepositoryTest {
         repository.initializeCatalogIfNeeded()
 
         assertEquals(1, fakeMovieDao.getMovieCount())
-        assertEquals("Existing Movie", fakeMovieDao.getAllMovies().first()[0].title)
+        assertEquals(0, repository.getMovieCount())
+        assertEquals("Existing Movie", fakeMovieDao.getMovieById(999)?.title)
+    }
+
+    @Test
+    fun testNonAcousticMoviesExcludedFromCatalogSearchAndCount() = runBlocking {
+        val manualOnly = MovieCatalogItem(
+            tmdbId = 555001,
+            title = "Manual Conjuring",
+            releaseYear = 2020,
+            runtimeMinutes = 95,
+            scareCount = 7,
+            hasAcousticSync = false
+        )
+        fakeMovieDao.insertMovies((testCatalog + manualOnly).map { MovieEntity.fromDomain(it) })
+
+        // Total DB rows includes non-acoustic movie for future delta updates
+        assertEquals(3, fakeMovieDao.getMovieCount())
+        // Exposed repository count, catalog stream, and search return acoustic-sync movies only
+        assertEquals(2, repository.getMovieCount())
+        assertEquals(2, repository.getCatalogStream().first().size)
+        assertEquals(1, repository.searchCatalog("conjuring").first().size)
+        assertEquals("The Conjuring", repository.searchCatalog("conjuring").first()[0].title)
     }
 
     @Test
@@ -318,6 +340,7 @@ class MovieRepositoryTest {
         val cachedSync = MovieSyncData(
             tmdbId = 777,
             type = "audio_hash",
+            fpVersion = dev.spookcue.audio.AcousticFingerprinter.CURRENT_FP_VERSION,
             audioHashes = emptyList()
         )
         File(syncDir, "777.json").writeText(json.encodeToString(MovieSyncData.serializer(), cachedSync))
@@ -325,6 +348,31 @@ class MovieRepositoryTest {
         val result = repository.getMovieSyncData(777)
         assertTrue(result.isSuccess)
         assertEquals("audio_hash", result.getOrNull()?.type)
+    }
+
+    @Test
+    fun testGetMovieSyncDataRejectsStaleV1DiskCacheAndRefetches() = runBlocking {
+        val syncDir = File(tempFolder.root, "sync").apply { mkdirs() }
+        val staleV1 = MovieSyncData(
+            tmdbId = 778,
+            type = "audio_hash",
+            fpVersion = 1,
+            audioHashes = listOf(dev.spookcue.data.model.AudioHashEntry(h = 1, t = 1000L))
+        )
+        File(syncDir, "778.json").writeText(json.encodeToString(MovieSyncData.serializer(), staleV1))
+
+        val freshV2 = MovieSyncData(
+            tmdbId = 778,
+            type = "audio_hash",
+            fpVersion = dev.spookcue.audio.AcousticFingerprinter.CURRENT_FP_VERSION,
+            audioHashes = listOf(dev.spookcue.data.model.AudioHashEntry(h = 2, t = 2000L))
+        )
+        fakeCdnClient.movieSyncMap[778] = freshV2
+
+        val result = repository.getMovieSyncData(778)
+        assertTrue(result.isSuccess)
+        assertEquals(2, result.getOrNull()?.fpVersion)
+        assertEquals(2, result.getOrNull()?.audioHashes?.first()?.h)
     }
 
     @Test
@@ -401,19 +449,20 @@ class MovieRepositoryTest {
     private class FakeMovieDao : MovieDao {
         private val moviesFlow = MutableStateFlow<List<MovieEntity>>(emptyList())
 
-        override fun getAllMovies(): Flow<List<MovieEntity>> = moviesFlow
+        override fun getAllMovies(): Flow<List<MovieEntity>> =
+            moviesFlow.map { list -> list.filter { it.hasAcousticSync } }
 
         override fun searchMoviesFts(matchQuery: String): Flow<List<MovieEntity>> {
             val term = matchQuery.replace("*", "").lowercase()
             return moviesFlow.map { list ->
-                list.filter { it.title.lowercase().contains(term) }
+                list.filter { it.hasAcousticSync && it.title.lowercase().contains(term) }
             }
         }
 
         override fun searchMoviesLike(query: String): Flow<List<MovieEntity>> {
             val term = query.lowercase()
             return moviesFlow.map { list ->
-                list.filter { it.title.lowercase().contains(term) }
+                list.filter { it.hasAcousticSync && it.title.lowercase().contains(term) }
             }
         }
 
@@ -422,6 +471,8 @@ class MovieRepositoryTest {
         }
 
         override suspend fun getMovieCount(): Int = moviesFlow.value.size
+
+        override suspend fun getAcousticMovieCount(): Int = moviesFlow.value.count { it.hasAcousticSync }
 
         override suspend fun getAllMovieIds(): List<Int> = moviesFlow.value.map { it.tmdbId }
 

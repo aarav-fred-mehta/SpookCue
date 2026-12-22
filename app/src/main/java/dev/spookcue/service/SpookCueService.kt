@@ -23,9 +23,22 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.isActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+
+data class ActiveSyncSession(
+    val tmdbId: Int,
+    val title: String,
+    val state: SyncState = SyncState.Idle
+)
+
+data class StoppedSyncEvent(
+    val tmdbId: Int,
+    val token: Long
+)
 
 @AndroidEntryPoint
 class SpookCueService : Service() {
@@ -51,6 +64,7 @@ class SpookCueService : Service() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var wakeLock: PowerManager.WakeLock? = null
     private var syncJob: Job? = null
+    private var activeTmdbId: Int = -1
     private var activeMovieTitle = "Audio Sync"
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -62,15 +76,19 @@ class SpookCueService : Service() {
                 val tmdbId = intent.getIntExtra(EXTRA_TMDB_ID, -1)
                 val title = intent.getStringExtra(EXTRA_MOVIE_TITLE) ?: "Movie"
                 val runtimeMs = intent.getLongExtra(EXTRA_RUNTIME_MS, 3 * 60 * 60 * 1000L)
+                // Returning to the currently active movie must not restart or lose sync lock
+                if (tmdbId > 0 && activeTmdbId == tmdbId && syncJob?.isActive == true) {
+                    return START_NOT_STICKY
+                }
+                activeTmdbId = tmdbId
                 activeMovieTitle = title
-                startForegroundService(title, runtimeMs)
+                _activeSession.value = if (tmdbId > 0) {
+                    ActiveSyncSession(tmdbId = tmdbId, title = title, state = SyncState.Idle)
+                } else {
+                    null
+                }
+                startForegroundService(tmdbId, title, runtimeMs)
                 startAcousticSync(tmdbId)
-            }
-            NotificationManager.ACTION_OFFSET_MINUS_5S -> {
-                syncEngine.adjustClock(-5000L)
-            }
-            NotificationManager.ACTION_OFFSET_PLUS_5S -> {
-                syncEngine.adjustClock(5000L)
             }
             NotificationManager.ACTION_TOGGLE_PAUSE -> {
                 syncEngine.togglePause()
@@ -79,15 +97,27 @@ class SpookCueService : Service() {
                 syncEngine.forceResync()
             }
             NotificationManager.ACTION_STOP_SERVICE, ACTION_STOP_SYNC -> {
+                val stoppedId = activeTmdbId.takeIf { it > 0 } ?: intent.getIntExtra(EXTRA_TMDB_ID, -1)
                 stopSync()
+                if (stoppedId > 0) {
+                    emitStoppedEvent(stoppedId)
+                }
+                ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
                 stopSelf()
             }
         }
         return START_NOT_STICKY
     }
 
-    private fun startForegroundService(title: String, runtimeMs: Long) {
-        val notification = notificationManager.buildNotification(title, SyncState.Idle)
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        stopSync()
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        stopSelf()
+        super.onTaskRemoved(rootIntent)
+    }
+
+    private fun startForegroundService(tmdbId: Int, title: String, runtimeMs: Long) {
+        val notification = notificationManager.buildNotification(tmdbId, title, SyncState.Idle)
 
         val foregroundType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
@@ -122,6 +152,11 @@ class SpookCueService : Service() {
 
                 detailsResult.onSuccess { movie ->
                     activeMovieTitle = movie.title
+                    _activeSession.value = ActiveSyncSession(
+                        tmdbId = tmdbId,
+                        title = movie.title,
+                        state = syncEngine.state.value
+                    )
                     val syncData = syncDataResult.getOrElse {
                         MovieSyncData(tmdbId = tmdbId, type = "audio_hash")
                     }
@@ -132,31 +167,59 @@ class SpookCueService : Service() {
                 }
             }
 
-            // 2. Audio Processing Loop (Acoustic Landmark Fingerprinting)
+            // 2. Audio Processing Loop (primitive ShortArray sliding buffer — zero boxed List<Short> churn)
             launch {
-                val audioBufferForHashes = mutableListOf<Short>()
+                var pcmBuffer = ShortArray(INITIAL_BUFFER_CAPACITY)
+                var bufferedSamples = 0
+                val windowScratch = ShortArray(HASH_WINDOW_SAMPLES)
 
-                audioCaptureManager.audioFrames.collect { frame ->
-                    val currentState = syncEngine.state.value
+                audioCaptureManager.rawAudioFrames.collect { frame ->
+                    val required = bufferedSamples + frame.size
+                    if (required > pcmBuffer.size) {
+                        var newCap = pcmBuffer.size * 2
+                        while (newCap < required) newCap *= 2
+                        pcmBuffer = pcmBuffer.copyOf(newCap)
+                    }
+                    System.arraycopy(frame, 0, pcmBuffer, bufferedSamples, frame.size)
+                    bufferedSamples = required
 
-                    // Acoustic Hash Pipeline (sliding 3.5s window evaluated every 0.5s in FindingProgress, 1.0s in Playing/Paused)
-                    audioBufferForHashes.addAll(frame.toList())
-                    if (audioBufferForHashes.size >= 56000) {
-                        val samples = audioBufferForHashes.subList(0, 56000).toShortArray()
-                        val hopSamples = if (currentState is SyncState.FindingProgress) 8000 else 16000
-                        val remaining = audioBufferForHashes.subList(hopSamples, audioBufferForHashes.size).toList()
-                        audioBufferForHashes.clear()
-                        audioBufferForHashes.addAll(remaining)
+                    if (bufferedSamples >= HASH_WINDOW_SAMPLES) {
+                        val currentState = syncEngine.state.value
+                        System.arraycopy(pcmBuffer, 0, windowScratch, 0, HASH_WINDOW_SAMPLES)
+                        val hopSamples = if (currentState is SyncState.FindingProgress) {
+                            FINDING_HOP_SAMPLES
+                        } else {
+                            TRACKING_HOP_SAMPLES
+                        }
+                        val remaining = bufferedSamples - hopSamples
+                        if (remaining > 0) {
+                            System.arraycopy(pcmBuffer, hopSamples, pcmBuffer, 0, remaining)
+                        }
+                        bufferedSamples = remaining.coerceAtLeast(0)
 
-                        val hashes = acousticFingerprinter.extractFingerprintsFromShorts(samples)
+                        val hashes = acousticFingerprinter.extractFingerprintsFromShorts(windowScratch)
                         syncEngine.onAudioHashesExtracted(hashes, bufferDurationMs = 3500L)
                     }
                 }
             }
 
-            // 3. Notification updates
+            // 3. Notification updates, live active session updates & resync alert reset
+            var prevState: SyncState = SyncState.Idle
             syncEngine.state.collect { state ->
-                notificationManager.updateNotification(activeMovieTitle, state)
+                if ((prevState is SyncState.MoviePlaying || prevState is SyncState.MoviePaused)
+                    && state is SyncState.FindingProgress
+                ) {
+                    scareScheduler.resetOnResync()
+                }
+                prevState = state
+                if (activeTmdbId > 0) {
+                    _activeSession.value = ActiveSyncSession(
+                        tmdbId = activeTmdbId,
+                        title = activeMovieTitle,
+                        state = state
+                    )
+                }
+                notificationManager.updateNotification(activeTmdbId, activeMovieTitle, state)
             }
         }
     }
@@ -167,6 +230,8 @@ class SpookCueService : Service() {
         scareScheduler.stopScheduling()
         syncJob?.cancel()
         syncJob = null
+        activeTmdbId = -1
+        _activeSession.value = null
 
         wakeLock?.apply {
             if (isHeld) release()
@@ -187,5 +252,28 @@ class SpookCueService : Service() {
         const val EXTRA_MOVIE_TITLE = "extra_movie_title"
         const val EXTRA_RUNTIME_MS = "extra_runtime_ms"
         const val EXTRA_SYNC_MODE = "extra_sync_mode"
+
+        private const val HASH_WINDOW_SAMPLES = 56000
+        private const val FINDING_HOP_SAMPLES = 8000
+        private const val TRACKING_HOP_SAMPLES = 16000
+        private const val INITIAL_BUFFER_CAPACITY = 65536
+
+        private val _activeSession = MutableStateFlow<ActiveSyncSession?>(null)
+        val activeSession: StateFlow<ActiveSyncSession?> = _activeSession.asStateFlow()
+
+        private var stoppedEventCounter = 0L
+        private val _lastStoppedEvent = MutableStateFlow<StoppedSyncEvent?>(null)
+        val lastStoppedEvent: StateFlow<StoppedSyncEvent?> = _lastStoppedEvent.asStateFlow()
+
+        fun emitStoppedEvent(tmdbId: Int) {
+            stoppedEventCounter += 1L
+            _lastStoppedEvent.value = StoppedSyncEvent(tmdbId = tmdbId, token = stoppedEventCounter)
+        }
+
+        fun consumeStoppedEvent(token: Long) {
+            if (_lastStoppedEvent.value?.token == token) {
+                _lastStoppedEvent.value = null
+            }
+        }
     }
 }

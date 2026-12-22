@@ -6,8 +6,10 @@ import dev.spookcue.data.model.MovieCatalogItem
 import dev.spookcue.data.model.MovieDetails
 import dev.spookcue.data.model.MovieSyncData
 import dev.spookcue.data.remote.VersionInfo
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
-import java.io.InputStreamReader
+import kotlinx.serialization.json.decodeFromStream
+import java.io.BufferedInputStream
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -17,8 +19,10 @@ interface AssetLoader {
     fun loadMovieSyncData(tmdbId: Int): MovieSyncData?
     fun getBundledSyncTmdbIds(): Set<Int>
     fun loadVersion(): VersionInfo? = null
+    fun getCatalogSignature(): String? = null
 }
 
+@OptIn(ExperimentalSerializationApi::class)
 @Singleton
 class AssetLoaderImpl @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -35,11 +39,25 @@ class AssetLoaderImpl @Inject constructor(
 
     override fun getBundledSyncTmdbIds(): Set<Int> = bundledSyncIds
 
+    override fun getCatalogSignature(): String? {
+        return runCatching {
+            context.assets.openFd("catalog.json").use { fd ->
+                "${fd.length}"
+            }
+        }.getOrElse {
+            runCatching {
+                context.assets.open("catalog.json").use { input ->
+                    input.available().toString()
+                }
+            }.getOrNull()
+        }
+    }
+
     override fun loadCatalog(): List<MovieCatalogItem> {
         return runCatching {
             context.assets.open("catalog.json").use { inputStream ->
-                InputStreamReader(inputStream).use { reader ->
-                    json.decodeFromString<List<MovieCatalogItem>>(reader.readText())
+                BufferedInputStream(inputStream, 16384).use { buffered ->
+                    json.decodeFromStream<List<MovieCatalogItem>>(buffered)
                 }
             }
         }.getOrDefault(emptyList())
@@ -48,8 +66,8 @@ class AssetLoaderImpl @Inject constructor(
     override fun loadMovieDetails(tmdbId: Int): MovieDetails? {
         return runCatching {
             context.assets.open("movies/$tmdbId.json").use { inputStream ->
-                InputStreamReader(inputStream).use { reader ->
-                    json.decodeFromString<MovieDetails>(reader.readText())
+                BufferedInputStream(inputStream, 8192).use { buffered ->
+                    json.decodeFromStream<MovieDetails>(buffered)
                 }
             }
         }.getOrNull()
@@ -58,8 +76,8 @@ class AssetLoaderImpl @Inject constructor(
     override fun loadMovieSyncData(tmdbId: Int): MovieSyncData? {
         return runCatching {
             context.assets.open("sync/$tmdbId.json").use { inputStream ->
-                InputStreamReader(inputStream).use { reader ->
-                    json.decodeFromString<MovieSyncData>(reader.readText())
+                BufferedInputStream(inputStream, 16384).use { buffered ->
+                    json.decodeFromStream<MovieSyncData>(buffered)
                 }
             }
         }.getOrNull()
@@ -68,8 +86,8 @@ class AssetLoaderImpl @Inject constructor(
     override fun loadVersion(): VersionInfo? {
         return runCatching {
             context.assets.open("version.json").use { inputStream ->
-                InputStreamReader(inputStream).use { reader ->
-                    json.decodeFromString<VersionInfo>(reader.readText())
+                BufferedInputStream(inputStream, 4096).use { buffered ->
+                    json.decodeFromStream<VersionInfo>(buffered)
                 }
             }
         }.getOrNull()

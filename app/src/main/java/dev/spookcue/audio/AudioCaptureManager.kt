@@ -44,6 +44,9 @@ class AudioCaptureManager @Inject constructor(
     private val _audioFrames = MutableSharedFlow<ShortArray>(extraBufferCapacity = 64)
     val audioFrames: SharedFlow<ShortArray> = _audioFrames.asSharedFlow()
 
+    private val _rawAudioFrames = MutableSharedFlow<ShortArray>(extraBufferCapacity = 64)
+    val rawAudioFrames: SharedFlow<ShortArray> = _rawAudioFrames.asSharedFlow()
+
     private val _rmsDb = MutableStateFlow(0f)
     val rmsDb: StateFlow<Float> = _rmsDb.asStateFlow()
 
@@ -135,8 +138,9 @@ class AudioCaptureManager @Inject constructor(
                     val db = audioEnergyMeter.processFrame(amplifiedFrame)
                     _rmsDb.value = db
 
-                    // 3. Emit amplified audio only if not paused
+                    // 3. Emit raw (pre-AGC) frames for fingerprinter parity and amplified frames for metering/UI
                     if (!isEmissionPaused) {
+                        _rawAudioFrames.emit(actualFrame)
                         _audioFrames.emit(amplifiedFrame)
                     }
 

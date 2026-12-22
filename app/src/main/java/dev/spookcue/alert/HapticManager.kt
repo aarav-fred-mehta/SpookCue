@@ -28,13 +28,15 @@ class HapticManager @Inject constructor(
 
         when (preferencesManager.getPattern()) {
             UserPreferencesManager.PATTERN_HEARTBEAT -> {
+                // Twin buzz
                 val timings = longArrayOf(0, 100, 80, 150)
                 val amplitudes = intArrayOf(0, 120, 0, 120)
                 playWaveform(timings, amplitudes)
             }
             else -> {
-                val timings = longArrayOf(0, 150, 100, 150)
-                val amplitudes = intArrayOf(0, 140, 0, 140)
+                // Single buzz
+                val timings = longArrayOf(0, 220)
+                val amplitudes = intArrayOf(0, 150)
                 playWaveform(timings, amplitudes)
             }
         }
@@ -42,17 +44,26 @@ class HapticManager @Inject constructor(
 
     fun vibrateMajorLeadScare() {
         if (!preferencesManager.isHaptics()) return
+        playPatternSample(preferencesManager.getPattern())
+    }
 
-        when (preferencesManager.getPattern()) {
+    fun previewPattern(pattern: String) {
+        if (!preferencesManager.isHaptics()) return
+        playPatternSample(pattern)
+    }
+
+    private fun playPatternSample(pattern: String) {
+        when (pattern) {
             UserPreferencesManager.PATTERN_HEARTBEAT -> {
-                // Rhythmic double heartbeat thump
+                // Rhythmic twin buzz (heartbeat)
                 val timings = longArrayOf(0, 180, 120, 320)
                 val amplitudes = intArrayOf(0, 200, 0, 200)
                 playWaveform(timings, amplitudes)
             }
             else -> {
-                val timings = longArrayOf(0, 200, 120, 350)
-                val amplitudes = intArrayOf(0, 200, 0, 200)
+                // Single buzz (standard)
+                val timings = longArrayOf(0, 350)
+                val amplitudes = intArrayOf(0, 200)
                 playWaveform(timings, amplitudes)
             }
         }

@@ -93,9 +93,9 @@ fun GhostLoadingIndicator(
             Canvas(
                 modifier = Modifier.size(160.dp)
             ) {
-                val scale = size.minDimension / 108f
+                val scale = size.minDimension / 90f
                 val centerX = size.width / 2f
-                val centerY = (size.height / 2f) + (floatOffset * scale)
+                val centerY = (size.height / 2f) + (floatOffset * scale * 0.8f)
 
                 // 1. Ambient radial glow behind the ghost
                 drawCircle(
@@ -116,7 +116,7 @@ fun GhostLoadingIndicator(
                 drawAnimatedGhost(
                     scale = scale,
                     originX = centerX - (54f * scale),
-                    originY = centerY - (54f * scale),
+                    originY = centerY - (53f * scale),
                     wavePhase = wavePhase
                 )
             }
@@ -142,15 +142,15 @@ fun GhostLoadingIndicator(
 }
 
 /**
- * Draws the exact vector path from ic_launcher_foreground.xml:
- * Head & sides:
- *   M54,20 C36,20 28,34 28,52 C28,66 32,82 36,88
- * Bottom wave:
- *   C40,94 46,84 54,84 C62,84 68,94 72,88
- * Up right:
- *   C76,82 80,66 80,52 C80,34 72,20 54,20 Z
+ * Draws the exact Option A tapered ghost vector path from ic_launcher_foreground.xml:
+ *   M54,26.5 C39.5,26.5 33,36.5 33.2,48
+ *   C33.5,60 36.8,72.5 40.5,78.6
+ *   C43.5,83.2 48,71.8 54,71.8
+ *   C60,71.8 64.5,83.2 67.5,78.6
+ *   C71.2,72.5 74.5,60 74.8,48
+ *   C75,36.5 68.5,26.5 54,26.5 Z
  * Eyes:
- *   (44,41) r=4, (64,41) r=4
+ *   (46.2, 43.2) rx=3.3, ry=4.2 and (61.8, 43.2) rx=3.3, ry=4.2
  */
 private fun DrawScope.drawAnimatedGhost(
     scale: Float,
@@ -158,67 +158,65 @@ private fun DrawScope.drawAnimatedGhost(
     originY: Float,
     wavePhase: Float
 ) {
-    // Dynamic offsets for bottom wave points
-    val wave1 = (sin(wavePhase.toDouble()) * 3.5).toFloat()
-    val wave2 = (sin((wavePhase + PI * 0.7).toDouble()) * 3.5).toFloat()
-    val wave3 = (sin((wavePhase + PI * 1.4).toDouble()) * 3.5).toFloat()
+    // Subtle dynamic offsets for the tapered 2-tail bottom hem
+    val wave1 = (sin(wavePhase.toDouble()) * 2.4).toFloat()
+    val wave2 = (sin((wavePhase + PI * 0.7).toDouble()) * 2.4).toFloat()
+    val wave3 = (sin((wavePhase + PI * 1.4).toDouble()) * 2.4).toFloat()
 
     val path = Path().apply {
-        // Start top head
-        moveTo(originX + 54f * scale, originY + 20f * scale)
+        moveTo(originX + 54f * scale, originY + 26.5f * scale)
 
-        // Left side curve down
+        // Left upper dome
         cubicTo(
-            originX + 36f * scale, originY + 20f * scale,
-            originX + 28f * scale, originY + 34f * scale,
-            originX + 28f * scale, originY + 52f * scale
+            originX + 39.5f * scale, originY + 26.5f * scale,
+            originX + 33f * scale, originY + 36.5f * scale,
+            originX + 33.2f * scale, originY + 48f * scale
+        )
+        // Tapered left lower body into left tail
+        cubicTo(
+            originX + 33.5f * scale, originY + 60f * scale,
+            originX + 36.8f * scale, originY + 72.5f * scale,
+            originX + 40.5f * scale, originY + (78.6f + wave1 * 0.45f) * scale
+        )
+        // Left tail swoop up into central arch
+        cubicTo(
+            originX + 43.5f * scale, originY + (83.2f + wave1) * scale,
+            originX + 48f * scale, originY + (71.8f - wave2 * 0.7f) * scale,
+            originX + 54f * scale, originY + (71.8f + wave2 * 0.5f) * scale
+        )
+        // Central arch down into right tail swoop
+        cubicTo(
+            originX + 60f * scale, originY + (71.8f - wave3 * 0.7f) * scale,
+            originX + 64.5f * scale, originY + (83.2f + wave3) * scale,
+            originX + 67.5f * scale, originY + (78.6f - wave1 * 0.45f) * scale
+        )
+        // Right tail up into right upper dome
+        cubicTo(
+            originX + 71.2f * scale, originY + 72.5f * scale,
+            originX + 74.5f * scale, originY + 60f * scale,
+            originX + 74.8f * scale, originY + 48f * scale
         )
         cubicTo(
-            originX + 28f * scale, originY + 66f * scale,
-            originX + 32f * scale, originY + 82f * scale,
-            originX + 36f * scale, originY + (88f + wave1 * 0.4f) * scale
-        )
-
-        // Animated bottom skirt ripples
-        cubicTo(
-            originX + 40f * scale, originY + (94f + wave1) * scale,
-            originX + 46f * scale, originY + (84f - wave2) * scale,
-            originX + 54f * scale, originY + (84f + wave2 * 0.6f) * scale
-        )
-        cubicTo(
-            originX + 62f * scale, originY + (84f - wave3) * scale,
-            originX + 68f * scale, originY + (94f + wave3) * scale,
-            originX + 72f * scale, originY + (88f - wave1 * 0.4f) * scale
-        )
-
-        // Right side curve up
-        cubicTo(
-            originX + 76f * scale, originY + 82f * scale,
-            originX + 80f * scale, originY + 66f * scale,
-            originX + 80f * scale, originY + 52f * scale
-        )
-        cubicTo(
-            originX + 80f * scale, originY + 34f * scale,
-            originX + 72f * scale, originY + 20f * scale,
-            originX + 54f * scale, originY + 20f * scale
+            originX + 75f * scale, originY + 36.5f * scale,
+            originX + 68.5f * scale, originY + 26.5f * scale,
+            originX + 54f * scale, originY + 26.5f * scale
         )
         close()
     }
 
-    // Ghost body in pure crisp white
     drawPath(path = path, color = Color.White)
 
-    // Left eye (dark cutout from SVG: 44, 41 with radii rx=4, ry=5)
+    // Left eye (center 46.2, 43.2, radii rx=3.3, ry=4.2)
     drawOval(
         color = PureBlack,
-        topLeft = Offset(originX + 40f * scale, originY + 36f * scale),
-        size = androidx.compose.ui.geometry.Size(8f * scale, 10f * scale)
+        topLeft = Offset(originX + 42.9f * scale, originY + 39f * scale),
+        size = androidx.compose.ui.geometry.Size(6.6f * scale, 8.4f * scale)
     )
 
-    // Right eye (dark cutout from SVG: 64, 41 with radii rx=4, ry=5)
+    // Right eye (center 61.8, 43.2, radii rx=3.3, ry=4.2)
     drawOval(
         color = PureBlack,
-        topLeft = Offset(originX + 60f * scale, originY + 36f * scale),
-        size = androidx.compose.ui.geometry.Size(8f * scale, 10f * scale)
+        topLeft = Offset(originX + 58.5f * scale, originY + 39f * scale),
+        size = androidx.compose.ui.geometry.Size(6.6f * scale, 8.4f * scale)
     )
 }

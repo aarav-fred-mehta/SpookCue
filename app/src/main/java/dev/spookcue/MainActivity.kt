@@ -13,6 +13,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -34,6 +35,8 @@ class MainActivity : ComponentActivity() {
 
     private var initialTmdbId by mutableStateOf<Int?>(null)
     private var initialSyncMode by mutableStateOf<String?>(null)
+    private var pendingSyncNav by mutableStateOf<Pair<Int, Long>?>(null)
+    private var navTokenCounter by mutableLongStateOf(0L)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,7 +45,7 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         )
 
-        handleIntent(intent)
+        handleIntent(intent, isNewIntent = false)
         requestRequiredPermissions()
 
         setContent {
@@ -52,7 +55,13 @@ class MainActivity : ComponentActivity() {
                     color = PureBlack
                 ) {
                     val navController = rememberNavController()
-                    NavGraph(navController = navController, initialTmdbId = initialTmdbId, initialSyncMode = initialSyncMode)
+                    NavGraph(
+                        navController = navController,
+                        initialTmdbId = initialTmdbId,
+                        initialSyncMode = initialSyncMode,
+                        pendingSyncNav = pendingSyncNav,
+                        onSyncNavHandled = { pendingSyncNav = null }
+                    )
                 }
             }
         }
@@ -61,20 +70,23 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        handleIntent(intent)
+        handleIntent(intent, isNewIntent = true)
     }
 
-    private fun handleIntent(intent: Intent?) {
+    private fun handleIntent(intent: Intent?, isNewIntent: Boolean) {
         val tmdbExtra = intent?.getIntExtra("tmdb_id", -1)?.takeIf { it > 0 }
             ?: intent?.data?.lastPathSegment?.toIntOrNull()
-        if (tmdbExtra != null) {
-            Log.i("MainActivity", "Launched with direct tmdbId: $tmdbExtra")
-            initialTmdbId = tmdbExtra
-        }
         val modeExtra = intent?.getStringExtra("sync_mode") ?: intent?.data?.getQueryParameter("mode")
         if (modeExtra != null) {
-            Log.i("MainActivity", "Launched with syncMode override: $modeExtra")
             initialSyncMode = modeExtra
+        }
+        if (tmdbExtra != null) {
+            if (isNewIntent) {
+                navTokenCounter += 1L
+                pendingSyncNav = tmdbExtra to navTokenCounter
+            } else {
+                initialTmdbId = tmdbExtra
+            }
         }
     }
 

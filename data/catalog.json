@@ -1527,9 +1527,9 @@
   },
   {
     "has_acoustic_sync": false,
-    "poster_path": "",
+    "poster_path": "/32zZGBCz4p8gIqcP5yLQxKDQcpP.jpg",
     "release_year": 2026,
-    "runtime_minutes": 97,
+    "runtime_minutes": 99,
     "scare_count": 1,
     "sync_type": "audio_hash",
     "tags": [
@@ -5601,7 +5601,9 @@
     "runtime_minutes": 123,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Interview with the Vampire",
     "tmdb_id": 628
   },
@@ -8081,9 +8083,7 @@
     "runtime_minutes": 96,
     "scare_count": 10,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Ready or Not",
     "tmdb_id": 567609
   },
@@ -8832,7 +8832,9 @@
     "runtime_minutes": 99,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Shaun of the Dead",
     "tmdb_id": 747
   },
@@ -9075,9 +9077,7 @@
     "runtime_minutes": 127,
     "scare_count": 16,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Smile 2",
     "tmdb_id": 1100782
   },
@@ -12140,7 +12140,9 @@
     "runtime_minutes": 115,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Ring",
     "tmdb_id": 565
   },
@@ -14123,9 +14125,7 @@
     "runtime_minutes": 88,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Zombieland",
     "tmdb_id": 19908
   },

@@ -583,7 +583,9 @@
     "runtime_minutes": 114,
     "scare_count": 14,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Alien³",
     "tmdb_id": 8077
   },
@@ -3348,8 +3350,7 @@
     "scare_count": 8,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Exit 8",
     "tmdb_id": 1408208
@@ -5601,9 +5602,7 @@
     "runtime_minutes": 123,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Interview with the Vampire",
     "tmdb_id": 628
   },
@@ -8083,7 +8082,9 @@
     "runtime_minutes": 96,
     "scare_count": 10,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Ready or Not",
     "tmdb_id": 567609
   },
@@ -8832,9 +8833,7 @@
     "runtime_minutes": 99,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Shaun of the Dead",
     "tmdb_id": 747
   },
@@ -8933,9 +8932,7 @@
     "runtime_minutes": 110,
     "scare_count": 17,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Sinister",
     "tmdb_id": 82507
   },
@@ -11649,7 +11646,9 @@
     "runtime_minutes": 126,
     "scare_count": 7,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Mist",
     "tmdb_id": 5876
   },
@@ -14125,7 +14124,9 @@
     "runtime_minutes": 88,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Zombieland",
     "tmdb_id": 19908
   },

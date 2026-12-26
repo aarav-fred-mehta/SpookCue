@@ -3348,8 +3348,7 @@
     "scare_count": 8,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Exit 8",
     "tmdb_id": 1408208
@@ -4853,7 +4852,8 @@
     "scare_count": 19,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Hokum",
     "tmdb_id": 1430077
@@ -5286,8 +5286,7 @@
     "scare_count": 7,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Ice Cream Man",
     "tmdb_id": 1477712
@@ -5602,9 +5601,7 @@
     "runtime_minutes": 123,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Interview with the Vampire",
     "tmdb_id": 628
   },
@@ -6331,7 +6328,9 @@
     "runtime_minutes": 104,
     "scare_count": 8,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Life",
     "tmdb_id": 395992
   },
@@ -8833,9 +8832,7 @@
     "runtime_minutes": 99,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Shaun of the Dead",
     "tmdb_id": 747
   },
@@ -11388,7 +11385,8 @@
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "The Last House",
     "tmdb_id": 1284041
@@ -11648,7 +11646,9 @@
     "runtime_minutes": 126,
     "scare_count": 7,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Mist",
     "tmdb_id": 5876
   },
@@ -12139,7 +12139,9 @@
     "runtime_minutes": 115,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Ring",
     "tmdb_id": 565
   },
@@ -13338,7 +13340,9 @@
     "runtime_minutes": 116,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Us",
     "tmdb_id": 458723
   },
@@ -13457,9 +13461,7 @@
     "runtime_minutes": 132,
     "scare_count": 3,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Van Helsing",
     "tmdb_id": 7131
   },

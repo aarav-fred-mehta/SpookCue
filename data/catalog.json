@@ -400,9 +400,7 @@
     "runtime_minutes": 97,
     "scare_count": 18,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "A Quiet Place Part II",
     "tmdb_id": 520763
   },
@@ -1820,7 +1818,9 @@
     "runtime_minutes": 98,
     "scare_count": 1,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Carrie",
     "tmdb_id": 7340
   },
@@ -3348,7 +3348,8 @@
     "scare_count": 8,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Exit 8",
     "tmdb_id": 1408208
@@ -4154,7 +4155,9 @@
     "runtime_minutes": 96,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Godzilla",
     "tmdb_id": 1678
   },
@@ -4852,8 +4855,7 @@
     "scare_count": 19,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Hokum",
     "tmdb_id": 1430077
@@ -8883,7 +8885,9 @@
     "runtime_minutes": 106,
     "scare_count": 8,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Signs",
     "tmdb_id": 2675
   },
@@ -10759,9 +10763,7 @@
     "runtime_minutes": 96,
     "scare_count": 3,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Fly",
     "tmdb_id": 9426
   },
@@ -11385,8 +11387,7 @@
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "The Last House",
     "tmdb_id": 1284041
@@ -11646,9 +11647,7 @@
     "runtime_minutes": 126,
     "scare_count": 7,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Mist",
     "tmdb_id": 5876
   },
@@ -12452,9 +12451,7 @@
     "runtime_minutes": 83,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Texas Chain Saw Massacre",
     "tmdb_id": 30497
   },
@@ -13128,7 +13125,9 @@
     "runtime_minutes": 96,
     "scare_count": 16,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Tremors",
     "tmdb_id": 9362
   },
@@ -13461,7 +13460,9 @@
     "runtime_minutes": 132,
     "scare_count": 3,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Van Helsing",
     "tmdb_id": 7131
   },
@@ -14126,7 +14127,9 @@
     "runtime_minutes": 88,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Zombieland",
     "tmdb_id": 19908
   },

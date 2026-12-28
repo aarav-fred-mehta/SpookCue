@@ -1818,9 +1818,7 @@
     "runtime_minutes": 98,
     "scare_count": 1,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Carrie",
     "tmdb_id": 7340
   },
@@ -3348,8 +3346,7 @@
     "scare_count": 8,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "Exit 8",
     "tmdb_id": 1408208
@@ -4155,9 +4152,7 @@
     "runtime_minutes": 96,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Godzilla",
     "tmdb_id": 1678
   },
@@ -5863,7 +5858,9 @@
     "runtime_minutes": 107,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Jennifer's Body",
     "tmdb_id": 19994
   },
@@ -8834,7 +8831,9 @@
     "runtime_minutes": 99,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Shaun of the Dead",
     "tmdb_id": 747
   },
@@ -8885,9 +8884,7 @@
     "runtime_minutes": 106,
     "scare_count": 8,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Signs",
     "tmdb_id": 2675
   },
@@ -8935,7 +8932,9 @@
     "runtime_minutes": 110,
     "scare_count": 17,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Sinister",
     "tmdb_id": 82507
   },
@@ -9017,7 +9016,9 @@
     "runtime_minutes": 105,
     "scare_count": 1,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Sleepy Hollow",
     "tmdb_id": 2668
   },
@@ -9569,7 +9570,9 @@
     "runtime_minutes": 95,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Talk to Me",
     "tmdb_id": 1008042
   },
@@ -11772,9 +11775,7 @@
     "runtime_minutes": 94,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The New Mutants",
     "tmdb_id": 340102
   },
@@ -11899,7 +11900,9 @@
     "runtime_minutes": 101,
     "scare_count": 4,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Others",
     "tmdb_id": 1933
   },
@@ -12138,9 +12141,7 @@
     "runtime_minutes": 115,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "The Ring",
     "tmdb_id": 565
   },

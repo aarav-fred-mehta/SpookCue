@@ -400,9 +400,7 @@
     "runtime_minutes": 97,
     "scare_count": 18,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "A Quiet Place Part II",
     "tmdb_id": 520763
   },
@@ -583,9 +581,7 @@
     "runtime_minutes": 114,
     "scare_count": 14,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Alien³",
     "tmdb_id": 8077
   },
@@ -1820,7 +1816,9 @@
     "runtime_minutes": 98,
     "scare_count": 1,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Carrie",
     "tmdb_id": 7340
   },
@@ -3348,7 +3346,8 @@
     "scare_count": 8,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Exit 8",
     "tmdb_id": 1408208
@@ -3762,9 +3761,7 @@
     "runtime_minutes": 95,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Friday the 13th",
     "tmdb_id": 4488
   },
@@ -4852,7 +4849,8 @@
     "scare_count": 19,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Hokum",
     "tmdb_id": 1430077
@@ -5860,9 +5858,7 @@
     "runtime_minutes": 107,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Jennifer's Body",
     "tmdb_id": 19994
   },
@@ -6411,9 +6407,7 @@
     "runtime_minutes": 101,
     "scare_count": 13,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Longlegs",
     "tmdb_id": 1226578
   },
@@ -8084,7 +8078,9 @@
     "runtime_minutes": 96,
     "scare_count": 10,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Ready or Not",
     "tmdb_id": 567609
   },
@@ -8934,7 +8930,9 @@
     "runtime_minutes": 110,
     "scare_count": 17,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Sinister",
     "tmdb_id": 82507
   },
@@ -9016,9 +9014,7 @@
     "runtime_minutes": 105,
     "scare_count": 1,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Sleepy Hollow",
     "tmdb_id": 2668
   },
@@ -9661,7 +9657,9 @@
     "runtime_minutes": 125,
     "scare_count": 17,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Terrifier 3",
     "tmdb_id": 1034541
   },
@@ -11600,7 +11598,9 @@
     "runtime_minutes": 113,
     "scare_count": 18,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Meg",
     "tmdb_id": 345940
   },
@@ -11648,7 +11648,9 @@
     "runtime_minutes": 126,
     "scare_count": 7,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Mist",
     "tmdb_id": 5876
   },
@@ -12141,7 +12143,9 @@
     "runtime_minutes": 115,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Ring",
     "tmdb_id": 565
   },

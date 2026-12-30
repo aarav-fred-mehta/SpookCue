@@ -46,6 +46,8 @@
     "tmdb_id": 530915
   },
   {
+    "audio_offset_ms": -750,
+    "audio_sync_sig": "2b8592fd31c1",
     "has_acoustic_sync": false,
     "poster_path": "/q4FQOiSRhTLWulHl5Vpg37FMArH.jpg",
     "release_year": 2017,
@@ -10147,6 +10149,8 @@
     "tmdb_id": 265010
   },
   {
+    "audio_offset_ms": 400,
+    "audio_sync_sig": "6b8dea440692",
     "has_acoustic_sync": false,
     "poster_path": "/1LX8AOUGDSrBDzgC4KLtRvyJFgY.jpg",
     "release_year": 2000,
@@ -10469,6 +10473,7 @@
     "tmdb_id": 9568
   },
   {
+    "audio_sync_sig": "1d908bcbc8c9",
     "has_acoustic_sync": false,
     "poster_path": "/5Groww0HnzIwvgNhFVUrWIMPg8Y.jpg",
     "release_year": 1998,

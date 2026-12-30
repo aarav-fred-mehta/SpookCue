@@ -1,4 +1,32 @@
 {
+  "audio_offset_ms": 400,
+  "audio_sync_segments": [
+    {
+      "offset_ms": 400,
+      "start_hash_ms": 0
+    },
+    {
+      "offset_ms": -300,
+      "start_hash_ms": 426000
+    },
+    {
+      "offset_ms": 87900,
+      "start_hash_ms": 758500
+    },
+    {
+      "offset_ms": 122900,
+      "start_hash_ms": 1783500
+    },
+    {
+      "offset_ms": 75500,
+      "start_hash_ms": 2759500
+    },
+    {
+      "offset_ms": 119800,
+      "start_hash_ms": 3448000
+    }
+  ],
+  "audio_sync_sig": "6b8dea440692",
   "release_year": 2000,
   "runtime_minutes": 107,
   "scares": [

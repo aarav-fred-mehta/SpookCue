@@ -1,4 +1,28 @@
 {
+  "audio_offset_ms": -5800,
+  "audio_sync_segments": [
+    {
+      "offset_ms": -5800,
+      "start_hash_ms": 0
+    },
+    {
+      "offset_ms": 0,
+      "start_hash_ms": 2241600
+    },
+    {
+      "offset_ms": -10000,
+      "start_hash_ms": 4143500
+    },
+    {
+      "offset_ms": -11000,
+      "start_hash_ms": 5242000
+    },
+    {
+      "offset_ms": 1000,
+      "start_hash_ms": 6157500
+    }
+  ],
+  "audio_sync_sig": "30a207d76147",
   "release_year": 2025,
   "runtime_minutes": 150,
   "scares": [

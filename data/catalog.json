@@ -3725,6 +3725,8 @@
     "tmdb_id": 12149
   },
   {
+    "audio_offset_ms": -5800,
+    "audio_sync_sig": "30a207d76147",
     "has_acoustic_sync": false,
     "poster_path": "/g4JtvGlQO7DByTI6frUobqvSL3R.jpg",
     "release_year": 2025,
@@ -4304,6 +4306,8 @@
     "tmdb_id": 84204
   },
   {
+    "audio_offset_ms": 4400,
+    "audio_sync_sig": "4e7f2f07c078",
     "has_acoustic_sync": false,
     "poster_path": "/u53wFzLoJD7om52Hjma8G27LS2h.jpg",
     "release_year": 2024,

@@ -223,7 +223,7 @@
     "scare_count": 16,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "[REC]\u00b2",
+    "title": "[REC]²",
     "tmdb_id": 10664
   },
   {
@@ -234,7 +234,7 @@
     "scare_count": 14,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "[REC]\u00b3 Genesis",
+    "title": "[REC]³ Genesis",
     "tmdb_id": 80280
   },
   {
@@ -245,7 +245,7 @@
     "scare_count": 7,
     "sync_type": "audio_hash",
     "tags": [],
-    "title": "[REC]\u2074 Apocalypse",
+    "title": "[REC]⁴ Apocalypse",
     "tmdb_id": 185341
   },
   {
@@ -402,7 +402,9 @@
     "runtime_minutes": 97,
     "scare_count": 18,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "A Quiet Place Part II",
     "tmdb_id": 520763
   },
@@ -587,7 +589,7 @@
     "tags": [
       "HOT"
     ],
-    "title": "Alien\u00b3",
+    "title": "Alien³",
     "tmdb_id": 8077
   },
   {
@@ -1187,7 +1189,7 @@
     "tags": [
       "NEW"
     ],
-    "title": "Beware Boi\u00fana",
+    "title": "Beware Boiúna",
     "tmdb_id": 1244523
   },
   {
@@ -3216,7 +3218,9 @@
     "runtime_minutes": 89,
     "scare_count": 2,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Eraserhead",
     "tmdb_id": 985
   },
@@ -5887,9 +5891,7 @@
     "runtime_minutes": 107,
     "scare_count": 6,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Jennifer's Body",
     "tmdb_id": 19994
   },
@@ -6330,7 +6332,8 @@
     "scare_count": 6,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW"
+      "NEW",
+      "HOT"
     ],
     "title": "Leviticus",
     "tmdb_id": 1564614
@@ -6354,7 +6357,9 @@
     "runtime_minutes": 104,
     "scare_count": 8,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "Life",
     "tmdb_id": 395992
   },
@@ -6883,7 +6888,7 @@
     "tags": [
       "NEW"
     ],
-    "title": "Monkey\u2019s Magic Merry Go Round",
+    "title": "Monkey’s Magic Merry Go Round",
     "tmdb_id": 1314829
   },
   {
@@ -9084,9 +9089,7 @@
     "runtime_minutes": 127,
     "scare_count": 16,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Smile 2",
     "tmdb_id": 1100782
   },
@@ -11426,8 +11429,7 @@
     "scare_count": 3,
     "sync_type": "audio_hash",
     "tags": [
-      "NEW",
-      "HOT"
+      "NEW"
     ],
     "title": "The Last House",
     "tmdb_id": 1284041
@@ -12757,7 +12759,9 @@
     "runtime_minutes": 156,
     "scare_count": 5,
     "sync_type": "audio_hash",
-    "tags": [],
+    "tags": [
+      "HOT"
+    ],
     "title": "The Wailing",
     "tmdb_id": 293670
   },
@@ -13074,9 +13078,7 @@
     "runtime_minutes": 102,
     "scare_count": 11,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Together",
     "tmdb_id": 1242011
   },
@@ -14153,9 +14155,7 @@
     "runtime_minutes": 88,
     "scare_count": 9,
     "sync_type": "audio_hash",
-    "tags": [
-      "HOT"
-    ],
+    "tags": [],
     "title": "Zombieland",
     "tmdb_id": 19908
   },
